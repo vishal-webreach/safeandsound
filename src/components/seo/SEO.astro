@@ -17,7 +17,9 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = site.description, image = site.ogImage, canonical, noindex = false, type = 'website', schema } = Astro.props;
+const { title, description = site.description, image = site.ogImage, canonical, type = 'website', schema } = Astro.props;
+// Preview deployments (PUBLIC_NOINDEX=true) are never indexed, whatever the page asks for.
+const noindex = Astro.props.noindex || import.meta.env.PUBLIC_NOINDEX === 'true';
 
 const fullTitle = title ? `${title} | ${site.shortName}` : `${site.name} | Luxury Charter Bus & Minibus Rentals`;
 const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site ?? Astro.url);
