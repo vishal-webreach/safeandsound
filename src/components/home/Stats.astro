@@ -1,0 +1,23 @@
+---
+import { site } from '../../config/site';
+import Section from '../ui/Section.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<Section labelledby="stats-title" theme="dark" flush class="overflow-hidden border-y border-gold-500/25 py-16 md:py-20">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_120%_at_50%_0%,rgba(212,165,55,0.16),transparent_70%)]"></div>
+  <div class="container-site relative">
+    <h2 id="stats-title" class="sr-only">{site.shortName} by the numbers</h2>
+    <ul class="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-gold-500/20" role="list">
+      {site.stats.map((s) => (
+        <li class="flex flex-col items-center text-center">
+          <Icon name={s.icon} size={30} class="text-gold-400" />
+          <p class="mt-4 font-display text-4xl font-bold md:text-5xl">
+            <span class="text-gold-gradient">{s.value.toLocaleString('en-US')}</span><span class="text-gold-400">{s.suffix}</span>
+          </p>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-silver-300">{s.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

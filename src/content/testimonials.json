@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sample-1",
+    "name": "Sample Customer",
+    "company": "Corporate Retreat",
+    "quote": "PLACEHOLDER — replace with a real customer review. The coach was spotless, our driver was early at every stop, and the booking process could not have been easier.",
+    "rating": 5
+  },
+  {
+    "id": "sample-2",
+    "name": "Sample Customer",
+    "company": "Wedding Party",
+    "quote": "PLACEHOLDER — replace with a real customer review. Our guests felt like VIPs from the hotel to the reception and back. Absolutely seamless from start to finish.",
+    "rating": 5
+  },
+  {
+    "id": "sample-3",
+    "name": "Sample Customer",
+    "company": "Youth Soccer Club",
+    "quote": "PLACEHOLDER — replace with a real customer review. Plenty of room for the team and all our gear, and the driver handled a packed tournament schedule perfectly.",
+    "rating": 5
+  }
+]

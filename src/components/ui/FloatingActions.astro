@@ -1,0 +1,24 @@
+---
+import { site } from '../../config/site';
+import Icon from './Icon.astro';
+---
+
+<div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3 print:hidden">
+  <a
+    href={site.contact.whatsappHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+    class="grid size-13 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.7)] transition hover:scale-105"
+  >
+    <Icon name="whatsapp" size={26} />
+  </a>
+  <a
+    href={site.contact.phoneHref}
+    aria-label={`Call ${site.contact.phone}`}
+    class="btn-gold relative grid size-13 place-items-center rounded-full"
+  >
+    <span class="absolute inset-0 animate-ping rounded-full bg-gold-500/40 motion-reduce:hidden" aria-hidden="true"></span>
+    <Icon name="phone" size={22} class="relative" />
+  </a>
+</div>

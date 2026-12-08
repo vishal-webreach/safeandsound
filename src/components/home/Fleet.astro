@@ -1,0 +1,90 @@
+---
+import { withBase } from '../../lib/paths';
+import { Image } from 'astro:assets';
+import { getFleet, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+const fleet = await getFleet({ featured: true });
+
+const amenityIcon = (a: string): IconName => {
+  const k = a.toLowerCase();
+  if (k.includes('wifi')) return 'wifi';
+  if (k.includes('outlet') || k.includes('usb') || k.includes('charg')) return 'plug';
+  if (k.includes('a/c') || k.includes('heat')) return 'snow';
+  if (k.includes('entertain')) return 'tv';
+  if (k.includes('restroom')) return 'restroom';
+  if (k.includes('audio')) return 'music';
+  if (k.includes('seat')) return 'seat';
+  if (k.includes('luggage') || k.includes('storage')) return 'briefcase';
+  return 'check-circle';
+};
+---
+
+<Section id="fleet" labelledby="fleet-title" theme="light">
+  <div class="container-site">
+    <SectionHeading id="fleet-title" eyebrow="Ride in Style" title="Our Luxury Fleet">
+      From 14-passenger executive Sprinters to 56-passenger motor coaches, every vehicle is detailed, inspected
+      and ready to impress.
+    </SectionHeading>
+
+    <ul class="snap-rail md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3" role="list">
+      {fleet.map((v) => (
+        <li class="w-[85%] sm:w-[60%] md:w-auto">
+          <article class="card-lux group flex h-full flex-col">
+            <div class="relative aspect-4/3 overflow-hidden bg-silver-100">
+              {v.data.image ? (
+                <Image
+                  src={v.data.image}
+                  alt={v.data.imageAlt ?? v.data.title}
+                  widths={[360, 540, 720]}
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 85vw"
+                  class="size-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              ) : (
+                <div class="grid size-full place-items-center text-gold-500/40"><Icon name="bus" size={96} /></div>
+              )}
+              {v.data.badge && (
+                <span class="absolute left-4 top-4 rounded-full bg-ink-950/90 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-gold-300 shadow-lg backdrop-blur">
+                  {v.data.badge}
+                </span>
+              )}
+              <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-ink-950 shadow-lg">
+                <Icon name="users" size={14} /> {v.data.passengers} seats
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-(--s-accent)">{v.data.category}</p>
+              <h3 class="mt-1.5 text-lg font-semibold uppercase tracking-wider">{v.data.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-(--s-muted)">{v.data.excerpt}</p>
+              <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-(--s-line) pt-5">
+                {v.data.amenities.map((a) => (
+                  <li class="flex items-center gap-2 text-[0.82rem]">
+                    <Icon name={amenityIcon(a)} size={15} class="shrink-0 text-gold-600" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-auto flex items-center justify-between gap-4 pt-6">
+                <a href={url.fleet(v)} class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-(--s-accent) transition hover:text-gold-500">
+                  View details<span class="sr-only"> for the {v.data.title}</span>
+                  <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+                </a>
+                <a href={withBase('/#quote')} class="btn-dark rounded-full px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.14em]">
+                  Get quote<span class="sr-only"> for the {v.data.title}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 text-center">
+      <Button href={withBase('/#quote')}>Check Vehicle Availability</Button>
+    </div>
+  </div>
+</Section>

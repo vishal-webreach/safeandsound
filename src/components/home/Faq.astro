@@ -1,0 +1,35 @@
+---
+/** FAQ accordion built on native <details>/<summary> — accessible, crawlable, zero JS. */
+import { getFaqs } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const faqs = await getFaqs();
+---
+
+<Section id="faq" labelledby="faq-title" theme="light">
+  <div class="container-site max-w-4xl">
+    <SectionHeading id="faq-title" eyebrow="Good to Know" title="Frequently Asked Questions" />
+
+    <div class="space-y-3">
+      {faqs.map((f, i) => (
+        <details
+          name="faq"
+          open={i === 0}
+          class="group rounded-xl border border-(--s-line) bg-white shadow-sm transition open:border-gold-500/60 open:bg-ivory-50 open:shadow-md"
+        >
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-left transition hover:text-(--s-accent) [&::-webkit-details-marker]:hidden">
+            <h3 class="font-sans text-base font-bold">{f.data.question}</h3>
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-ink-950 text-gold-300 transition group-open:rotate-180 group-open:bg-gold-500 group-open:text-ink-950">
+              <Icon name="chevron-down" size={16} />
+            </span>
+          </summary>
+          <div class="px-6 pb-6 text-sm leading-relaxed text-(--s-muted)">
+            <p>{f.data.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>

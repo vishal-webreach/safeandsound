@@ -1,0 +1,69 @@
+---
+import { withBase } from '../../lib/paths';
+import { Image } from 'astro:assets';
+import coachImg from '../../assets/images/about/charter-coach-ready-for-boarding.webp';
+import { site } from '../../config/site';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const points = [
+  'Background-checked, CDL-certified drivers',
+  'Spotless, late-model vehicles inspected before every trip',
+  'Transparent, all-inclusive pricing',
+  'One dedicated coordinator from booking to drop-off',
+];
+const years = site.stats[0];
+---
+
+<Section id="about" labelledby="about-title" theme="light">
+  <div class="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+    <div class="relative order-last mx-auto w-full max-w-xl lg:order-first">
+      <!-- gold frame offset behind the photo -->
+      <div class="absolute -bottom-4 -left-4 top-6 right-6 z-0 rounded-[1.75rem] border-2 border-gold-500/60" aria-hidden="true"></div>
+      <Image
+        src={coachImg}
+        alt="White Safe and Sound charter coach with its door open, ready for passengers to board"
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 576px, 100vw"
+        class="relative aspect-4/3 w-full rounded-[1.75rem] object-cover shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]"
+      />
+      <div class="absolute -bottom-8 right-4 rounded-2xl bg-ink-950 px-6 py-4 shadow-xl ring-1 ring-gold-500/40 sm:-right-6">
+        <p class="font-display text-4xl font-bold text-gold-gradient">{years.value}{years.suffix}</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-silver-200">{years.label}</p>
+      </div>
+    </div>
+
+    <div>
+      <SectionHeading id="about-title" eyebrow="Welcome Aboard" title="Safe and Sound Bus Transportation" align="left" class="mb-8!" />
+      <div class="space-y-5 text-base leading-relaxed md:text-lg">
+        <p>
+          Whether you're moving a wedding party across town, a corporate team to a conference, or a sports club to
+          a weekend tournament, <strong class="font-semibold text-(--s-heading)">{site.shortName}</strong> gets every
+          passenger there comfortably, punctually and — above all — safely.
+        </p>
+        <p>
+          Our fleet of coaches, minibuses and Sprinter vans is paired with professional drivers and a planning team
+          that sweats the details, so you can focus on the occasion instead of the logistics.
+        </p>
+      </div>
+
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {points.map((p) => (
+          <li class="flex items-start gap-3 text-sm font-medium text-(--s-heading)">
+            <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold-500 text-ink-950">
+              <Icon name="check" size={14} />
+            </span>
+            {p}
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <Button href={withBase('/#quote')}>Plan Your Trip</Button>
+        <Button href={withBase('/#fleet')} variant="outline">Explore the Fleet</Button>
+      </div>
+    </div>
+  </div>
+</Section>

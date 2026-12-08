@@ -1,0 +1,64 @@
+---
+import { withBase } from '../../lib/paths';
+import { Image } from 'astro:assets';
+import { getServices, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const services = await getServices({ featured: true });
+---
+
+<Section id="services" labelledby="services-title" theme="silver">
+  <div class="container-site">
+    <SectionHeading id="services-title" eyebrow="What We Do" title="Charter Bus Services">
+      From airport runs to multi-day tours, we tailor every trip around your group — with the right vehicle,
+      the right driver and a plan that runs like clockwork.
+    </SectionHeading>
+
+    <ul class="snap-rail md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4" role="list">
+      {services.map((s) => (
+        <li class="w-[82%] sm:w-[60%] md:w-auto">
+          <article class="card-lux group flex h-full flex-col">
+            <div class="relative aspect-16/10 overflow-hidden bg-silver-100">
+              {s.data.image && (
+                <Image
+                  src={s.data.image}
+                  alt=""
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 1024px) 300px, (min-width: 768px) 50vw, 82vw"
+                  class="size-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              )}
+              <div class="absolute inset-0 bg-linear-to-t from-ink-950/50 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative flex flex-1 flex-col px-6 pb-6">
+              <span class="-mt-7 mb-4 grid size-14 place-items-center rounded-2xl bg-ink-950 text-gold-400 shadow-lg ring-4 ring-white transition duration-300 group-hover:bg-gold-500 group-hover:text-ink-950">
+                <Icon name={s.data.icon} size={26} />
+              </span>
+              <h3 class="text-lg font-semibold uppercase tracking-wider">{s.data.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-(--s-muted)">{s.data.excerpt}</p>
+              <ul class="mt-5 space-y-2 border-t border-(--s-line) pt-5">
+                {s.data.highlights.map((h) => (
+                  <li class="flex items-center gap-2 text-[0.82rem]">
+                    <Icon name="check-circle" size={15} class="shrink-0 text-gold-600" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+              <a href={url.service(s)} class="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-bold uppercase tracking-[0.16em] text-(--s-accent) transition hover:text-gold-500">
+                Learn more<span class="sr-only"> about {s.data.title}</span>
+                <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 text-center">
+      <Button href={withBase('/#quote')}>Book Your Charter</Button>
+    </div>
+  </div>
+</Section>

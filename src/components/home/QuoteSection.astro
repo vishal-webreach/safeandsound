@@ -1,0 +1,26 @@
+---
+import { site } from '../../config/site';
+import QuoteForm from '../forms/QuoteForm.tsx';
+import Icon from '../ui/Icon.astro';
+---
+
+<!-- Transparent section (theme tokens only) so the card can float over the hero photo -->
+<section id="quote" aria-labelledby="quote-title" class="theme-light relative z-10 bg-transparent pb-6">
+  <div class="container-site">
+    <div class="relative mx-auto -mt-24 max-w-6xl overflow-hidden rounded-3xl bg-white shadow-[0_50px_100px_-30px_rgba(0,0,0,0.6)] ring-1 ring-gold-500/30 md:-mt-48 lg:-mt-52">
+      <div class="h-1.5 bg-[linear-gradient(90deg,#8e6620,#e4b955,#f6e2a8,#d4a537,#8e6620)]" aria-hidden="true"></div>
+      <div class="px-5 py-8 sm:px-8 md:px-10 md:py-10">
+        <div class="mb-7 flex flex-col items-center gap-3 text-center md:mb-8">
+          <span class="inline-flex items-center gap-2 rounded-full bg-(--s-icon-bg) px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-(--s-accent)">
+            <Icon name="clock" size={12} /> Fast response · No obligation
+          </span>
+          <h2 id="quote-title" class="text-2xl font-semibold uppercase tracking-[0.08em] md:text-3xl">
+            Request Your <span class="text-gold-gradient">Free Quote</span>
+          </h2>
+        </div>
+        <!-- React island: hydrates only when scrolled into view -->
+        <QuoteForm client:visible={{ rootMargin: '200px' }} fallbackEmail={site.contact.email} />
+      </div>
+    </div>
+  </div>
+</section>

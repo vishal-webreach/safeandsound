@@ -1,0 +1,31 @@
+---
+import Ornament from './Ornament.astro';
+
+interface Props {
+  /** Script eyebrow above the title, e.g. "Our Services" */
+  eyebrow?: string;
+  title: string;
+  /** id applied to the <h2>, used for aria-labelledby on the parent section */
+  id: string;
+  align?: 'center' | 'left';
+  class?: string;
+}
+
+const { eyebrow, title, id, align = 'center', class: className } = Astro.props;
+const centered = align === 'center';
+---
+
+<header class:list={['mb-12 md:mb-16', centered ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl', className]}>
+  {eyebrow && <p class="font-script text-3xl leading-none text-(--s-script) md:text-4xl">{eyebrow}</p>}
+  <h2 id={id} class="mt-2 text-3xl font-semibold uppercase tracking-[0.08em] md:text-[2.6rem] md:leading-tight">
+    <span class="section-title box-decoration-clone">{title}</span>
+  </h2>
+  <Ornament class:list={['mt-5', !centered && 'justify-start']} />
+  {
+    Astro.slots.has('default') && (
+      <div class="mt-6 text-base leading-relaxed text-(--s-muted) md:text-lg">
+        <slot />
+      </div>
+    )
+  }
+</header>

@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Brand tokens — derived from the Safe and Sound logo:
+   deep black, warm metallic gold, polished silver.
+   Black is reserved for brand moments (header, hero, stats, footer);
+   content sections use white, silver and ivory surfaces.
+------------------------------------------------------------------- */
+@theme {
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
+
+  --color-ink-950: #050505;
+  --color-ink-900: #0b0b0c;
+  --color-ink-850: #101011;
+  --color-ink-800: #151517;
+  --color-ink-700: #1e1e21;
+  --color-ink-600: #2a2a2e;
+  --color-ink-500: #3a3a3f;
+
+  --color-gold-100: #fbf1d4;
+  --color-gold-200: #f6e2a8;
+  --color-gold-300: #efcf7c;
+  --color-gold-400: #e4b955;
+  --color-gold-500: #d4a537;
+  --color-gold-600: #b6862a;
+  --color-gold-700: #8e6620;
+  --color-gold-800: #5f4416;
+
+  --color-silver-50: #fafafa;
+  --color-silver-100: #f1f1f3;
+  --color-silver-200: #dcdce0;
+  --color-silver-300: #bfbfc6;
+  --color-silver-400: #9a9aa3;
+  --color-silver-500: #76767f;
+
+  --color-ivory-50: #fdfbf6;
+  --color-ivory-100: #f8f3e7;
+
+  --container-site: 80rem;
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Section themes — semantic surface tokens consumed by components
+   (e.g. bg-(--s-card), text-(--s-muted), border-(--s-line)).
+------------------------------------------------------------------- */
+:root,
+.theme-light {
+  --s-bg: #ffffff;
+  --s-card: #ffffff;
+  --s-text: #3b3b42;
+  --s-muted: #5c5c66;
+  --s-heading: #0b0b0c;
+  --s-line: rgb(11 11 12 / 0.09);
+  --s-accent: var(--color-gold-700);       /* AA-contrast gold for text on light */
+  --s-script: var(--color-gold-600);       /* large decorative script */
+  --s-icon-bg: #f7efd9;
+  --s-field-bg: #ffffff;
+  --s-field-line: #d6d6dc;
+  --s-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -22px rgb(0 0 0 / 0.22);
+  --s-shadow-hover: 0 1px 2px rgb(0 0 0 / 0.04), 0 28px 50px -22px rgb(142 102 32 / 0.35);
+}
+
+.theme-silver {
+  --s-bg: linear-gradient(180deg, #f4f5f7 0%, #e9ebef 100%);
+  --s-icon-bg: #f7efd9;
+}
+
+.theme-ivory {
+  --s-bg: linear-gradient(180deg, var(--color-ivory-50) 0%, var(--color-ivory-100) 100%);
+}
+
+.theme-dark {
+  --s-bg: var(--color-ink-950);
+  --s-card: var(--color-ink-850);
+  --s-text: var(--color-silver-300);
+  --s-muted: var(--color-silver-400);
+  --s-heading: var(--color-silver-50);
+  --s-line: rgb(255 255 255 / 0.09);
+  --s-accent: var(--color-gold-300);
+  --s-script: var(--color-gold-400);
+  --s-icon-bg: rgb(212 165 55 / 0.15);
+  --s-field-bg: var(--color-ink-900);
+  --s-field-line: rgb(255 255 255 / 0.12);
+  --s-shadow: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.8);
+  --s-shadow-hover: 0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 24px 48px -20px rgb(212 165 55 / 0.25);
+}
+
+@layer base {
+  /* In the base layer so utility classes on the same element can still override */
+  .theme-light,
+  .theme-silver,
+  .theme-ivory,
+  .theme-dark {
+    background: var(--s-bg);
+    color: var(--s-text);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans antialiased;
+    color: var(--s-text);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    color: var(--s-heading);
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    @apply bg-gold-500 text-ink-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-(--container-site) px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Metallic gold text, echoing the logo lettering */
+  .text-gold-gradient {
+    background: linear-gradient(100deg, #8e6620 0%, #e4b955 28%, #f6e2a8 45%, #d4a537 62%, #8e6620 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Polished silver text, echoing "Safe and Sound" lettering (for dark surfaces) */
+  .text-silver-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #dcdce0 45%, #9a9aa3 70%, #f1f1f3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Section titles: solid ink on light surfaces, polished silver on dark ones */
+  .section-title {
+    color: var(--s-heading);
+  }
+  .theme-dark .section-title {
+    background: linear-gradient(180deg, #ffffff 0%, #dcdce0 45%, #9a9aa3 70%, #f1f1f3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-rule {
+    background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+  }
+
+  /* Card surface — adapts to the section theme */
+  .card-lux {
+    @apply relative overflow-hidden rounded-2xl border transition duration-300;
+    background: var(--s-card);
+    border-color: var(--s-line);
+    box-shadow: var(--s-shadow);
+  }
+  .card-lux:hover {
+    border-color: rgb(212 165 55 / 0.5);
+    box-shadow: var(--s-shadow-hover);
+  }
+
+  /* Form controls — adapt to the section theme */
+  .field {
+    @apply w-full rounded-lg border px-4 py-3 text-sm transition outline-none;
+    background: var(--s-field-bg);
+    border-color: var(--s-field-line);
+    color: var(--s-heading);
+  }
+  .field::placeholder { color: var(--s-muted); }
+  .field:focus {
+    @apply border-gold-500 ring-2 ring-gold-500/25;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-red-500;
+  }
+
+  /* ------------------------------------------------------------------
+     Buttons — one shared hover: the metallic gold gradient slides toward
+     its deeper bronze end (the "Send Message" button is the reference).
+  ------------------------------------------------------------------- */
+  .btn-gold,
+  .btn-outline,
+  .btn-dark {
+    --btn-gradient: linear-gradient(110deg, #8e6620, #e4b955 35%, #fbf1d4 50%, #d4a537 65%, #8e6620);
+    transition:
+      background-position 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  /* Solid gold: gradient slides on hover */
+  .btn-gold {
+    background-image: var(--btn-gradient);
+    background-size: 220% 100%;
+    background-position: 0% 0;
+    color: var(--color-ink-950);
+    box-shadow: 0 8px 30px -10px rgb(212 165 55 / 0.6);
+  }
+  .btn-gold:hover,
+  .btn-gold:focus-visible {
+    background-position: 100% 0;
+  }
+
+  /* Outline & dark: fade in the same hovered gold gradient */
+  .btn-outline,
+  .btn-dark {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .btn-outline::before,
+  .btn-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--btn-gradient);
+    background-size: 220% 100%;
+    background-position: 0% 0;
+    opacity: 0;
+    transition: opacity 0.3s ease, background-position 0.3s ease;
+  }
+  .btn-outline:hover::before,
+  .btn-outline:focus-visible::before,
+  .btn-dark:hover::before,
+  .btn-dark:focus-visible::before {
+    opacity: 1;
+    background-position: 100% 0;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-gold-500);
+    color: var(--s-accent);
+  }
+  .btn-dark {
+    background-color: var(--color-ink-950);
+    color: var(--color-gold-300);
+  }
+  .btn-outline:hover,
+  .btn-outline:focus-visible,
+  .btn-dark:hover,
+  .btn-dark:focus-visible {
+    color: var(--color-ink-950);
+    border-color: transparent;
+    box-shadow: 0 8px 30px -10px rgb(212 165 55 / 0.6);
+  }
+
+  /* Horizontal snap rail for mobile carousels (zero JS) */
+  .snap-rail {
+    @apply -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:px-6;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold-500) transparent;
+  }
+  .snap-rail > * {
+    @apply shrink-0 snap-start;
+  }
+}

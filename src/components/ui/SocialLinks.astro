@@ -1,0 +1,40 @@
+---
+import { site, type SocialLink } from '../../config/site';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  size?: number;
+  variant?: 'plain' | 'circle';
+  class?: string;
+}
+const { size = 16, variant = 'plain', class: className } = Astro.props;
+
+const iconFor: Record<SocialLink['name'], IconName> = {
+  Facebook: 'facebook',
+  Instagram: 'instagram',
+  X: 'x',
+  TikTok: 'tiktok',
+  YouTube: 'globe',
+};
+---
+
+<ul class:list={['flex items-center', variant === 'circle' ? 'gap-3' : 'gap-4', className]}>
+  {site.social.map((s) => (
+    <li>
+      <a
+        href={s.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${site.shortName} on ${s.name}`}
+        class:list={[
+          'transition',
+          variant === 'circle'
+            ? 'btn-outline grid size-10 place-items-center rounded-full'
+            : 'text-silver-400 hover:text-gold-300',
+        ]}
+      >
+        <Icon name={iconFor[s.name]} size={size} />
+      </a>
+    </li>
+  ))}
+</ul>

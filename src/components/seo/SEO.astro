@@ -1,0 +1,58 @@
+---
+/**
+ * Head metadata: title, description, canonical, Open Graph, Twitter, icons & JSON-LD.
+ */
+import { site } from '../../config/site';
+import { withBase } from '../../lib/paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Path or absolute URL. Defaults to the current page. */
+  canonical?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  /** One or more JSON-LD objects. */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description = site.description, image = site.ogImage, canonical, noindex = false, type = 'website', schema } = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.shortName}` : `${site.name} | Luxury Charter Bus & Minibus Rentals`;
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site ?? Astro.url);
+const imageURL = new URL(withBase(image), Astro.site ?? Astro.url);
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+<meta name="theme-color" content={site.themeColor} />
+
+<link rel="icon" href={withBase("/favicon.ico")} sizes="48x48" />
+<link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+<link rel="manifest" href={withBase("/site.webmanifest")} />
+<link rel="sitemap" href={withBase("/sitemap-index.xml")} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={site.name} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
+
+{schemas.map((s) => <script type="application/ld+json" is:inline set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}

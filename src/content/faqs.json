@@ -1,0 +1,56 @@
+[
+  {
+    "id": "services-offered",
+    "order": 1,
+    "question": "What types of bus rental services do you offer?",
+    "answer": "We provide chauffeured charter buses, minibuses and executive Sprinter vans for city tours, corporate events, airport transfers, weddings and family events, sports teams, event and parking shuttles, private transportation and international group travel."
+  },
+  {
+    "id": "get-quote",
+    "order": 2,
+    "question": "How do I get a quote for a bus rental?",
+    "answer": "Fill in the free quote form on this page or call us. Share your group size, pickup and drop-off locations, dates and times, and we'll send a clear, all-inclusive quote — usually within a few business hours."
+  },
+  {
+    "id": "vehicle-sizes",
+    "order": 3,
+    "question": "What sizes of vehicles are available?",
+    "answer": "Our fleet ranges from 14-passenger executive Sprinter vans and 24–28 passenger minibuses to 31–40 passenger mini coaches and 56-passenger luxury motor coaches, so we can match almost any group size."
+  },
+  {
+    "id": "restrooms",
+    "order": 4,
+    "question": "Are your buses equipped with restrooms?",
+    "answer": "Our mini coaches and full-size motor coaches include onboard restrooms. Smaller vans and minibuses do not, so for longer trips we plan comfort stops into your itinerary."
+  },
+  {
+    "id": "food-drinks",
+    "order": 5,
+    "question": "Can we bring food and drinks on board?",
+    "answer": "Light snacks and non-alcoholic drinks are welcome on most trips. Policies for alcohol vary by vehicle and local law — just let us know your plans when booking and we'll confirm what's allowed."
+  },
+  {
+    "id": "wifi",
+    "order": 6,
+    "question": "Is Wi-Fi available on your vehicles?",
+    "answer": "Yes. Wi-Fi, charging ports and climate control are available on most of our fleet. Confirm specific amenities for your vehicle when you request a quote."
+  },
+  {
+    "id": "advance-booking",
+    "order": 7,
+    "question": "How far in advance should I book?",
+    "answer": "We recommend booking 2–4 weeks ahead, and 2–3 months ahead for weddings, holidays, graduation season and large events. We do our best to accommodate last-minute requests whenever a vehicle is available."
+  },
+  {
+    "id": "drivers",
+    "order": 8,
+    "question": "Are your drivers experienced and licensed?",
+    "answer": "Every driver holds a valid commercial driver's license (CDL), passes background checks and drug testing, and receives ongoing safety training. Professionalism and courtesy are part of every trip."
+  },
+  {
+    "id": "cancellation",
+    "order": 9,
+    "question": "What is your cancellation policy?",
+    "answer": "Cancellation terms depend on the vehicle and how close to the trip date you cancel. Full details are included in your quote and booking confirmation so there are never any surprises."
+  }
+]

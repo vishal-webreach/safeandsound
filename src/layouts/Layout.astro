@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import SEO from '../components/seo/SEO.astro';
+import Header from '../components/header/Header.astro';
+import Footer from '../components/footer/Footer.astro';
+import FloatingActions from '../components/ui/FloatingActions.astro';
+
+type Props = import('astro/types').ComponentProps<typeof SEO>;
+
+const seo = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Self-hosted fonts; preload only the weights used above the fold -->
+    <Font cssVariable="--font-manrope" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-cinzel" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-great-vibes" />
+
+    <SEO {...seo} />
+    <slot name="head" />
+  </head>
+  <body class="min-h-dvh">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-full focus:bg-gold-500 focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-ink-950"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingActions />
+  </body>
+</html>

@@ -1,0 +1,98 @@
+---
+import { withBase } from '../../lib/paths';
+/**
+ * Mobile menu built on the native Popover API + <details> accordions.
+ * Escape-to-close, focus return & top-layer rendering come from the browser — no framework JS.
+ */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  links: { label: string; href: string; children?: { label: string; href: string }[] }[];
+  phone: string;
+  phoneHref: string;
+}
+const { links, phone, phoneHref } = Astro.props;
+---
+
+<button
+  type="button"
+  popovertarget="mobile-menu"
+  aria-label="Open menu"
+  class="grid size-11 place-items-center rounded-full border border-gold-500/40 text-gold-300 transition hover:bg-gold-500/10"
+>
+  <Icon name="menu" size={22} />
+</button>
+
+<div
+  id="mobile-menu"
+  popover
+  aria-label="Site menu"
+  class="m-0 h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto border-0 bg-ink-950/98 p-0 text-silver-200 backdrop-blur-md [&:popover-open]:flex"
+>
+  <div class="flex items-center justify-between border-b border-white/8 px-5 py-4">
+    <span class="font-display text-sm uppercase tracking-[0.3em] text-gold-300">Menu</span>
+    <button
+      type="button"
+      popovertarget="mobile-menu"
+      popovertargetaction="hide"
+      aria-label="Close menu"
+      class="grid size-11 place-items-center rounded-full border border-gold-500/40 text-gold-300"
+    >
+      <Icon name="close" size={22} />
+    </button>
+  </div>
+
+  <nav aria-label="Mobile" class="flex-1 px-5 py-6">
+    <ul class="divide-y divide-white/6">
+      {links.map((link) => (
+        <li>
+          {link.children?.length ? (
+            <details name="mobile-nav" class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between py-4 font-display text-lg uppercase tracking-[0.12em] text-silver-100 [&::-webkit-details-marker]:hidden">
+                {link.label}
+                <Icon name="chevron-down" size={20} class="text-gold-400 transition-transform group-open:rotate-180" />
+              </summary>
+              <ul class="grid gap-1 pb-4 pl-3">
+                <li>
+                  <a href={link.href} class="block py-2 text-sm font-semibold text-gold-300">View all {link.label.toLowerCase()}</a>
+                </li>
+                {link.children.map((c) => (
+                  <li>
+                    <a href={c.href} class="block py-2 text-sm text-silver-300 hover:text-gold-200">{c.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            <a href={link.href} class="block py-4 font-display text-lg uppercase tracking-[0.12em] text-silver-100 hover:text-gold-200">
+              {link.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="grid gap-3 border-t border-white/8 p-5">
+    <a href={withBase('/#quote')} class="btn-gold rounded-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.16em]">Get a Free Quote</a>
+    <a href={phoneHref} class="btn-outline rounded-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.16em]">Call {phone}</a>
+  </div>
+</div>
+
+<style>
+  /* Lock page scroll while the menu is open */
+  :global(html:has(#mobile-menu:popover-open)) {
+    overflow: hidden;
+  }
+  #mobile-menu::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+</style>
+
+<script>
+  // Close the menu after following an in-page link (#section anchors don't navigate away).
+  const menu = document.getElementById('mobile-menu');
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) menu.hidePopover();
+  });
+</script>

@@ -1,0 +1,71 @@
+---
+import { Picture } from 'astro:assets';
+import heroImg from '../../assets/images/hero/luxury-coaches-golden-hour.webp';
+import { site } from '../../config/site';
+import Button from '../ui/Button.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+const trust: { icon: IconName; label: string }[] = [
+  { icon: 'shield', label: 'Licensed & Fully Insured' },
+  { icon: 'users', label: 'Professional CDL Drivers' },
+  { icon: 'headset', label: '24/7 Dispatch Support' },
+  { icon: 'star', label: 'Late-Model Luxury Fleet' },
+];
+---
+
+<section aria-labelledby="hero-title" class="theme-dark relative isolate flex min-h-170 items-center overflow-hidden pb-32 pt-14 md:min-h-205 md:pb-60 md:pt-16 lg:pb-64">
+  <!-- Background photo (LCP image: preloaded with high priority) -->
+  <Picture
+    src={heroImg}
+    alt=""
+    formats={['avif', 'webp']}
+    widths={[640, 960, 1280]}
+    sizes="100vw"
+    priority
+    class="absolute inset-0 -z-20 size-full object-cover object-[70%_center]"
+    pictureAttributes={{ class: 'contents' }}
+  />
+  <!-- Brand overlays: black fade from the left, gold glow, soft fade into the page -->
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,5,5,0.92)_0%,rgba(5,5,5,0.7)_42%,rgba(5,5,5,0.1)_100%)]"></div>
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_80%_100%,rgba(212,165,55,0.25),transparent_70%)]"></div>
+  <div aria-hidden="true" class="gold-rule absolute inset-x-0 bottom-0 h-px"></div>
+
+  <div class="container-site">
+    <div class="max-w-2xl">
+      <p class="animate-fade-up font-script text-4xl text-gold-400 md:text-5xl">Travel Safe and Sound</p>
+
+      <h1
+        id="hero-title"
+        class="animate-fade-up mt-3 text-4xl font-semibold uppercase leading-[1.1] tracking-[0.04em] [animation-delay:80ms] sm:text-5xl lg:text-[3.6rem]"
+      >
+        <span class="text-silver-gradient">Luxury Charter Bus</span>
+        <span class="text-gold-gradient block">&amp; Minibus Rentals</span>
+      </h1>
+
+      <p class="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-silver-200 [animation-delay:160ms] md:text-lg">
+        Chauffeured motor coaches, executive minibuses and Sprinter vans for corporate events, weddings,
+        airport transfers, sports teams and group tours — on time, immaculate and always safe.
+      </p>
+
+      <div class="animate-fade-up mt-9 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:gap-4">
+        <Button href="#quote" size="lg">
+          Get a Free Quote
+          <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-1" />
+        </Button>
+        <Button href={site.contact.phoneHref} variant="outline" size="lg" class="backdrop-blur-sm">
+          <Icon name="phone" size={16} />
+          {site.contact.phone}
+        </Button>
+      </div>
+
+      <ul class="mt-10 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-8">
+        {trust.map((t) => (
+          <li class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-silver-200">
+            <Icon name={t.icon} size={18} class="shrink-0 text-gold-400" />
+            {t.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,166 @@
+---
+import { withBase } from '../../lib/paths';
+/**
+ * Two-tier luxury header (solid black — matches the logo).
+ *
+ * Desktop: row 1 = phone · centered logo · quote CTA; row 2 = centered nav bar.
+ * The whole <header> is sticky with a negative top equal to row 1's height, so on scroll
+ * row 1 slides away and only the nav bar stays pinned. A tiny script sets data-scrolled,
+ * which fades a compact logo + CTA into the pinned bar.
+ * Mobile: a single compact row (menu · logo · call) that stays pinned.
+ */
+import { Image } from 'astro:assets';
+import logo from '../../assets/images/brand/logo.png';
+import { site, nav, type NavItem as NavItemT, type NavKey } from '../../config/site';
+import { getServices, getFleet, getDestinations, url } from '../../lib/content';
+import NavItem from './NavItem.astro';
+import MobileMenu from './MobileMenu.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+// Dropdown menus are generated from content collections at build time.
+const [services, fleet, destinations] = await Promise.all([getServices(), getFleet(), getDestinations()]);
+const dropdowns: Record<NavKey, { label: string; href: string }[]> = {
+  services: services.map((s) => ({ label: s.data.title, href: url.service(s) })),
+  fleet: fleet.map((f) => ({ label: f.data.title, href: url.fleet(f) })),
+  locations: destinations.map((d) => ({ label: d.data.title, href: url.destination(d) })),
+};
+const withChildren = (item: NavItemT) => ({
+  label: item.label,
+  href: item.href,
+  children: item.dropdown ? dropdowns[item.dropdown] : undefined,
+});
+const links = nav.map(withChildren);
+const { contact } = site;
+---
+
+<header
+  id="site-header"
+  data-scrolled="false"
+  class="group/header theme-dark sticky top-0 z-50 bg-ink-950 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] xl:-top-28"
+>
+  <!-- ───────── Row 1: brand bar ───────── -->
+  <div class="relative overflow-hidden">
+    <!-- soft gold halo behind the logo -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-1/2 top-1/2 h-40 w-130 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(212,165,55,0.22),transparent)]"
+    ></div>
+
+    <div class="container-site relative grid h-18 grid-cols-[auto_1fr_auto] items-center gap-4 xl:h-28 xl:grid-cols-[1fr_auto_1fr] xl:gap-10">
+      <!-- Mobile: menu toggle (native popover, zero framework JS) -->
+      <div class="xl:hidden">
+        <MobileMenu links={links} phone={contact.phone} phoneHref={contact.phoneHref} />
+      </div>
+
+      <!-- Desktop: phone -->
+      <a href={contact.phoneHref} class="group hidden items-center gap-3 justify-self-start xl:flex">
+        <span class="grid size-12 place-items-center rounded-full border border-gold-500/50 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-ink-950">
+          <Icon name="phone" size={20} />
+        </span>
+        <span>
+          <span class="block text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-silver-400">Call 24/7 Dispatch</span>
+          <span class="block font-display text-lg font-semibold tracking-[0.04em] text-silver-50 transition group-hover:text-gold-300">{contact.phone}</span>
+        </span>
+      </a>
+
+      <!-- Centered logo -->
+      <a href={withBase('/')} class="mx-auto block shrink-0 transition hover:brightness-110" aria-label={`${site.name} — Home`}>
+        <Image
+          src={logo}
+          alt={site.name}
+          width={600}
+          widths={[180, 300, 450, 600]}
+          sizes="(min-width: 1280px) 290px, 180px"
+          class="h-14.5 w-auto xl:h-24"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </a>
+
+      <!-- Desktop: email + quote CTA -->
+      <div class="hidden items-center justify-self-end gap-5 xl:flex">
+        <a
+          href={`mailto:${contact.email}`}
+          class="grid size-12 place-items-center rounded-full border border-white/15 text-silver-300 transition hover:border-gold-500 hover:text-gold-300"
+          aria-label={`Email ${contact.email}`}
+        >
+          <Icon name="mail" size={20} />
+        </a>
+        <Button href={withBase('/#quote')}>
+          Get a Free Quote
+          <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+        </Button>
+      </div>
+
+      <!-- Mobile: call button -->
+      <a
+        href={contact.phoneHref}
+        class="btn-gold grid size-11 place-items-center rounded-full xl:hidden"
+        aria-label={`Call ${contact.phone}`}
+      >
+        <Icon name="phone" size={20} />
+      </a>
+    </div>
+  </div>
+
+  <!-- ───────── Row 2: navigation bar (desktop) ───────── -->
+  <div class="relative hidden h-14 bg-ink-900 xl:block">
+    <span class="gold-rule absolute inset-x-0 top-0 h-px opacity-60" aria-hidden="true"></span>
+    <span class="gold-rule absolute inset-x-0 bottom-0 h-px" aria-hidden="true"></span>
+
+    <div class="container-site relative flex h-full items-center justify-center">
+      <!-- compact logo, shown once the brand bar has scrolled away -->
+      <a
+        href={withBase('/')}
+        tabindex="-1"
+        aria-hidden="true"
+        class="pointer-events-none absolute left-8 top-1/2 -translate-x-3 -translate-y-1/2 opacity-0 transition duration-300 group-data-[scrolled=true]/header:pointer-events-auto group-data-[scrolled=true]/header:translate-x-0 group-data-[scrolled=true]/header:opacity-100"
+      >
+        <Image src={logo} alt="" width={300} widths={[150, 300]} sizes="126px" class="h-10 w-auto" loading="lazy" />
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="flex items-center gap-9">
+          {links.map((item, i) => <NavItem {...item} align={i >= links.length - 3 ? 'right' : 'left'} />)}
+        </ul>
+      </nav>
+
+      <!-- compact CTA, shown once the brand bar has scrolled away -->
+      <a
+        href={withBase('/#quote')}
+        tabindex="-1"
+        aria-hidden="true"
+        class="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 translate-x-3 btn-gold rounded-full px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] opacity-0 [transition:opacity_.3s,translate_.3s,background-position_.3s] group-data-[scrolled=true]/header:pointer-events-auto group-data-[scrolled=true]/header:translate-x-0 group-data-[scrolled=true]/header:opacity-100"
+      >
+        Free Quote
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile: gold hairline under the single row -->
+  <span class="gold-rule absolute inset-x-0 bottom-0 h-px xl:hidden" aria-hidden="true"></span>
+</header>
+
+<script>
+  // Toggle data-scrolled once the brand bar (112px) has scrolled out of view.
+  const header = document.getElementById('site-header');
+  if (header) {
+    let ticking = false;
+    const update = () => {
+      header.dataset.scrolled = String(window.scrollY > 100);
+      ticking = false;
+    };
+    update(); // correct state immediately after a refresh that restores scroll position
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>

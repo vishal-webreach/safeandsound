@@ -1,0 +1,27 @@
+---
+/**
+ * Page section wrapper. `theme` sets the surface + semantic colour tokens
+ * (see .theme-* in global.css) so child components adapt automatically.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+export type SectionTheme = 'light' | 'silver' | 'ivory' | 'dark';
+
+interface Props extends HTMLAttributes<'section'> {
+  theme?: SectionTheme;
+  /** id of the section's heading, for aria-labelledby */
+  labelledby: string;
+  /** Remove default vertical padding */
+  flush?: boolean;
+}
+
+const { theme = 'light', labelledby, flush = false, class: className, ...rest } = Astro.props;
+---
+
+<section
+  aria-labelledby={labelledby}
+  class:list={[`theme-${theme}`, 'relative', !flush && 'py-20 md:py-28', className]}
+  {...rest}
+>
+  <slot />
+</section>

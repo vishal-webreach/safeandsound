@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import QuoteSection from '../components/home/QuoteSection.astro';
+import About from '../components/home/About.astro';
+import Services from '../components/home/Services.astro';
+import Fleet from '../components/home/Fleet.astro';
+import WhyChooseUs from '../components/home/WhyChooseUs.astro';
+import Destinations from '../components/home/Destinations.astro';
+import Gallery from '../components/home/Gallery.astro';
+import Stats from '../components/home/Stats.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import Faq from '../components/home/Faq.astro';
+import Contact from '../components/home/Contact.astro';
+
+import { getImage } from 'astro:assets';
+import logo from '../assets/images/brand/logo.png';
+import { getFaqs, getServices } from '../lib/content';
+import { faqSchema, organizationSchema, servicesSchema, websiteSchema } from '../lib/schema';
+
+const siteURL = Astro.site ?? Astro.url;
+const [faqs, services, logoImg] = await Promise.all([
+  getFaqs(),
+  getServices(),
+  getImage({ src: logo, width: 600, format: 'png' }),
+]);
+
+const schema = [
+  organizationSchema(siteURL, logoImg.src),
+  websiteSchema(siteURL),
+  servicesSchema(siteURL, services),
+  faqSchema(faqs),
+];
+---
+
+<Layout
+  description="Safe and Sound Bus Transportation — luxury charter bus, minibus & Sprinter van rentals with professional drivers for corporate events, weddings, airport transfers, sports teams and group tours. Get a free quote today."
+  schema={schema}
+>
+  <Hero />
+  <QuoteSection />
+  <About />
+  <Services />
+  <Fleet />
+  <WhyChooseUs />
+  <Destinations />
+  <Gallery />
+  <Stats />
+  <Testimonials />
+  <Faq />
+  <Contact />
+</Layout>

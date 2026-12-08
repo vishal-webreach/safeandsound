@@ -1,0 +1,82 @@
+---
+import { withBase } from '../../lib/paths';
+import { Image } from 'astro:assets';
+import logo from '../../assets/images/brand/logo.png';
+import { site, formatAddress, nav } from '../../config/site';
+import { getServices, getFleet, url } from '../../lib/content';
+import SocialLinks from '../ui/SocialLinks.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+const [services, fleet] = await Promise.all([getServices(), getFleet()]);
+const year = new Date().getFullYear();
+const { contact } = site;
+
+const columns = [
+  { title: 'Quick Links', links: nav.map((n) => ({ label: n.label, href: n.href })) },
+  { title: 'Services', links: services.map((s) => ({ label: s.data.title, href: url.service(s) })) },
+  { title: 'Our Fleet', links: fleet.map((f) => ({ label: f.data.title, href: url.fleet(f) })) },
+];
+---
+
+<footer class="theme-dark relative overflow-hidden border-t border-gold-500/25 bg-ink-950">
+  <div class="gold-rule absolute inset-x-0 top-0 h-px" aria-hidden="true"></div>
+
+  <!-- CTA band -->
+  <div class="container-site py-14 md:py-16">
+    <div class="flex flex-col items-center justify-between gap-6 rounded-3xl border border-gold-500/25 bg-[radial-gradient(80%_140%_at_50%_0%,rgba(212,165,55,0.18),transparent_70%)] px-6 py-10 text-center md:flex-row md:px-12 md:text-left">
+      <div>
+        <p class="font-script text-3xl text-gold-400">Ready when you are</p>
+        <p class="mt-1 font-display text-2xl font-semibold uppercase tracking-[0.06em] text-silver-50 md:text-3xl">Let's plan your next group trip</p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <Button href={withBase('/#quote')}>Get a Free Quote</Button>
+        <Button href={contact.phoneHref} variant="outline"><Icon name="phone" size={14} /> {contact.phone}</Button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-site grid grid-cols-2 gap-x-6 gap-y-12 border-t border-white/6 py-14 md:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr]">
+    <div class="col-span-2 md:col-span-3 lg:col-span-1">
+      <a href={withBase('/')} aria-label={`${site.name} — Home`} class="inline-block">
+        <Image src={logo} alt={site.name} width={480} widths={[240, 480]} sizes="240px" class="h-20 w-auto" loading="lazy" />
+      </a>
+      <p class="mt-5 max-w-xs text-sm leading-relaxed text-silver-400">
+        Luxury charter bus, minibus and Sprinter van rentals with professional drivers. {site.tagline}
+      </p>
+      <SocialLinks variant="circle" size={15} class="mt-6" />
+    </div>
+
+    {columns.map((col) => (
+      <nav aria-label={col.title}>
+        <h2 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-gold-300">{col.title}</h2>
+        <span class="mt-3 block h-px w-10 bg-gold-500" aria-hidden="true"></span>
+        <ul class="mt-5 space-y-2.5">
+          {col.links.map((l) => (
+            <li>
+              <a href={l.href} class="text-sm text-silver-400 transition hover:text-gold-200">{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+
+    <div class="col-span-2 md:col-span-3 lg:col-span-1">
+      <h2 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-gold-300">Get in Touch</h2>
+      <span class="mt-3 block h-px w-10 bg-gold-500" aria-hidden="true"></span>
+      <address class="mt-5 space-y-3.5 text-sm not-italic text-silver-400">
+        <a href={contact.phoneHref} class="flex items-start gap-3 hover:text-gold-200"><Icon name="phone" size={16} class="mt-0.5 shrink-0 text-gold-400" />{contact.phone}</a>
+        <a href={`mailto:${contact.email}`} class="flex items-start gap-3 break-all hover:text-gold-200"><Icon name="mail" size={16} class="mt-0.5 shrink-0 text-gold-400" />{contact.email}</a>
+        <p class="flex items-start gap-3"><Icon name="pin" size={16} class="mt-0.5 shrink-0 text-gold-400" />{formatAddress()}</p>
+        <p class="flex items-start gap-3"><Icon name="clock" size={16} class="mt-0.5 shrink-0 text-gold-400" />{contact.hours}</p>
+      </address>
+    </div>
+  </div>
+
+  <div class="border-t border-white/6">
+    <div class="container-site flex flex-col items-center justify-between gap-2 py-6 text-xs text-silver-500 sm:flex-row">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p class="font-script text-lg text-gold-500/70">Travel Safe and Sound</p>
+    </div>
+  </div>
+</footer>

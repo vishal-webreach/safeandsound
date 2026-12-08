@@ -1,0 +1,50 @@
+---
+/** Desktop nav item. Dropdowns are pure CSS (hover + focus-within) — no JS shipped. */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+  align?: 'left' | 'right';
+}
+
+const { label, href, children = [], align = 'left' } = Astro.props;
+const linkCls =
+  'relative inline-flex items-center gap-1 py-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-silver-200 transition hover:text-gold-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-gold-400 after:transition-transform hover:after:scale-x-100';
+---
+
+{
+  children.length === 0 ? (
+    <li>
+      <a href={href} class={linkCls}>{label}</a>
+    </li>
+  ) : (
+    <li class="group relative">
+      <a href={href} class={linkCls} aria-haspopup="true">
+        {label}
+        <Icon name="chevron-down" size={14} class="text-gold-400 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+      </a>
+      <div
+        class:list={[
+          'invisible absolute top-full z-50 pt-4 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100',
+          align === 'right' ? 'right-0' : 'left-0',
+        ]}
+      >
+        <ul class="w-72 overflow-hidden rounded-xl border border-gold-500/25 bg-ink-900/98 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur">
+          {children.map((c) => (
+            <li>
+              <a
+                href={c.href}
+                class="group/link flex items-center justify-between rounded-lg px-4 py-2.5 text-sm text-silver-300 transition hover:bg-gold-500/10 hover:text-gold-200"
+              >
+                {c.label}
+                <Icon name="arrow-right" size={14} class="text-gold-500 -translate-x-1 opacity-0 transition group-hover/link:translate-x-0 group-hover/link:opacity-100" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  )
+}

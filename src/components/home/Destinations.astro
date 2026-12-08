@@ -1,0 +1,68 @@
+---
+import { withBase } from '../../lib/paths';
+import { Image } from 'astro:assets';
+import { getDestinations, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const destinations = await getDestinations({ featured: true });
+---
+
+<Section id="destinations" labelledby="destinations-title" theme="ivory">
+  <div class="container-site">
+    <SectionHeading id="destinations-title" eyebrow="Where We Go" title="Popular Tour Destinations">
+      Iconic cities, historic towns and coastal escapes — sit back and enjoy the view while we handle the road.
+    </SectionHeading>
+
+    <ul class="snap-rail md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3" role="list">
+      {destinations.map((d) => (
+        <li class="w-[85%] sm:w-[60%] md:w-auto">
+          <article class="card-lux group flex h-full flex-col">
+            <div class="relative h-52 overflow-hidden bg-ink-800">
+              {d.data.image ? (
+                <Image
+                  src={d.data.image}
+                  alt={`${d.data.title}, ${d.data.region}`}
+                  widths={[400, 640, 800]}
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 85vw"
+                  class="size-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              ) : (
+                <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(120%_90%_at_80%_0%,rgba(212,165,55,0.28),transparent_60%),linear-gradient(160deg,#1e1e21,#0b0b0c)]" />
+              )}
+              <div class="absolute inset-0 bg-linear-to-t from-ink-950/85 via-ink-950/20 to-transparent" aria-hidden="true"></div>
+              <div class="absolute bottom-0 left-0 p-5">
+                <p class="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-[0.24em] text-gold-300">
+                  <Icon name="pin" size={12} /> {d.data.region}
+                </p>
+                <h3 class="mt-1 text-2xl font-semibold uppercase tracking-[0.06em] text-white!">{d.data.title}</h3>
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-sm leading-relaxed text-(--s-muted)">{d.data.excerpt}</p>
+              <p class="mt-5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-(--s-heading)">Top Attractions</p>
+              <ul class="mt-3 space-y-2">
+                {d.data.attractions.map((a) => (
+                  <li class="flex items-start gap-2 text-sm">
+                    <span class="mt-2 size-1.5 shrink-0 rotate-45 bg-gold-500" aria-hidden="true"></span>
+                    {a}
+                  </li>
+                ))}
+              </ul>
+              <a href={url.destination(d)} class="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-bold uppercase tracking-[0.16em] text-(--s-accent) transition hover:text-gold-500">
+                Explore {d.data.title}
+                <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 text-center">
+      <Button href={withBase('/#quote')} variant="outline">Plan a Custom Tour</Button>
+    </div>
+  </div>
+</Section>
