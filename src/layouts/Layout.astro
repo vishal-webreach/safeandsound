@@ -4,7 +4,6 @@ import { Font } from 'astro:assets';
 import SEO from '../components/seo/SEO.astro';
 import Header from '../components/header/Header.astro';
 import Footer from '../components/footer/Footer.astro';
-import FloatingActions from '../components/ui/FloatingActions.astro';
 
 type Props = import('astro/types').ComponentProps<typeof SEO>;
 
@@ -39,6 +38,5 @@ const seo = Astro.props;
       <slot />
     </main>
     <Footer />
-    <FloatingActions />
   </body>
 </html>
