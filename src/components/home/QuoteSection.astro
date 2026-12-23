@@ -1,6 +1,6 @@
 ---
 import { site } from '../../config/site';
-import QuoteForm from '../forms/QuoteForm.tsx';
+import QuoteForm from '../forms/QuoteForm.astro';
 import Icon from '../ui/Icon.astro';
 ---
 
@@ -18,8 +18,8 @@ import Icon from '../ui/Icon.astro';
             Request Your <span class="text-gold-gradient">Free Quote</span>
           </h2>
         </div>
-        <!-- React island: hydrates only when scrolled into view -->
-        <QuoteForm client:visible={{ rootMargin: '200px' }} fallbackEmail={site.contact.email} />
+        <!-- Server-rendered form; validation/submit script is bundled once -->
+        <QuoteForm fallbackEmail={site.contact.email} />
       </div>
     </div>
   </div>

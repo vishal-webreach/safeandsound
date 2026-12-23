@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
-import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -12,7 +11,7 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
 
-  integrations: [react(), sitemap()],
+  integrations: [sitemap()],
 
   // Prefetch internal links on hover for near-instant navigation.
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },

@@ -1,6 +1,6 @@
 # Safe and Sound Bus Transportation
 
-Astro 7 + Tailwind CSS 4 + React 19 (islands) + TypeScript (strict).
+Astro 7 + Tailwind CSS 4 + TypeScript (strict). No UI framework — interactivity is plain `<script>` in Astro components.
 
 ```sh
 npm run dev       # or: npx astro dev --background
@@ -32,7 +32,7 @@ src/
     header/   Header (brand row + sticky nav bar), NavItem (CSS dropdowns), MobileMenu (native popover)
     home/     Hero, QuoteSection, About, Services, Fleet, WhyChooseUs, Destinations,
               Gallery, Stats, Testimonials, Faq, Contact
-    forms/    LeadForm, QuoteForm, ContactForm  (React islands, hydrate on scroll)
+    forms/    LeadForm, QuoteForm, ContactForm  (server-rendered + small vanilla script)
     footer/   Footer
     seo/      SEO (meta, OG, Twitter, JSON-LD)
     ui/       Button, Icon (inline SVG), SectionHeading, Ornament, SocialLinks, FloatingActions

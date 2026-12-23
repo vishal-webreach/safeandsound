@@ -1,5 +1,5 @@
 /**
- * Lead submission shared by the React form islands.
+ * Lead submission shared by the quote & contact forms (LeadForm.astro).
  *
  * Set PUBLIC_FORM_ENDPOINT in `.env` (e.g. a Formspree / Web3Forms / Netlify / your own API URL)
  * to POST submissions as JSON. Without it, the form falls back to opening the visitor's

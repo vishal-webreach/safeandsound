@@ -1,6 +1,6 @@
 ---
 import { site, formatAddress } from '../../config/site';
-import ContactForm from '../forms/ContactForm.tsx';
+import ContactForm from '../forms/ContactForm.astro';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
@@ -57,7 +57,7 @@ const details: { icon: IconName; label: string; value: string; href?: string }[]
       <div class="card-lux p-6 sm:p-8 md:p-10">
         <h3 class="text-xl font-semibold uppercase tracking-[0.06em]">Send us a message</h3>
         <p class="mb-7 mt-2 text-sm text-(--s-muted)">We typically reply within one business day.</p>
-        <ContactForm client:visible fallbackEmail={contact.email} />
+        <ContactForm fallbackEmail={contact.email} />
       </div>
     </div>
   </div>

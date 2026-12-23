@@ -69,7 +69,7 @@ export interface NavItem {
   dropdown?: NavKey;
 }
 
-export const nav: NavItem[] = [
+export const nav: NavItem[] = ([
   { label: 'Home', href: '/' },
   { label: 'About', href: '/#about' },
   { label: 'Services', href: '/#services', dropdown: 'services' },
@@ -78,4 +78,4 @@ export const nav: NavItem[] = [
   { label: 'FAQ', href: '/#faq' },
   { label: 'Blog', href: '/blog/' }, // separate blog page (to be built)
   { label: 'Contact', href: '/#contact' },
-].map((item) => ({ ...item, href: withBase(item.href) }));
+] satisfies NavItem[]).map((item) => ({ ...item, href: withBase(item.href) }));

@@ -1,0 +1,171 @@
+---
+/**
+ * Server-rendered lead form + a small vanilla script for validation and submission
+ * (no framework runtime shipped). Submission logic lives in `src/lib/forms.ts`.
+ */
+import type { LeadKind } from '../../lib/forms';
+
+export interface FieldConfig {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'number' | 'datetime-local' | 'textarea';
+  required?: boolean;
+  autocomplete?: string;
+  /** Tailwind col-span classes for the grid */
+  span?: string;
+  min?: number;
+  rows?: number;
+}
+
+interface Props {
+  kind: LeadKind;
+  fields: FieldConfig[];
+  fallbackEmail: string;
+  submitLabel: string;
+  /** Tailwind grid classes for the field layout */
+  gridClass?: string;
+  submitSpan?: string;
+}
+
+const { kind, fields, fallbackEmail, submitLabel, gridClass = 'grid gap-4 sm:grid-cols-2', submitSpan = 'sm:col-span-2' } = Astro.props;
+const uid = `${kind}-form`;
+---
+
+<form
+  novalidate
+  class={gridClass}
+  aria-describedby={`${uid}-status`}
+  data-lead-form
+  data-kind={kind}
+  data-fallback-email={fallbackEmail}
+>
+  <!-- Honeypot (hidden from humans & assistive tech) -->
+  <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <label>
+      Leave empty
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  {fields.map((f) => {
+    const id = `${uid}-${f.name}`;
+    const common = {
+      id,
+      name: f.name,
+      required: f.required,
+      autocomplete: f.autocomplete,
+      class: 'field',
+      'data-label': f.label,
+      'data-type': f.type ?? 'text',
+      'data-min': f.min,
+    };
+    return (
+      <div class={f.span ?? ''}>
+        <label for={id} class="mb-1.5 block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-(--s-muted)">
+          {f.label}
+          {f.required && <span class="text-gold-600" aria-hidden="true"> *</span>}
+        </label>
+        {f.type === 'textarea' ? (
+          <textarea {...common} rows={f.rows ?? 3} />
+        ) : (
+          <input {...common} type={f.type ?? 'text'} min={f.min} inputmode={f.type === 'tel' ? 'tel' : undefined} />
+        )}
+        <p id={`${id}-err`} class="mt-1 text-xs font-medium text-red-600" hidden></p>
+      </div>
+    );
+  })}
+
+  <div class={`${submitSpan} flex flex-col items-stretch gap-3`}>
+    <button
+      type="submit"
+      data-label={submitLabel}
+      class="mt-auto inline-flex w-full items-center justify-center gap-2 btn-gold rounded-full px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] disabled:cursor-wait disabled:opacity-70"
+    >
+      {submitLabel}
+    </button>
+    <p id={`${uid}-status`} role="status" aria-live="polite" class="text-center text-sm">
+      <span data-status="endpoint" class="font-semibold text-(--s-accent)" hidden>Thank you! We'll be in touch shortly.</span>
+      <span data-status="mailto" class="font-semibold text-(--s-accent)" hidden>Your email app has opened with your details — just press send.</span>
+      <span data-status="error" class="font-medium text-red-600" hidden></span>
+    </p>
+  </div>
+</form>
+
+<script>
+  import { emailPattern, phonePattern, submitLead, type LeadKind } from '../../lib/forms';
+
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  function validate(el: Field): string | null {
+    const v = el.value.trim();
+    const { label, type, min } = el.dataset;
+    if (el.required && !v) return `${label} is required.`;
+    if (!v) return null;
+    if (type === 'email' && !emailPattern.test(v)) return 'Please enter a valid email address.';
+    if (type === 'tel' && !phonePattern.test(v)) return 'Please enter a valid phone number.';
+    if (type === 'number' && min !== undefined && Number(v) < Number(min)) return `Must be at least ${min}.`;
+    return null;
+  }
+
+  function setError(el: Field, message: string | null) {
+    const err = document.getElementById(`${el.id}-err`);
+    if (!err) return;
+    err.textContent = message ?? '';
+    err.hidden = !message;
+    if (message) {
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', err.id);
+    } else {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    }
+  }
+
+  function showStatus(form: HTMLFormElement, state: 'endpoint' | 'mailto' | 'error' | null, message = '') {
+    form.querySelectorAll<HTMLElement>('[data-status]').forEach((s) => {
+      s.hidden = s.dataset.status !== state;
+    });
+    if (state === 'error') {
+      form.querySelector<HTMLElement>('[data-status="error"]')!.textContent =
+        `Sorry, that didn't go through (${message}). Please call us or try again.`;
+    }
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
+    const fields = Array.from(form.querySelectorAll<Field>('.field[data-label]'));
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    fields.forEach((el) => el.addEventListener('input', () => el.hasAttribute('aria-invalid') && setError(el, null)));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      let firstInvalid: Field | undefined;
+      for (const el of fields) {
+        const err = validate(el);
+        setError(el, err);
+        if (err && !firstInvalid) firstInvalid = el;
+      }
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const data = Object.fromEntries(Array.from(new FormData(form).entries()).map(([k, v]) => [k, String(v)]));
+
+      showStatus(form, null);
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      const result = await submitLead(form.dataset.kind as LeadKind, data, form.dataset.fallbackEmail!);
+      button.disabled = false;
+      button.textContent = button.dataset.label!;
+
+      if (result.ok) {
+        showStatus(form, result.via);
+        if (result.via === 'endpoint') form.reset();
+      } else {
+        showStatus(form, 'error', result.error);
+      }
+    });
+  });
+</script>
