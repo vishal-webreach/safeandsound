@@ -1,6 +1,7 @@
 ---
 title: "Weddings & Family Events"
 image: "../../assets/images/services/wedding-transportation.webp"
+imageAlt: "Wedding guests celebrating with confetti at an outdoor reception"
 excerpt: "Elegant, stress-free guest transport for weddings, anniversaries, reunions and celebrations."
 icon: rings
 order: 4

@@ -65,11 +65,11 @@ const { contact } = site;
           src={logo}
           alt={site.name}
           width={600}
-          widths={[180, 300, 450, 600]}
+          widths={[180, 320, 360, 450, 600]}
+          quality={70}
           sizes="(min-width: 1280px) 290px, 180px"
           class="h-14.5 w-auto xl:h-24"
           loading="eager"
-          fetchpriority="high"
         />
       </a>
 
@@ -143,7 +143,9 @@ const { contact } = site;
       header.dataset.scrolled = String(window.scrollY > 100);
       ticking = false;
     };
-    update(); // correct state immediately after a refresh that restores scroll position
+    // Correct state after a refresh that restores scroll position; deferred to the next
+    // frame so reading scrollY doesn't force a full layout while the page is loading.
+    requestAnimationFrame(update);
     window.addEventListener(
       'scroll',
       () => {

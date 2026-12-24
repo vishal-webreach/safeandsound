@@ -20,12 +20,45 @@ const seo = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <meta name="format-detection" content="telephone=no" />
 
-    <!-- Self-hosted fonts; preload only the weights used above the fold -->
+    <!-- Self-hosted fonts, all used above the fold (Great Vibes: hero script line) -->
     <Font cssVariable="--font-manrope" preload={[{ subset: 'latin' }]} />
     <Font cssVariable="--font-cinzel" preload={[{ subset: 'latin' }]} />
-    <Font cssVariable="--font-great-vibes" />
+    <Font cssVariable="--font-great-vibes" preload={[{ subset: 'latin' }]} />
 
     <SEO {...seo} />
+
+    <!-- Off-screen sections skip rendering (.cv-auto). Before any #anchor jump, render
+         them all so the browser knows real section heights and lands on the target. -->
+    <script is:inline>
+      (() => {
+        const reveal = () => document.documentElement.classList.add('cv-off');
+        if (location.hash) {
+          reveal();
+          // Fonts/images arriving after the initial jump can shift a deep target:
+          // re-align once everything has loaded, unless the visitor already scrolled.
+          let moved = false;
+          const stop = () => (moved = true);
+          ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
+          addEventListener('load', () =>
+            document.fonts.ready.then(() => {
+              const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+              if (target && !moved) target.scrollIntoView({ behavior: 'instant' });
+            }),
+          );
+        }
+        document.addEventListener(
+          'click',
+          (e) => {
+            const a = e.target instanceof Element && e.target.closest('a[href*="#"]');
+            if (!a || a.hasAttribute('data-quote-modal')) return;
+            const url = new URL(a.href, location.href);
+            if (url.hash && url.pathname === location.pathname) reveal();
+          },
+          { capture: true },
+        );
+        addEventListener('hashchange', reveal);
+      })();
+    </script>
     <slot name="head" />
   </head>
   <body class="min-h-dvh">

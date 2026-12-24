@@ -1,6 +1,7 @@
 ---
 title: "Black Car Service"
 image: "../../assets/images/services/black-car-service.jpg"
+imageAlt: "Chauffeur waiting beside a black luxury sedan outside a hotel"
 excerpt: "Chauffeured luxury sedans and SUVs for individuals and small parties — airport runs, business travel and special nights out."
 icon: car
 order: 6

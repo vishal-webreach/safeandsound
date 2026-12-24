@@ -21,7 +21,7 @@ const locations = await getLocations();
             text={l.data.excerpt}
             href={url.location(l)}
             image={l.data.image}
-            imageAlt={`${l.data.title}, ${l.data.region}`}
+            imageAlt={l.data.title === l.data.region ? l.data.title : `${l.data.title}, ${l.data.region}`}
             icon="pin"
             sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 82vw"
           />

@@ -1,6 +1,7 @@
 ---
 title: "Sports Teams & Game Days"
 image: "../../assets/images/services/sporting-events.webp"
+imageAlt: "Fans cheering in a packed stadium on game day"
 excerpt: "Team travel and fan trips with room for gear, plus a ride that keeps the energy high."
 icon: trophy
 order: 7

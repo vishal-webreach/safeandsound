@@ -19,6 +19,7 @@ const services = defineCollection({
       icon: iconName,
       highlights: z.array(z.string()).min(1).max(4),
       image: image().optional(),
+      imageAlt: z.string().optional(),
       order: z.number().default(99),
       featured: z.boolean().default(false),
     }),

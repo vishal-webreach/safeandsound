@@ -1,6 +1,7 @@
 ---
 title: "Parking & Event Shuttles"
 image: "../../assets/images/services/parking-shuttles.webp"
+imageAlt: "Shuttle bus parked on a tree-lined road"
 excerpt: "Continuous loop shuttles that move crowds smoothly between parking, venues and hotels."
 icon: parking
 order: 8

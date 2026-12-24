@@ -53,7 +53,7 @@ import Icon from './Icon.astro';
       root.inert = !shown;
     };
     window.addEventListener('scroll', update, { passive: true });
-    update();
+    requestAnimationFrame(update); // next frame: avoids a forced layout while the page loads
 
     root.querySelector('[data-scroll-top]')?.addEventListener('click', () => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

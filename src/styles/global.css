@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Skip layout & paint of off-screen sections until they near the viewport
+   (cuts first-render work ~4x). `auto` remembers each section's real height.
+   `html.cv-off` (set by Layout.astro before an in-page #anchor jump) renders
+   everything so the jump lands exactly on its target. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+  html.cv-off & {
+    content-visibility: visible;
+  }
+}
+
 /* ------------------------------------------------------------------
    Brand tokens — derived from the Safe and Sound logo:
    deep black, warm metallic gold, polished silver.

@@ -1,6 +1,7 @@
 ---
 title: "City Tours"
 image: "../../assets/images/services/city-tours.webp"
+imageAlt: "Friends smiling on an open-top sightseeing tour bus"
 excerpt: "Guided sightseeing with a driver who knows every shortcut, landmark and photo stop in town."
 icon: city
 order: 1

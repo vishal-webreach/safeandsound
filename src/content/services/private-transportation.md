@@ -1,6 +1,7 @@
 ---
 title: "Private Transportation"
 image: "../../assets/images/services/private-transportation.webp"
+imageAlt: "Executive taking a call in the back seat of a private car"
 excerpt: "Exclusive, door-to-door travel tailored around your group's schedule and priorities."
 icon: car
 order: 5

@@ -13,14 +13,16 @@ interface Props extends HTMLAttributes<'section'> {
   labelledby: string;
   /** Remove default vertical padding */
   flush?: boolean;
+  /** Render immediately even when off-screen (default: deferred with content-visibility) */
+  eager?: boolean;
 }
 
-const { theme = 'light', labelledby, flush = false, class: className, ...rest } = Astro.props;
+const { theme = 'light', labelledby, flush = false, eager = false, class: className, ...rest } = Astro.props;
 ---
 
 <section
   aria-labelledby={labelledby}
-  class:list={[`theme-${theme}`, 'relative', !flush && 'py-20 md:py-28', className]}
+  class:list={[`theme-${theme}`, 'relative', !eager && 'cv-auto', !flush && 'py-20 md:py-28', className]}
   {...rest}
 >
   <slot />

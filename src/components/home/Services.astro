@@ -9,7 +9,7 @@ const services = await getServices();
 
 <Section id="services" labelledby="services-title" theme="silver">
   <div class="container-site">
-    <SectionHeading id="services-title" eyebrow="What We Do" title="Charter Bus Services">
+    <SectionHeading id="services-title" eyebrow="What We Do" title="Charter Bus & Black Car Services">
       From airport runs to multi-day tours, we tailor every trip around your group — with the right vehicle,
       the right driver and a plan that runs like clockwork.
     </SectionHeading>
@@ -22,6 +22,7 @@ const services = await getServices();
             text={s.data.excerpt}
             href={url.service(s)}
             image={s.data.image}
+            imageAlt={s.data.imageAlt ?? s.data.title}
             icon={s.data.icon}
             sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 82vw"
           />

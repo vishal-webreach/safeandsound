@@ -1,6 +1,7 @@
 ---
 title: "International Group Travel"
 image: "../../assets/images/services/international-group-travel.webp"
+imageAlt: "Group of travelers with luggage walking through an airport terminal"
 excerpt: "Seamless ground transport for visiting delegations, tour operators and student groups."
 icon: globe
 order: 9
