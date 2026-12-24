@@ -5,6 +5,7 @@ import SEO from '../components/seo/SEO.astro';
 import Header from '../components/header/Header.astro';
 import Footer from '../components/footer/Footer.astro';
 import StickyActions from '../components/ui/StickyActions.astro';
+import QuoteModal from '../components/forms/QuoteModal.astro';
 
 type Props = import('astro/types').ComponentProps<typeof SEO>;
 
@@ -40,5 +41,6 @@ const seo = Astro.props;
     </main>
     <Footer />
     <StickyActions />
+    <QuoteModal />
   </body>
 </html>

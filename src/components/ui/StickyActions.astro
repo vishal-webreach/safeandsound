@@ -25,7 +25,7 @@ import Icon from './Icon.astro';
     class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-gold-500/25 bg-ink-950/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-transform duration-300 group-data-shown:translate-y-0 motion-reduce:transition-none md:hidden"
   >
     <div class="mx-auto grid max-w-md grid-cols-2 gap-3">
-      <a href={withBase('/#quote')} class="btn-gold inline-flex h-12 items-center justify-center gap-2 rounded-full text-xs font-bold uppercase tracking-[0.12em]">
+      <a href={withBase('/#quote')} data-quote-modal class="btn-gold inline-flex h-12 items-center justify-center gap-2 rounded-full text-xs font-bold uppercase tracking-[0.12em]">
         Get a Quote
         <Icon name="arrow-right" size={14} />
       </a>

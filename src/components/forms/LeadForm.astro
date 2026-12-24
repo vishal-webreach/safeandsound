@@ -25,10 +25,12 @@ interface Props {
   /** Tailwind grid classes for the field layout */
   gridClass?: string;
   submitSpan?: string;
+  /** Prefix for element ids; set it when the same form appears twice on a page */
+  idPrefix?: string;
 }
 
-const { kind, fields, fallbackEmail, submitLabel, gridClass = 'grid gap-4 sm:grid-cols-2', submitSpan = 'sm:col-span-2' } = Astro.props;
-const uid = `${kind}-form`;
+const { kind, fields, fallbackEmail, submitLabel, gridClass = 'grid gap-4 sm:grid-cols-2', submitSpan = 'sm:col-span-2', idPrefix } = Astro.props;
+const uid = idPrefix ?? `${kind}-form`;
 ---
 
 <form

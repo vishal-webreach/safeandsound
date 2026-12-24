@@ -3,6 +3,8 @@ import LeadForm, { type FieldConfig } from './LeadForm.astro';
 
 interface Props {
   fallbackEmail: string;
+  /** Element id prefix; needed when a second copy is on the page (the quote modal) */
+  idPrefix?: string;
 }
 
 const fields: FieldConfig[] = [
@@ -22,6 +24,7 @@ const fields: FieldConfig[] = [
   kind="quote"
   fields={fields}
   fallbackEmail={Astro.props.fallbackEmail}
+  idPrefix={Astro.props.idPrefix}
   submitLabel="Get My Free Quote"
   gridClass="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
   submitSpan="sm:col-span-2 lg:col-span-1"

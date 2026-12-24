@@ -74,7 +74,7 @@ const { links, phone, phoneHref } = Astro.props;
   </nav>
 
   <div class="grid gap-3 border-t border-white/8 p-5">
-    <a href={withBase('/#quote')} class="btn-gold rounded-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.16em]">Get a Free Quote</a>
+    <a href={withBase('/#quote')} data-quote-modal class="btn-gold rounded-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.16em]">Get a Free Quote</a>
     <a href={phoneHref} class="btn-outline rounded-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.16em]">Call {phone}</a>
   </div>
 </div>

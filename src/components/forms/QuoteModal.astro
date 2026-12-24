@@ -1,0 +1,93 @@
+---
+/**
+ * "Get a Free Quote" popup: the same card and form as the quote section that
+ * overlaps the hero, in a native <dialog>. Any link with `data-quote-modal`
+ * opens it; without JavaScript those links still go to /#quote.
+ */
+import { site } from '../../config/site';
+import QuoteForm from './QuoteForm.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<dialog
+  id="quote-modal"
+  aria-labelledby="quote-modal-title"
+  class="theme-light quote-modal m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-6xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-0 text-(--s-text) shadow-[0_50px_100px_-30px_rgba(0,0,0,0.6)] ring-1 ring-gold-500/30 backdrop:bg-ink-950/75 backdrop:backdrop-blur-sm"
+>
+  <div class="relative">
+    {/* Zero-height sticky row keeps the close button in view while the form scrolls */}
+    <div class="sticky top-0 z-10 h-0">
+      <button
+        type="button"
+        data-quote-close
+        aria-label="Close quote form"
+        class="absolute right-3 top-4 grid size-10 place-items-center rounded-full bg-white/90 text-(--s-muted) shadow-sm ring-1 ring-black/5 backdrop-blur transition hover:bg-white hover:text-ink-950 focus-visible:outline-2 focus-visible:outline-gold-500 sm:right-5 sm:top-5"
+      >
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+    <div class="h-1.5 bg-[linear-gradient(90deg,#8e6620,#e4b955,#f6e2a8,#d4a537,#8e6620)]" aria-hidden="true"></div>
+
+    <div class="px-5 py-8 sm:px-8 md:px-10 md:py-10">
+      <div class="mb-7 flex flex-col items-center gap-3 text-center md:mb-8">
+        <span class="inline-flex items-center gap-2 rounded-full bg-(--s-icon-bg) px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-(--s-accent)">
+          <Icon name="clock" size={12} /> Fast response · No obligation
+        </span>
+        <h2 id="quote-modal-title" class="text-2xl font-semibold uppercase tracking-[0.08em] md:text-3xl">
+          Request Your <span class="text-gold-gradient">Free Quote</span>
+        </h2>
+      </div>
+      <QuoteForm fallbackEmail={site.contact.email} idPrefix="quote-modal" />
+    </div>
+  </div>
+</dialog>
+
+<style>
+  /* Lock page scroll while the popup is open */
+  :global(html:has(#quote-modal[open])) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .quote-modal[open] {
+      animation: quote-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .quote-modal[open]::backdrop {
+      animation: quote-fade 0.3s ease-out;
+    }
+  }
+  @keyframes quote-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) scale(0.98);
+    }
+  }
+  @keyframes quote-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('quote-modal') as HTMLDialogElement | null;
+  if (dialog) {
+    document.addEventListener('click', (e) => {
+      const link = (e.target as HTMLElement).closest('a[data-quote-modal]');
+      if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      // Let the mobile menu finish closing before the dialog takes focus
+      requestAnimationFrame(() => dialog.showModal());
+    });
+
+    dialog.querySelector('[data-quote-close]')?.addEventListener('click', () => dialog.close());
+
+    // Click on the dimmed backdrop (outside the card) closes it
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dialog.close();
+    });
+  }
+</script>

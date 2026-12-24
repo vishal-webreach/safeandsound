@@ -82,7 +82,7 @@ const { contact } = site;
         >
           <Icon name="mail" size={20} />
         </a>
-        <Button href={withBase('/#quote')}>
+        <Button href={withBase('/#quote')} data-quote-modal>
           Get a Free Quote
           <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
         </Button>
@@ -120,6 +120,7 @@ const { contact } = site;
       <!-- compact CTA, shown once the brand bar has scrolled away -->
       <a
         href={withBase('/#quote')}
+        data-quote-modal
         tabindex="-1"
         aria-hidden="true"
         class="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 translate-x-3 btn-gold rounded-full px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] opacity-0 [transition:opacity_.3s,translate_.3s,background-position_.3s] group-data-[scrolled=true]/header:pointer-events-auto group-data-[scrolled=true]/header:translate-x-0 group-data-[scrolled=true]/header:opacity-100"
