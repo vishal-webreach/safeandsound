@@ -7,7 +7,7 @@ import { withBase } from '../../lib/paths';
  * The whole <header> is sticky with a negative top equal to row 1's height, so on scroll
  * row 1 slides away and only the nav bar stays pinned. A tiny script sets data-scrolled,
  * which fades a compact logo + CTA into the pinned bar.
- * Mobile: a single compact row (menu · logo · call) that stays pinned.
+ * Mobile: a single compact row (logo left · menu button right) that stays pinned.
  */
 import { Image } from 'astro:assets';
 import logo from '../../assets/images/brand/logo.png';
@@ -41,18 +41,13 @@ const { contact } = site;
 >
   <!-- ───────── Row 1: brand bar ───────── -->
   <div class="relative overflow-hidden">
-    <!-- soft gold halo behind the logo -->
+    <!-- soft gold halo behind the logo (follows the logo: left on mobile, centered on desktop) -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute left-1/2 top-1/2 h-40 w-130 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(212,165,55,0.22),transparent)]"
+      class="pointer-events-none absolute left-28 top-1/2 h-40 w-80 -translate-x-1/2 -translate-y-1/2 sm:left-30 xl:left-1/2 xl:w-130 bg-[radial-gradient(closest-side,rgba(212,165,55,0.22),transparent)]"
     ></div>
 
-    <div class="container-site relative grid h-18 grid-cols-[auto_1fr_auto] items-center gap-4 xl:h-28 xl:grid-cols-[1fr_auto_1fr] xl:gap-10">
-      <!-- Mobile: menu toggle (native popover, zero framework JS) -->
-      <div class="xl:hidden">
-        <MobileMenu links={links} phone={contact.phone} phoneHref={contact.phoneHref} />
-      </div>
-
+    <div class="container-site relative grid h-18 grid-cols-[1fr_auto] items-center gap-4 xl:h-28 xl:grid-cols-[1fr_auto_1fr] xl:gap-10">
       <!-- Desktop: phone -->
       <a href={contact.phoneHref} class="group hidden items-center gap-3 justify-self-start xl:flex">
         <span class="grid size-12 place-items-center rounded-full border border-gold-500/50 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-ink-950">
@@ -64,8 +59,8 @@ const { contact } = site;
         </span>
       </a>
 
-      <!-- Centered logo -->
-      <a href={withBase('/')} class="mx-auto block shrink-0 transition hover:brightness-110" aria-label={`${site.name} — Home`}>
+      <!-- Logo: left on mobile, centered on desktop -->
+      <a href={withBase('/')} class="block shrink-0 justify-self-start transition hover:brightness-110 xl:justify-self-center" aria-label={`${site.name} — Home`}>
         <Image
           src={logo}
           alt={site.name}
@@ -93,14 +88,10 @@ const { contact } = site;
         </Button>
       </div>
 
-      <!-- Mobile: call button -->
-      <a
-        href={contact.phoneHref}
-        class="btn-gold grid size-11 place-items-center rounded-full xl:hidden"
-        aria-label={`Call ${contact.phone}`}
-      >
-        <Icon name="phone" size={20} />
-      </a>
+      <!-- Mobile: menu toggle on the right (native popover, zero framework JS) -->
+      <div class="xl:hidden">
+        <MobileMenu links={links} phone={contact.phone} phoneHref={contact.phoneHref} />
+      </div>
     </div>
   </div>
 
