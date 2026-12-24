@@ -6,12 +6,10 @@ import About from '../components/home/About.astro';
 import Services from '../components/home/Services.astro';
 import Fleet from '../components/home/Fleet.astro';
 import WhyChooseUs from '../components/home/WhyChooseUs.astro';
-import Destinations from '../components/home/Destinations.astro';
-import Gallery from '../components/home/Gallery.astro';
+import Locations from '../components/home/Locations.astro';
 import Stats from '../components/home/Stats.astro';
 import Testimonials from '../components/home/Testimonials.astro';
 import Faq from '../components/home/Faq.astro';
-import Contact from '../components/home/Contact.astro';
 
 import { getImage } from 'astro:assets';
 import logo from '../assets/images/brand/logo.png';
@@ -37,16 +35,16 @@ const schema = [
   description="Safe and Sound Bus Transportation — luxury charter bus, minibus & Sprinter van rentals with professional drivers for corporate events, weddings, airport transfers, sports teams and group tours. Get a free quote today."
   schema={schema}
 >
+  <!-- Order: who we are → proof → what we offer → why us → what customers say → questions.
+       Contact.astro and Gallery.astro are kept for future pages (e.g. /contact/). -->
   <Hero />
   <QuoteSection />
   <About />
+  <Stats />
   <Services />
   <Fleet />
+  <Locations />
   <WhyChooseUs />
-  <Destinations />
-  <Gallery />
-  <Stats />
   <Testimonials />
   <Faq />
-  <Contact />
 </Layout>

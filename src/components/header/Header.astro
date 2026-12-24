@@ -12,18 +12,18 @@ import { withBase } from '../../lib/paths';
 import { Image } from 'astro:assets';
 import logo from '../../assets/images/brand/logo.png';
 import { site, nav, type NavItem as NavItemT, type NavKey } from '../../config/site';
-import { getServices, getFleet, getDestinations, url } from '../../lib/content';
+import { getServices, getFleet, getLocations, url } from '../../lib/content';
 import NavItem from './NavItem.astro';
 import MobileMenu from './MobileMenu.astro';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 
 // Dropdown menus are generated from content collections at build time.
-const [services, fleet, destinations] = await Promise.all([getServices(), getFleet(), getDestinations()]);
+const [services, fleet, locations] = await Promise.all([getServices(), getFleet(), getLocations()]);
 const dropdowns: Record<NavKey, { label: string; href: string }[]> = {
   services: services.map((s) => ({ label: s.data.title, href: url.service(s) })),
   fleet: fleet.map((f) => ({ label: f.data.title, href: url.fleet(f) })),
-  locations: destinations.map((d) => ({ label: d.data.title, href: url.destination(d) })),
+  locations: locations.map((l) => ({ label: l.data.title, href: url.location(l) })),
 };
 const withChildren = (item: NavItemT) => ({
   label: item.label,

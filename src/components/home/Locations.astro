@@ -1,0 +1,38 @@
+---
+import { withBase } from '../../lib/paths';
+import { getLocations, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+const locations = await getLocations();
+---
+
+<Section id="locations" labelledby="locations-title" theme="silver">
+  <div class="container-site">
+    <SectionHeading id="locations-title" eyebrow="Where We Go" title="Our Locations">
+      Iconic cities, historic towns and coastal escapes — sit back and enjoy the view while we handle the road.
+    </SectionHeading>
+
+    <ul class="snap-rail card-grid" role="list">
+      {locations.map((l) => (
+        <li class="w-[82%] sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+          <ItemCard
+            title={l.data.title}
+            text={l.data.excerpt}
+            href={url.location(l)}
+            image={l.data.image}
+            imageAlt={`${l.data.title}, ${l.data.region}`}
+            icon="pin"
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 82vw"
+          />
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 text-center">
+      <Button href={withBase('/#quote')} variant="outline">Plan a Custom Tour</Button>
+    </div>
+  </div>
+</Section>

@@ -52,7 +52,7 @@ export const site = {
     { value: 15, suffix: '+', label: 'Years on the Road', icon: 'calendar' },
     { value: 5000, suffix: '+', label: 'Happy Passengers', icon: 'users' },
     { value: 40, suffix: '+', label: 'Luxury Vehicles', icon: 'bus' },
-    { value: 100, suffix: '+', label: 'Destinations Served', icon: 'pin' },
+    { value: 100, suffix: '+', label: 'Locations Served', icon: 'pin' },
   ],
 } as const;
 
@@ -74,8 +74,7 @@ export const nav: NavItem[] = ([
   { label: 'About', href: '/#about' },
   { label: 'Services', href: '/#services', dropdown: 'services' },
   { label: 'Fleet', href: '/#fleet', dropdown: 'fleet' },
-  { label: 'Destinations', href: '/#destinations', dropdown: 'locations' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Locations', href: '/#locations', dropdown: 'locations' },
   { label: 'Blog', href: '/blog/' }, // separate blog page (to be built)
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/#quote' }, // TODO: change to '/contact/' once the contact page exists
 ] satisfies NavItem[]).map((item) => ({ ...item, href: withBase(item.href) }));

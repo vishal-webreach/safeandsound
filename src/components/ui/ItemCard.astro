@@ -1,0 +1,67 @@
+---
+/**
+ * Compact card used by the Services, Fleet and Locations sections:
+ * photo, name, short paragraph and a "View more" button.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  href: string;
+  image?: ImageMetadata;
+  /** Empty for decorative photos whose content the title already names */
+  imageAlt?: string;
+  /** Fallback icon when there is no photo */
+  icon?: IconName;
+  /** Short pill on the photo, e.g. "14 seats" */
+  badge?: string;
+  sizes?: string;
+}
+
+const {
+  title,
+  text,
+  href,
+  image,
+  imageAlt = '',
+  icon = 'bus',
+  badge,
+  sizes = '(min-width: 1024px) 300px, (min-width: 768px) 50vw, 82vw',
+} = Astro.props;
+---
+
+<article class="card-lux group flex h-full flex-col">
+  <div class="relative aspect-4/3 overflow-hidden bg-silver-100">
+    {image ? (
+      <Image
+        src={image}
+        alt={imageAlt}
+        widths={[320, 480, 640]}
+        sizes={sizes}
+        class="size-full object-cover transition duration-700 group-hover:scale-105"
+      />
+    ) : (
+      <div class="grid size-full place-items-center text-gold-500/40"><Icon name={icon} size={80} /></div>
+    )}
+    {badge && (
+      <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-ink-950 shadow-lg">
+        <Icon name="users" size={14} /> {badge}
+      </span>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-lg font-semibold uppercase tracking-wider">{title}</h3>
+    <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-(--s-muted)">{text}</p>
+    <div class="mt-auto pt-6">
+      <Button href={href} variant="outline" size="sm">
+        View more<span class="sr-only"> about {title}</span>
+        <Icon name="arrow-right" size={13} class="transition-transform group-hover:translate-x-1" />
+      </Button>
+    </div>
+  </div>
+</article>

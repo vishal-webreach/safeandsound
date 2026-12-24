@@ -13,7 +13,8 @@ export async function getFleet(opts: { featured?: boolean } = {}) {
   return all.sort(byOrder);
 }
 
-export async function getDestinations(opts: { featured?: boolean } = {}) {
+/** Locations we serve (stored in the `destinations` content collection). */
+export async function getLocations(opts: { featured?: boolean } = {}) {
   const all = await getCollection('destinations', ({ data }) => (opts.featured ? data.featured : true));
   return all.sort(byOrder);
 }
@@ -37,6 +38,6 @@ export async function getTestimonials() {
 export const url = {
   service: (e: CollectionEntry<'services'>) => withBase(`/services/${e.id}/`),
   fleet: (e: CollectionEntry<'fleet'>) => withBase(`/fleet/${e.id}/`),
-  destination: (e: CollectionEntry<'destinations'>) => withBase(`/destinations/${e.id}/`),
+  location: (e: CollectionEntry<'destinations'>) => withBase(`/locations/${e.id}/`),
   post: (e: CollectionEntry<'blog'>) => withBase(`/blog/${e.id}/`),
 };

@@ -281,11 +281,16 @@
 
   /* Horizontal snap rail for mobile carousels (zero JS) */
   .snap-rail {
-    @apply -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:px-6;
+    @apply -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6;
     scrollbar-width: thin;
     scrollbar-color: var(--color-gold-500) transparent;
   }
   .snap-rail > * {
     @apply shrink-0 snap-start;
+  }
+
+  /* Use with .snap-rail: snap rail on phones, centred wrapping grid from md up (a short last row stays centred) */
+  .card-grid {
+    @apply md:mx-0 md:flex-wrap md:justify-center md:gap-6 md:overflow-visible md:px-0 md:pb-0;
   }
 }
