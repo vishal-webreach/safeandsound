@@ -10,18 +10,19 @@ interface Props {
 }
 
 const { label, href, children = [], align = 'left' } = Astro.props;
+const current = Astro.url.pathname === href ? 'page' : undefined;
 const linkCls =
-  'relative inline-flex items-center gap-1 py-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-silver-200 transition hover:text-gold-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-gold-400 after:transition-transform hover:after:scale-x-100';
+  'relative inline-flex items-center gap-1 py-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-silver-200 transition hover:text-gold-300 aria-[current=page]:text-gold-300 aria-[current=page]:after:scale-x-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-gold-400 after:transition-transform hover:after:scale-x-100';
 ---
 
 {
   children.length === 0 ? (
     <li>
-      <a href={href} class={linkCls}>{label}</a>
+      <a href={href} class={linkCls} aria-current={current}>{label}</a>
     </li>
   ) : (
     <li class="group relative">
-      <a href={href} class={linkCls} aria-haspopup="true">
+      <a href={href} class={linkCls} aria-current={current} aria-haspopup="true">
         {label}
         <Icon name="chevron-down" size={14} class="text-gold-400 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
       </a>

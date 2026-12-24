@@ -1,0 +1,35 @@
+---
+/** Every service as a card with its highlights, for the /services/ page. */
+import { getServices, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+const services = await getServices();
+---
+
+<Section id="all-services" labelledby="all-services-title" theme="silver" eager>
+  <div class="container-site">
+    <SectionHeading id="all-services-title" eyebrow="Choose Your Ride" title="Find the Right Service">
+      Whatever the occasion, we match your group with the right vehicle and a professional chauffeur, and plan
+      every detail around your schedule.
+    </SectionHeading>
+
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {services.map((s) => (
+        <li>
+          <ItemCard
+            title={s.data.title}
+            text={s.data.excerpt}
+            href={url.service(s)}
+            image={s.data.image}
+            imageAlt={s.data.imageAlt ?? s.data.title}
+            icon={s.data.icon}
+            points={s.data.highlights}
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

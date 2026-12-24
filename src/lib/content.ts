@@ -26,8 +26,9 @@ export async function getPosts(limit?: number) {
   return typeof limit === 'number' ? posts.slice(0, limit) : posts;
 }
 
-export async function getFaqs() {
-  return (await getCollection('faqs')).sort(byOrder);
+/** FAQs for one page; every page has its own set (see `page` in src/content/faqs.json). */
+export async function getFaqs(page: string) {
+  return (await getCollection('faqs', ({ data }) => data.page === page)).sort(byOrder);
 }
 
 export async function getTestimonials() {

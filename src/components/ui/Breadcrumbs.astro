@@ -1,0 +1,35 @@
+---
+/** Visible breadcrumb trail; pair with breadcrumbSchema() for the JSON-LD version. */
+import Icon from './Icon.astro';
+
+export interface Crumb {
+  label: string;
+  /** Base-prefixed href (use withBase). The last crumb is the current page. */
+  href: string;
+}
+
+interface Props {
+  items: Crumb[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class={className}>
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-silver-400">
+    {items.map((c, i) => {
+      const current = i === items.length - 1;
+      return (
+        <li class="flex items-center gap-2">
+          {i > 0 && <Icon name="chevron-down" size={12} class="-rotate-90 text-gold-500" />}
+          {current ? (
+            <span aria-current="page" class="text-gold-300">{c.label}</span>
+          ) : (
+            <a href={c.href} class="transition hover:text-gold-200">{c.label}</a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

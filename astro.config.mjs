@@ -9,7 +9,8 @@ export default defineConfig({
   // SITE_URL / BASE_PATH are set by the GitHub Pages workflow to serve under https://<user>.github.io/<repo>/.
   site: process.env.SITE_URL || 'https://www.safeandsoundbus.com',
   base: process.env.BASE_PATH || '/',
-  trailingSlash: 'ignore',
+  // Every page URL ends in '/', matching the folder-style files GitHub Pages serves.
+  trailingSlash: 'always',
 
   integrations: [sitemap()],
 

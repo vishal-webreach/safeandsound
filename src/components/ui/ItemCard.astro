@@ -1,7 +1,7 @@
 ---
 /**
  * Compact card used by the Services, Fleet and Locations sections:
- * photo, name, short paragraph and a "View more" button.
+ * photo, name, short paragraph, optional highlights and a "View more" button.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -19,6 +19,8 @@ interface Props {
   icon?: IconName;
   /** Short pill on the photo, e.g. "14 seats" */
   badge?: string;
+  /** Optional check-list under the paragraph (e.g. service highlights) */
+  points?: readonly string[];
   sizes?: string;
 }
 
@@ -30,6 +32,7 @@ const {
   imageAlt = '',
   icon = 'bus',
   badge,
+  points = [],
   sizes = '(min-width: 1024px) 300px, (min-width: 768px) 33vw, 82vw',
 } = Astro.props;
 ---
@@ -60,6 +63,16 @@ const {
   <div class="flex flex-1 flex-col p-6">
     <h3 class="text-lg font-semibold uppercase tracking-wider">{title}</h3>
     <p class="mt-3 text-sm leading-relaxed text-(--s-muted)">{text}</p>
+    {points.length > 0 && (
+      <ul class="mt-5 space-y-2 text-sm text-(--s-text)" role="list">
+        {points.map((p) => (
+          <li class="flex items-start gap-2.5">
+            <Icon name="check-circle" size={16} class="mt-0.5 shrink-0 text-gold-600" />
+            {p}
+          </li>
+        ))}
+      </ul>
+    )}
     <div class="mt-auto pt-6">
       <Button href={href} variant="outline" size="sm">
         View more<span class="sr-only"> about {title}</span>

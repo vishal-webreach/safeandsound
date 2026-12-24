@@ -10,7 +10,7 @@ import WhyChooseUs from '../components/home/WhyChooseUs.astro';
 import Locations from '../components/home/Locations.astro';
 import Stats from '../components/home/Stats.astro';
 import Testimonials from '../components/home/Testimonials.astro';
-import Faq from '../components/home/Faq.astro';
+import Faq from '../components/sections/Faq.astro';
 
 import { getImage } from 'astro:assets';
 import logo from '../assets/images/brand/logo.png';
@@ -19,7 +19,7 @@ import { faqSchema, organizationSchema, servicesSchema, websiteSchema } from '..
 
 const siteURL = Astro.site ?? Astro.url;
 const [faqs, services, logoImg] = await Promise.all([
-  getFaqs(),
+  getFaqs('home'),
   getServices(),
   getImage({ src: logo, width: 600, format: 'png' }),
 ]);
@@ -49,5 +49,5 @@ const schema = [
   <Locations />
   <WhyChooseUs />
   <Testimonials />
-  <Faq />
+  <Faq page="home" />
 </Layout>

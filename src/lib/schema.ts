@@ -97,3 +97,36 @@ export function faqSchema(faqs: CollectionEntry<'faqs'>[]) {
     })),
   };
 }
+
+/** Breadcrumb trail; `href`s are already base-prefixed (withBase). */
+export function breadcrumbSchema(siteURL: URL, crumbs: { label: string; href: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: new URL(c.href, siteURL).href,
+    })),
+  };
+}
+
+/** A page of the site (AboutPage, CollectionPage, ContactPage …) tied to the business. */
+export function webPageSchema(
+  siteURL: URL,
+  page: { type?: string; path: string; name: string; description: string },
+) {
+  const url = abs(siteURL, page.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': page.type ?? 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.name,
+    description: page.description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': abs(siteURL, '/#website') },
+    about: { '@id': businessId(siteURL) },
+  };
+}

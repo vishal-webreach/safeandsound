@@ -1,0 +1,45 @@
+---
+/** The booking process, from first quote to drop-off. A real sequence, so the steps are numbered. */
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import type { SectionTheme } from '../ui/Section.astro';
+
+interface Props {
+  theme?: SectionTheme;
+}
+
+const { theme = 'light' } = Astro.props;
+
+const steps: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'mail', title: 'Request a Quote', text: 'Tell us the date, group size, pickup and destination. Call us or send the quick form.' },
+  { icon: 'route', title: 'Get Your Plan', text: 'Your coordinator recommends the right vehicle and sends a clear, all-inclusive price.' },
+  { icon: 'calendar', title: 'Confirm & Relax', text: 'Lock in your booking. We plan the route and timing, and keep you updated.' },
+  { icon: 'bus', title: 'Ride Safe and Sound', text: 'Your chauffeur arrives early and gets everyone there comfortably and on time.' },
+];
+---
+
+<Section id="how-it-works" labelledby="how-title" {theme}>
+  <div class="container-site">
+    <SectionHeading id="how-title" eyebrow="Simple Booking" title="How It Works">
+      Four steps from first message to final drop-off, with one coordinator looking after you the whole way.
+    </SectionHeading>
+
+    <ol class="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8" role="list">
+      <!-- gold line joining the steps on desktop -->
+      <span aria-hidden="true" class="gold-rule absolute left-[12.5%] right-[12.5%] top-8 hidden h-px lg:block"></span>
+      {steps.map((s, i) => (
+        <li class="relative text-center">
+          <span class="relative mx-auto grid size-16 place-items-center rounded-full border border-gold-500/50 bg-ink-950 text-gold-300 shadow-[0_12px_30px_-12px_rgba(142,102,32,0.6)]">
+            <Icon name={s.icon} size={26} />
+            <span class="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full bg-gold-500 text-xs font-bold text-ink-950">
+              {i + 1}
+            </span>
+          </span>
+          <h3 class="mt-5 text-base font-semibold uppercase tracking-[0.1em]">{s.title}</h3>
+          <p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-(--s-muted)">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>

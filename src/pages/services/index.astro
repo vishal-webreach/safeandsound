@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import ServiceGrid from '../../components/services/ServiceGrid.astro';
+import BlackCar from '../../components/home/BlackCar.astro';
+import HowItWorks from '../../components/sections/HowItWorks.astro';
+import WhyChooseUs from '../../components/home/WhyChooseUs.astro';
+import Testimonials from '../../components/home/Testimonials.astro';
+import Faq from '../../components/sections/Faq.astro';
+
+import heroImg from '../../assets/images/fleet/14-passenger-sprinter.jpg';
+import { getFaqs, getServices } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, faqSchema, servicesSchema, webPageSchema } from '../../lib/schema';
+
+const title = 'Charter Bus & Black Car Services';
+const description =
+  'Airport transfers, corporate events, weddings, city tours, sports teams and black car service, with professional chauffeurs and the right vehicle for any group.';
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Services', href: withBase('/services/') },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const services = await getServices();
+const schema = [
+  webPageSchema(siteURL, { type: 'CollectionPage', path: '/services/', name: title, description }),
+  servicesSchema(siteURL, services),
+  breadcrumbSchema(siteURL, crumbs),
+  faqSchema(await getFaqs('services')),
+];
+---
+
+<Layout {title} {description} {schema}>
+  <PageHero {title} eyebrow="What We Do" image={heroImg} imagePosition="50% 40%" {crumbs}>
+    From a single airport run to a week-long tour, every trip gets the right vehicle, a vetted chauffeur and a
+    coordinator who plans the details.
+  </PageHero>
+  <ServiceGrid />
+  <BlackCar />
+  <HowItWorks />
+  <WhyChooseUs />
+  <Testimonials />
+  <Faq page="services" eyebrow="Service Questions" />
+</Layout>

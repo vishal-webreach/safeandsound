@@ -1,0 +1,35 @@
+---
+/** About page: the standards behind every trip. Claims match the rest of the site; confirm with the client. */
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+const standards: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'shield', title: 'Vetted Chauffeurs', text: 'Background-checked, CDL-certified drivers who know the road and treat every passenger like a guest.' },
+  { icon: 'bus', title: 'Inspected Every Trip', text: 'Pre-trip inspections and scheduled maintenance keep every vehicle safe and reliable.' },
+  { icon: 'seat', title: 'Spotless Vehicles', text: 'Clean, late-model sedans, vans and coaches with climate control and comfortable seating.' },
+  { icon: 'clock', title: 'On Time, Every Time', text: 'Routes, traffic and timing are planned in advance, and your driver arrives early.' },
+  { icon: 'headset', title: 'One Coordinator', text: 'A single point of contact from your first quote to the final drop-off.' },
+  { icon: 'check-circle', title: 'Clear Pricing', text: 'Transparent, all-inclusive quotes, so the price you approve is the price you pay.' },
+];
+---
+
+<Section id="standards" labelledby="standards-title" theme="silver">
+  <div class="container-site">
+    <SectionHeading id="standards-title" eyebrow="Our Commitment" title="Safety & Service Standards">
+      The same standards apply to every trip, whether it's one airport run or a week-long tour.
+    </SectionHeading>
+
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {standards.map((s) => (
+        <li class="card-lux p-7">
+          <span class="grid size-12 place-items-center rounded-xl bg-(--s-icon-bg) text-(--s-accent)">
+            <Icon name={s.icon} size={24} />
+          </span>
+          <h3 class="mt-5 text-base font-semibold uppercase tracking-[0.1em]">{s.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-(--s-muted)">{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

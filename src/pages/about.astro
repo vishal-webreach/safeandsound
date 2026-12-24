@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Story from '../components/about/Story.astro';
+import Stats from '../components/home/Stats.astro';
+import Standards from '../components/about/Standards.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import Faq from '../components/sections/Faq.astro';
+
+import heroImg from '../assets/images/fleet/40-passenger-mini-coach.jpg';
+import { withBase } from '../lib/paths';
+import { getFaqs } from '../lib/content';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '../lib/schema';
+
+const title = 'About Our Charter Bus Company';
+const description =
+  'Meet Safe and Sound Bus Transportation: vetted CDL chauffeurs, inspected late-model vehicles and one dedicated coordinator for every group trip.';
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'About Us', href: withBase('/about/') },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const schema = [
+  webPageSchema(siteURL, { type: 'AboutPage', path: '/about/', name: title, description }),
+  breadcrumbSchema(siteURL, crumbs),
+  faqSchema(await getFaqs('about')),
+];
+---
+
+<Layout {title} {description} {schema}>
+  <PageHero title="About Safe and Sound" eyebrow="Our Story" image={heroImg} imagePosition="50% 60%" {crumbs}>
+    Charter buses, minibuses, Sprinter vans and black cars with professional chauffeurs, planned around your group and
+    driven to one standard: safe, comfortable and on time.
+  </PageHero>
+  <Story />
+  <Stats />
+  <Standards />
+  <Testimonials />
+  <Faq page="about" eyebrow="About Us" />
+</Layout>

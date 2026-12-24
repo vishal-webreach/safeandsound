@@ -54,7 +54,7 @@ const { links, phone, phoneHref } = Astro.props;
               </summary>
               <ul class="grid gap-1 pb-4 pl-3">
                 <li>
-                  <a href={link.href} class="block py-2 text-sm font-semibold text-gold-300">View all {link.label.toLowerCase()}</a>
+                  <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined} class="block py-2 text-sm font-semibold text-gold-300">View all {link.label.toLowerCase()}</a>
                 </li>
                 {link.children.map((c) => (
                   <li>
@@ -64,7 +64,7 @@ const { links, phone, phoneHref } = Astro.props;
               </ul>
             </details>
           ) : (
-            <a href={link.href} class="block py-4 font-display text-lg uppercase tracking-[0.12em] text-silver-100 hover:text-gold-200">
+            <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined} class="block py-4 font-display text-lg uppercase tracking-[0.12em] text-silver-100 hover:text-gold-200 aria-[current=page]:text-gold-300">
               {link.label}
             </a>
           )}

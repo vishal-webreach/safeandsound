@@ -1,56 +1,142 @@
 [
   {
     "id": "services-offered",
+    "page": "home",
     "order": 1,
     "question": "What types of bus rental services do you offer?",
     "answer": "We provide chauffeured charter buses, minibuses and executive Sprinter vans for city tours, corporate events, airport transfers, weddings and family events, sports teams, event and parking shuttles, private transportation, black car service and international group travel."
   },
   {
     "id": "get-quote",
+    "page": "home",
     "order": 2,
     "question": "How do I get a quote for a bus rental?",
     "answer": "Fill in the free quote form on this page or call us. Share your group size, pickup and drop-off locations, dates and times, and we'll send a clear, all-inclusive quote — usually within a few business hours."
   },
   {
     "id": "vehicle-sizes",
+    "page": "home",
     "order": 3,
     "question": "What sizes of vehicles are available?",
     "answer": "Our fleet ranges from 3-passenger luxury sedans and 6-passenger SUVs to 14-passenger executive Sprinter vans, 24–28 passenger minibuses, 31–40 passenger mini coaches and 56-passenger luxury motor coaches, so we can match almost any group size."
   },
   {
     "id": "restrooms",
+    "page": "home",
     "order": 4,
     "question": "Are your buses equipped with restrooms?",
     "answer": "Our mini coaches and full-size motor coaches include onboard restrooms. Smaller vans and minibuses do not, so for longer trips we plan comfort stops into your itinerary."
   },
   {
     "id": "food-drinks",
+    "page": "home",
     "order": 5,
     "question": "Can we bring food and drinks on board?",
     "answer": "Light snacks and non-alcoholic drinks are welcome on most trips. Policies for alcohol vary by vehicle and local law — just let us know your plans when booking and we'll confirm what's allowed."
   },
   {
     "id": "wifi",
+    "page": "home",
     "order": 6,
     "question": "Is Wi-Fi available on your vehicles?",
     "answer": "Yes. Wi-Fi, charging ports and climate control are available on most of our fleet. Confirm specific amenities for your vehicle when you request a quote."
   },
   {
     "id": "advance-booking",
+    "page": "home",
     "order": 7,
     "question": "How far in advance should I book?",
     "answer": "We recommend booking 2–4 weeks ahead, and 2–3 months ahead for weddings, holidays, graduation season and large events. We do our best to accommodate last-minute requests whenever a vehicle is available."
   },
   {
     "id": "drivers",
+    "page": "home",
     "order": 8,
     "question": "Are your drivers experienced and licensed?",
     "answer": "Every driver holds a valid commercial driver's license (CDL), passes background checks and drug testing, and receives ongoing safety training. Professionalism and courtesy are part of every trip."
   },
   {
     "id": "cancellation",
+    "page": "home",
     "order": 9,
     "question": "What is your cancellation policy?",
     "answer": "Cancellation terms depend on the vehicle and how close to the trip date you cancel. Full details are included in your quote and booking confirmation so there are never any surprises."
+  },
+  {
+    "id": "about-who-we-are",
+    "page": "about",
+    "order": 1,
+    "question": "Who is Safe and Sound Bus Transportation?",
+    "answer": "We're a chauffeured transportation company providing charter buses, minibuses, Sprinter vans and black cars for groups of every size, from a party of three to a coach of fifty-six."
+  },
+  {
+    "id": "about-areas-served",
+    "page": "about",
+    "order": 2,
+    "question": "Where do you operate?",
+    "answer": "We serve New York, New Jersey, Pennsylvania, Washington D.C., Massachusetts and Maryland, and run trips to cities such as Boston, Charleston, Savannah and New Orleans. Ask us about your route."
+  },
+  {
+    "id": "about-vehicle-care",
+    "page": "about",
+    "order": 3,
+    "question": "How do you keep your vehicles safe and clean?",
+    "answer": "Every vehicle follows a scheduled maintenance plan, gets a pre-trip inspection and is detailed before it picks up your group."
+  },
+  {
+    "id": "about-coordinator",
+    "page": "about",
+    "order": 4,
+    "question": "Who will I deal with when I book?",
+    "answer": "One dedicated coordinator looks after your trip from the first quote to the final drop-off, so you always know who to call."
+  },
+  {
+    "id": "about-groups",
+    "page": "about",
+    "order": 5,
+    "question": "What kinds of groups do you work with?",
+    "answer": "Corporate teams, wedding parties, schools, church groups, sports clubs, tour operators and private travellers. If you're moving people, we can help."
+  },
+  {
+    "id": "services-right-service",
+    "page": "services",
+    "order": 1,
+    "question": "How do I know which service is right for my group?",
+    "answer": "Tell us your group size, dates and route. Your coordinator will recommend the right vehicle, from a luxury sedan to a 56-passenger motor coach, and the service that fits your trip."
+  },
+  {
+    "id": "services-booking-types",
+    "page": "services",
+    "order": 2,
+    "question": "Do you offer one-way, round-trip and hourly bookings?",
+    "answer": "Yes. We book point-to-point transfers, round trips, hourly charters and multi-day tours."
+  },
+  {
+    "id": "services-long-distance",
+    "page": "services",
+    "order": 3,
+    "question": "Can you handle multi-day and out-of-state trips?",
+    "answer": "Yes. Our minibuses and motor coaches regularly run multi-day tours and trips across state lines, with routes, timing and stops planned in advance."
+  },
+  {
+    "id": "services-flight-tracking",
+    "page": "services",
+    "order": 4,
+    "question": "Do you track flights for airport transfers?",
+    "answer": "Yes. We track your flight for airport pickups, so your chauffeur is there when you land, whether you're early or late."
+  },
+  {
+    "id": "services-stops",
+    "page": "services",
+    "order": 5,
+    "question": "Can we add stops along the way?",
+    "answer": "Yes. Let us know your stops when you book and we'll build them into the itinerary and timing."
+  },
+  {
+    "id": "services-pricing",
+    "page": "services",
+    "order": 6,
+    "question": "What's included in the price?",
+    "answer": "Your quote is all-inclusive and laid out up front, so you know exactly what you're paying for before you book."
   }
 ]

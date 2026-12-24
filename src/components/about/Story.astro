@@ -1,0 +1,55 @@
+---
+/** About page: who we are. Claims match the rest of the site; confirm wording with the client. */
+import { Image } from 'astro:assets';
+import storyImg from '../../assets/images/fleet/28-passenger-minibus.jpg';
+import { site } from '../../config/site';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const years = site.stats[0];
+---
+
+<Section id="our-story" labelledby="story-title" theme="light" eager>
+  <div class="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <SectionHeading id="story-title" eyebrow="Who We Are" title="Built on Safety, Driven by Service" align="left" class="mb-8!" />
+      <div class="space-y-5 text-base leading-relaxed md:text-lg">
+        <p>
+          <strong class="font-semibold text-(--s-heading)">{site.name}</strong> exists to make group travel feel
+          effortless. We move wedding parties, corporate teams, schools, church groups and sports clubs, from New York
+          to New Orleans.
+        </p>
+        <p>
+          Every trip has a dedicated coordinator and a background-checked, CDL-certified chauffeur behind the wheel of a
+          spotless, late-model vehicle. We plan the route, the timing and the stops, so you can focus on the people
+          you're travelling with.
+        </p>
+        <p>
+          With luxury sedans and SUVs, Sprinter vans, minibuses and full-size motor coaches, we have the right vehicle
+          for a party of three or a group of fifty-six.
+        </p>
+      </div>
+
+      <blockquote class="mt-9 border-l-2 border-gold-500 pl-6">
+        <p class="font-display text-xl font-semibold uppercase leading-snug tracking-[0.06em] text-(--s-heading) md:text-2xl">
+          Our promise is in our name: every passenger, there safe and sound.
+        </p>
+      </blockquote>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-xl">
+      <div class="absolute -bottom-4 -right-4 left-6 top-6 z-0 rounded-[1.75rem] border-2 border-gold-500/60" aria-hidden="true"></div>
+      <Image
+        src={storyImg}
+        alt="Chauffeur waiting beside a black executive minibus at a hotel entrance"
+        widths={[480, 640, 768, 960]}
+        sizes="(min-width: 1024px) 576px, calc(100vw - 2.5rem)"
+        class="relative aspect-4/3 w-full rounded-[1.75rem] object-cover shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]"
+      />
+      <div class="absolute -bottom-8 left-4 rounded-2xl bg-ink-950 px-6 py-4 shadow-xl ring-1 ring-gold-500/40 sm:-left-6">
+        <p class="font-display text-4xl font-bold text-gold-gradient">{years.value}{years.suffix}</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-silver-200">{years.label}</p>
+      </div>
+    </div>
+  </div>
+</Section>

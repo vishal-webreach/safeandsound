@@ -91,6 +91,8 @@ const faqs = defineCollection({
   loader: file('src/content/faqs.json'),
   schema: z.object({
     id: z.string(),
+    /** Page the question belongs to: every page has its own FAQ ('home', 'about', 'services', …) */
+    page: z.string().default('home'),
     question: z.string(),
     answer: z.string(),
     order: z.number().default(99),
