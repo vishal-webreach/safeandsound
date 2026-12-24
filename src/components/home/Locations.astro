@@ -17,7 +17,7 @@ const locations = await getLocations();
 
     <ul class="snap-rail card-grid" role="list">
       {locations.map((l) => (
-        <li class="w-[82%] sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+        <li class="w-[82%] sm:w-[60%] md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-3rem)/3)]">
           <ItemCard
             title={l.data.title}
             text={l.data.excerpt}
@@ -25,7 +25,7 @@ const locations = await getLocations();
             image={l.data.image}
             imageAlt={`${l.data.title}, ${l.data.region}`}
             icon="pin"
-            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 82vw"
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 82vw"
           />
         </li>
       ))}

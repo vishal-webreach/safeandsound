@@ -18,7 +18,7 @@ const services = await getServices();
 
     <ul class="snap-rail card-grid" role="list">
       {services.map((s) => (
-        <li class="w-[82%] sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)]">
+        <li class="w-[82%] sm:w-[60%] md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)]">
           <ItemCard title={s.data.title} text={s.data.excerpt} href={url.service(s)} image={s.data.image} icon={s.data.icon} />
         </li>
       ))}
