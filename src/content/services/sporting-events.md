@@ -3,7 +3,7 @@ title: "Sports Teams & Game Days"
 image: "../../assets/images/services/sporting-events.webp"
 excerpt: "Team travel and fan trips with room for gear, plus a ride that keeps the energy high."
 icon: trophy
-order: 6
+order: 7
 featured: true
 highlights:
   - "Space for team equipment"

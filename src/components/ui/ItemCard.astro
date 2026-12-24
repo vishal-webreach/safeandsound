@@ -45,7 +45,10 @@ const {
         class="size-full object-cover transition duration-700 group-hover:scale-105"
       />
     ) : (
-      <div class="grid size-full place-items-center text-gold-500/40"><Icon name={icon} size={80} /></div>
+      // No photo yet: dark brand panel with the item's icon
+      <div class="grid size-full place-items-center bg-ink-950 bg-[radial-gradient(70%_90%_at_50%_100%,rgba(212,165,55,0.3),transparent_70%)] text-gold-400">
+        <Icon name={icon} size={64} />
+      </div>
     )}
     {badge && (
       <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-ink-950 shadow-lg">

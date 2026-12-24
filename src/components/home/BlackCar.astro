@@ -1,0 +1,77 @@
+---
+/**
+ * Black Car Service spotlight. Title, text and highlights come from
+ * src/content/services/black-car-service.md, so the card in "Services" and this
+ * section stay in sync. The section background is a full-bleed photo.
+ */
+import { Image } from 'astro:assets';
+import bg from '../../assets/images/backgrounds/black-car-service-bg.jpg';
+import { getEntry, render } from 'astro:content';
+import { withBase } from '../../lib/paths';
+import { site } from '../../config/site';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+const service = await getEntry('services', 'black-car-service');
+if (!service) throw new Error('Missing src/content/services/black-car-service.md');
+const { Content } = await render(service);
+
+const uses: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'plane', title: 'Airport Transfers', text: 'Curbside pickup with live flight tracking, early or late.' },
+  { icon: 'briefcase', title: 'Corporate Travel', text: 'Meetings, roadshows and client pickups on your schedule.' },
+  { icon: 'rings', title: 'Special Occasions', text: 'Weddings, anniversaries, proms and nights out.' },
+  { icon: 'clock', title: 'Hourly Chauffeur', text: 'Keep the car and driver for as long as you need.' },
+];
+---
+
+<Section id="black-car" labelledby="black-car-title" theme="dark" class="isolate overflow-hidden">
+  <Image src={bg} alt="" widths={[640, 1024, 1344]} sizes="100vw" class="absolute inset-0 -z-20 size-full object-cover object-[70%_center]" />
+  {/* Even shade on small screens; on desktop dark behind the text, lighter on the right so the car shows */}
+  <div class="absolute inset-0 -z-10 bg-ink-950/85 lg:bg-transparent lg:bg-linear-to-r lg:from-ink-950/95 lg:via-ink-950/75 lg:to-ink-950/45" aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 bg-linear-to-t from-ink-950/70 via-transparent to-ink-950/50" aria-hidden="true"></div>
+
+  <div class="container-site grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+    <div>
+      <SectionHeading id="black-car-title" eyebrow="Travel Privately" title={service.data.title} align="left" class="mb-7! md:mb-8!" />
+      <div class="text-base leading-relaxed text-silver-300 md:text-lg">
+        <Content />
+      </div>
+
+      <ul class="mt-7 grid gap-3 sm:grid-cols-2" role="list">
+        {service.data.highlights.map((h) => (
+          <li class="flex items-start gap-2.5 text-sm text-silver-100">
+            <Icon name="check-circle" size={18} class="mt-px shrink-0 text-gold-400" />
+            {h}
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <Button href={withBase('/#quote')}>
+          Book a Black Car
+          <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+        </Button>
+        <Button href={site.contact.phoneHref} variant="outline">
+          <Icon name="phone" size={14} />
+          {site.contact.phone}
+        </Button>
+      </div>
+    </div>
+
+    <div>
+      <ul class="grid grid-cols-2 gap-3 sm:gap-4" role="list">
+        {uses.map((u) => (
+          <li class="rounded-2xl border border-white/15 bg-ink-950/55 p-4 backdrop-blur-md transition duration-300 hover:border-gold-500/50 hover:bg-ink-950/70 sm:p-6">
+            <span class="grid size-10 place-items-center rounded-xl bg-gold-500/15 text-gold-300 sm:size-12">
+              <Icon name={u.icon} size={24} />
+            </span>
+            <h3 class="mt-3 text-sm font-semibold uppercase leading-snug tracking-[0.06em] sm:mt-4 sm:text-base sm:tracking-[0.08em]">{u.title}</h3>
+            <p class="mt-1.5 text-[0.82rem] leading-relaxed text-silver-400 sm:mt-2 sm:text-sm">{u.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>

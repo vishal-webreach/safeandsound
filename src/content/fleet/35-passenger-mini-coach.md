@@ -4,9 +4,9 @@ passengers: 35
 category: "Mini Coach"
 badge: "Flexible"
 excerpt: "The perfect middle ground for school trips, church groups and regional tours."
-image: "../../assets/images/fleet/35-passenger-mini-coach.webp"
-imageAlt: "White 35 passenger mini coach"
-order: 5
+image: "../../assets/images/fleet/35-passenger-mini-coach.jpg"
+imageAlt: "Black 35 passenger mini coach outside a hotel entrance"
+order: 7
 featured: false
 amenities:
   - "WiFi"

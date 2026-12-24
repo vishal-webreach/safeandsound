@@ -1,9 +1,7 @@
 ---
-import { withBase } from '../../lib/paths';
 import { getFleet, url } from '../../lib/content';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import Button from '../ui/Button.astro';
 import ItemCard from '../ui/ItemCard.astro';
 
 const fleet = await getFleet();
@@ -12,13 +10,13 @@ const fleet = await getFleet();
 <Section id="fleet" labelledby="fleet-title" theme="light">
   <div class="container-site">
     <SectionHeading id="fleet-title" eyebrow="Ride in Style" title="Our Luxury Fleet">
-      From 14-passenger executive Sprinters to 56-passenger motor coaches, every vehicle is detailed, inspected
-      and ready to impress.
+      From luxury sedans and SUVs to 56-passenger motor coaches, every vehicle is detailed, inspected and ready
+      to impress.
     </SectionHeading>
 
     <ul class="snap-rail card-grid" role="list">
       {fleet.map((v) => (
-        <li class="w-[82%] sm:w-[60%] md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)]">
+        <li class="w-[82%] sm:w-[60%] md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-3rem)/3)]">
           <ItemCard
             title={v.data.title}
             text={v.data.excerpt}
@@ -26,13 +24,11 @@ const fleet = await getFleet();
             image={v.data.image}
             imageAlt={v.data.imageAlt ?? v.data.title}
             badge={`${v.data.passengers} seats`}
+            icon={v.data.category === 'Sedan' || v.data.category === 'SUV' ? 'car' : 'bus'}
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 82vw"
           />
         </li>
       ))}
     </ul>
-
-    <div class="mt-12 text-center">
-      <Button href={withBase('/#quote')}>Check Vehicle Availability</Button>
-    </div>
   </div>
 </Section>

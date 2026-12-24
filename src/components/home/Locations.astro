@@ -1,9 +1,7 @@
 ---
-import { withBase } from '../../lib/paths';
 import { getLocations, url } from '../../lib/content';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import Button from '../ui/Button.astro';
 import ItemCard from '../ui/ItemCard.astro';
 
 const locations = await getLocations();
@@ -30,9 +28,5 @@ const locations = await getLocations();
         </li>
       ))}
     </ul>
-
-    <div class="mt-12 text-center">
-      <Button href={withBase('/#quote')} variant="outline">Plan a Custom Tour</Button>
-    </div>
   </div>
 </Section>

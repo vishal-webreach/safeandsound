@@ -4,9 +4,9 @@ passengers: 40
 category: "Mini Coach"
 badge: "Spacious"
 excerpt: "Full-size amenities for mid-size groups travelling across state lines."
-image: "../../assets/images/fleet/40-passenger-mini-coach.webp"
-imageAlt: "White 40 passenger mini coach"
-order: 6
+image: "../../assets/images/fleet/40-passenger-mini-coach.jpg"
+imageAlt: "Black 40 passenger mini coach with a chauffeur holding a clipboard"
+order: 8
 featured: true
 amenities:
   - "WiFi"

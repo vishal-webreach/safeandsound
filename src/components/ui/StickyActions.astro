@@ -1,0 +1,63 @@
+---
+/**
+ * Appears once the visitor scrolls past the first screen.
+ * - Phones (< md): a sticky bottom bar with "Get a Quote" + call, and a
+ *   scroll-to-top button floating just above it.
+ * - Tablet / desktop: only the scroll-to-top button, bottom-right.
+ * While hidden the whole block is `inert`, so it can't be tabbed into.
+ */
+import { withBase } from '../../lib/paths';
+import { site } from '../../config/site';
+import Icon from './Icon.astro';
+---
+
+<div data-sticky-actions inert class="group print:hidden">
+  <button
+    type="button"
+    data-scroll-top
+    aria-label="Scroll to top"
+    class="fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 grid size-11 translate-y-3 place-items-center rounded-full border border-gold-500/50 bg-ink-950/90 text-gold-300 opacity-0 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] backdrop-blur-md transition duration-300 hover:border-gold-400 hover:text-gold-200 group-data-shown:translate-y-0 group-data-shown:opacity-100 motion-reduce:transition-none md:right-6 md:bottom-6 md:size-12"
+  >
+    <Icon name="arrow-up" size={20} />
+  </button>
+
+  <div
+    class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-gold-500/25 bg-ink-950/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-transform duration-300 group-data-shown:translate-y-0 motion-reduce:transition-none md:hidden"
+  >
+    <div class="mx-auto grid max-w-md grid-cols-2 gap-3">
+      <a href={withBase('/#quote')} class="btn-gold inline-flex h-12 items-center justify-center gap-2 rounded-full text-xs font-bold uppercase tracking-[0.12em]">
+        Get a Quote
+        <Icon name="arrow-right" size={14} />
+      </a>
+      <a
+        href={site.contact.phoneHref}
+        aria-label={`Call ${site.contact.phone}`}
+        class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-gold-500/60 text-xs font-bold tracking-[0.06em] text-gold-200 transition hover:border-gold-400 hover:bg-gold-500/10"
+      >
+        <Icon name="phone" size={15} />
+        {site.contact.phone}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-sticky-actions]');
+  if (root) {
+    let shown = false;
+    const update = () => {
+      const next = window.scrollY > window.innerHeight * 0.6;
+      if (next === shown) return;
+      shown = next;
+      root.toggleAttribute('data-shown', shown);
+      root.inert = !shown;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+
+    root.querySelector('[data-scroll-top]')?.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+</script>

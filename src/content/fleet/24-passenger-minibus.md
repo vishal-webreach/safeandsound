@@ -4,9 +4,9 @@ passengers: 24
 category: "Minibus"
 badge: "Versatile"
 excerpt: "A nimble minibus that fits city streets and still delivers a first-class ride."
-image: "../../assets/images/fleet/24-passenger-minibus.webp"
-imageAlt: "Black 24 passenger luxury minibus"
-order: 2
+image: "../../assets/images/fleet/24-passenger-minibus.jpg"
+imageAlt: "Black 24 passenger luxury minibus parked at an airport terminal"
+order: 4
 featured: true
 amenities:
   - "WiFi"

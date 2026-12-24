@@ -3,7 +3,7 @@ title: "Parking & Event Shuttles"
 image: "../../assets/images/services/parking-shuttles.webp"
 excerpt: "Continuous loop shuttles that move crowds smoothly between parking, venues and hotels."
 icon: parking
-order: 7
+order: 8
 featured: true
 highlights:
   - "Continuous loop service"

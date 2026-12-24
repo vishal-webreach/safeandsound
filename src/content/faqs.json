@@ -3,7 +3,7 @@
     "id": "services-offered",
     "order": 1,
     "question": "What types of bus rental services do you offer?",
-    "answer": "We provide chauffeured charter buses, minibuses and executive Sprinter vans for city tours, corporate events, airport transfers, weddings and family events, sports teams, event and parking shuttles, private transportation and international group travel."
+    "answer": "We provide chauffeured charter buses, minibuses and executive Sprinter vans for city tours, corporate events, airport transfers, weddings and family events, sports teams, event and parking shuttles, private transportation, black car service and international group travel."
   },
   {
     "id": "get-quote",
@@ -15,7 +15,7 @@
     "id": "vehicle-sizes",
     "order": 3,
     "question": "What sizes of vehicles are available?",
-    "answer": "Our fleet ranges from 14-passenger executive Sprinter vans and 24–28 passenger minibuses to 31–40 passenger mini coaches and 56-passenger luxury motor coaches, so we can match almost any group size."
+    "answer": "Our fleet ranges from 3-passenger luxury sedans and 6-passenger SUVs to 14-passenger executive Sprinter vans, 24–28 passenger minibuses, 31–40 passenger mini coaches and 56-passenger luxury motor coaches, so we can match almost any group size."
   },
   {
     "id": "restrooms",

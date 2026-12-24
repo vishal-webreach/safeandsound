@@ -4,9 +4,9 @@ passengers: 28
 category: "Minibus"
 badge: "Most Popular"
 excerpt: "Our most-requested size for weddings, wineries and corporate shuttles."
-image: "../../assets/images/fleet/28-passenger-minibus.webp"
-imageAlt: "Black 28 passenger executive minibus"
-order: 3
+image: "../../assets/images/fleet/28-passenger-minibus.jpg"
+imageAlt: "Black 28 passenger executive minibus outside a hotel entrance"
+order: 5
 featured: true
 amenities:
   - "WiFi"

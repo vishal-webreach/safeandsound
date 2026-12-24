@@ -4,9 +4,9 @@ passengers: 14
 category: "Van"
 badge: "Executive"
 excerpt: "Leather seating, privacy glass and room for luggage — ideal for airport runs and small corporate teams."
-image: "../../assets/images/fleet/sprinter-van.png"
-imageAlt: "Black Mercedes-Benz Sprinter executive van"
-order: 1
+image: "../../assets/images/fleet/14-passenger-sprinter.jpg"
+imageAlt: "Black Mercedes-Benz Sprinter executive van with leather captain seats, chauffeur at the open door"
+order: 3
 featured: true
 amenities:
   - "WiFi"

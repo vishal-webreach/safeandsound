@@ -3,7 +3,7 @@ title: "International Group Travel"
 image: "../../assets/images/services/international-group-travel.webp"
 excerpt: "Seamless ground transport for visiting delegations, tour operators and student groups."
 icon: globe
-order: 8
+order: 9
 featured: true
 highlights:
   - "Multi-day itineraries"

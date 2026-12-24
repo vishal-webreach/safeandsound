@@ -1,11 +1,9 @@
 ---
-import { withBase } from '../../lib/paths';
 import { Image } from 'astro:assets';
 import coachImg from '../../assets/images/about/charter-coach-ready-for-boarding.webp';
 import { site } from '../../config/site';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 
 const points = [
@@ -59,11 +57,6 @@ const years = site.stats[0];
           </li>
         ))}
       </ul>
-
-      <div class="mt-10 flex flex-wrap gap-4">
-        <Button href={withBase('/#quote')}>Plan Your Trip</Button>
-        <Button href={withBase('/#fleet')} variant="outline">Explore the Fleet</Button>
-      </div>
     </div>
   </div>
 </Section>

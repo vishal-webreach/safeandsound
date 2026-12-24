@@ -31,7 +31,7 @@ const fleet = defineCollection({
     z.object({
       title: z.string(),
       passengers: z.number().int().positive(),
-      category: z.enum(['Van', 'Minibus', 'Mini Coach', 'Motor Coach']),
+      category: z.enum(['Sedan', 'SUV', 'Van', 'Minibus', 'Mini Coach', 'Motor Coach']),
       badge: z.string().optional(),
       excerpt: z.string(),
       amenities: z.array(z.string()).min(1),
