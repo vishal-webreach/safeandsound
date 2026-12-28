@@ -26,7 +26,7 @@ const services = await getServices();
             imageAlt={s.data.imageAlt ?? s.data.title}
             icon={s.data.icon}
             points={s.data.highlights}
-            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 2.5rem)"
           />
         </li>
       ))}

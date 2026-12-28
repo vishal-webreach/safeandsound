@@ -9,7 +9,7 @@ import { withBase } from '../../lib/paths';
  * which fades a compact logo + CTA into the pinned bar.
  * Mobile: a single compact row (logo left · menu button right) that stays pinned.
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import logo from '../../assets/images/brand/logo.png';
 import { site, nav, type NavItem as NavItemT, type NavKey } from '../../config/site';
 import { getServices, getFleet, getLocations, url } from '../../lib/content';
@@ -61,12 +61,15 @@ const { contact } = site;
 
       <!-- Logo: left on mobile, centered on desktop -->
       <a href={withBase('/')} class="block shrink-0 justify-self-start transition hover:brightness-110 xl:justify-self-center" aria-label={`${site.name} — Home`}>
-        <Image
+        <!-- AVIF keeps the logo's transparency at about half the size of WebP -->
+        <Picture
           src={logo}
           alt={site.name}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
           width={600}
           widths={[180, 320, 360, 450, 600]}
-          quality={70}
+          quality={60}
           sizes="(min-width: 1280px) 290px, 180px"
           class="h-14.5 w-auto xl:h-24"
           loading="eager"
@@ -108,7 +111,7 @@ const { contact } = site;
         aria-hidden="true"
         class="pointer-events-none absolute left-8 top-1/2 -translate-x-3 -translate-y-1/2 opacity-0 transition duration-300 group-data-[scrolled=true]/header:pointer-events-auto group-data-[scrolled=true]/header:translate-x-0 group-data-[scrolled=true]/header:opacity-100"
       >
-        <Image src={logo} alt="" width={300} widths={[150, 300]} sizes="126px" class="h-10 w-auto" loading="lazy" />
+        <Picture src={logo} alt="" formats={['avif', 'webp']} fallbackFormat="webp" quality={60} width={300} widths={[150, 300]} sizes="126px" class="h-10 w-auto" loading="lazy" />
       </a>
 
       <nav aria-label="Primary">

@@ -1,6 +1,6 @@
 ---
 import { withBase } from '../../lib/paths';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import logo from '../../assets/images/brand/logo.png';
 import { site, formatAddress, nav } from '../../config/site';
 import { getServices, url } from '../../lib/content';
@@ -38,7 +38,7 @@ const columns = [
   <div class="container-site grid grid-cols-2 gap-x-6 gap-y-12 border-t border-white/6 py-14 md:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr] lg:gap-x-10">
     <div class="col-span-2 md:col-span-3 lg:col-span-1">
       <a href={withBase('/')} aria-label={`${site.name} — Home`} class="inline-block">
-        <Image src={logo} alt={site.name} width={480} widths={[240, 480]} sizes="240px" class="h-20 w-auto" loading="lazy" />
+        <Picture src={logo} alt={site.name} formats={['avif', 'webp']} fallbackFormat="webp" quality={60} width={480} widths={[240, 480]} sizes="240px" class="h-20 w-auto" loading="lazy" />
       </a>
       <p class="mt-5 max-w-xs text-sm leading-relaxed text-silver-400">
         Luxury charter bus, minibus and Sprinter van rentals with professional drivers. {site.tagline}

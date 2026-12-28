@@ -1,0 +1,54 @@
+---
+/**
+ * Not-found page. GitHub Pages serves dist/404.html for any URL that doesn't exist.
+ * Kept out of search results (noindex) and out of the sitemap.
+ */
+import Layout from '../layouts/Layout.astro';
+import Ornament from '../components/ui/Ornament.astro';
+import Button from '../components/ui/Button.astro';
+import Icon, { type IconName } from '../components/ui/Icon.astro';
+import { withBase } from '../lib/paths';
+
+const links: { label: string; href: string; icon: IconName }[] = [
+  { label: 'Services', href: withBase('/services/'), icon: 'briefcase' },
+  { label: 'Fleet', href: withBase('/fleet/'), icon: 'bus' },
+  { label: 'Locations', href: withBase('/locations/'), icon: 'pin' },
+  { label: 'Contact', href: withBase('/contact/'), icon: 'mail' },
+];
+---
+
+<Layout title="Page Not Found" description="The page you're looking for has moved or no longer exists." noindex>
+  <section aria-labelledby="page-title" class="theme-dark relative isolate overflow-hidden py-24 md:py-32">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_50%_0%,rgba(212,165,55,0.22),transparent_70%)]"></div>
+    <div class="container-site max-w-3xl text-center">
+      <p class="font-script text-4xl leading-none text-gold-400 md:text-5xl">Wrong turn</p>
+      <h1 id="page-title" class="mt-4 text-4xl font-semibold uppercase tracking-[0.05em] sm:text-5xl">
+        <span class="text-silver-gradient">Page Not Found</span>
+      </h1>
+      <Ornament class="mt-6" />
+      <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-silver-200 md:text-lg">
+        The page you're looking for has moved or no longer exists. Let's get you back on the road.
+      </p>
+      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <Button href={withBase('/')}>
+          Back to Home
+          <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+        </Button>
+        <Button href={withBase('/#quote')} variant="outline" data-quote-modal>Get a Free Quote</Button>
+      </div>
+
+      <nav aria-label="Popular pages" class="mt-14">
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4" role="list">
+          {links.map((l) => (
+            <li>
+              <a href={l.href} class="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/4 px-4 py-5 text-sm font-semibold uppercase tracking-[0.1em] text-silver-100 transition hover:border-gold-500/50 hover:text-gold-300">
+                <Icon name={l.icon} size={22} class="text-gold-400" />
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</Layout>

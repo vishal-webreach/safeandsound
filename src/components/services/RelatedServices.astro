@@ -28,7 +28,7 @@ const related = [1, 2, 3].map((n) => all[(i + n) % all.length]).filter((s) => s.
             image={s.data.image}
             imageAlt={s.data.imageAlt ?? s.data.title}
             icon={s.data.icon}
-            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 2.5rem)"
           />
         </li>
       ))}
