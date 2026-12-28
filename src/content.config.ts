@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -22,6 +22,17 @@ const services = defineCollection({
       imageAlt: z.string().optional(),
       order: z.number().default(99),
       featured: z.boolean().default(false),
+      // ── Detail page (/services/<id>/) ──
+      /** Background photo for the page header (decorative) */
+      heroImage: image().optional(),
+      /** <title> without the brand suffix; defaults to `title` */
+      seoTitle: z.string().max(44).optional(),
+      /** Meta description; defaults to `excerpt` */
+      seoDescription: z.string().max(160).optional(),
+      /** "Ideal for" cards */
+      idealFor: z.array(z.object({ icon: iconName, title: z.string(), text: z.string() })).max(4).default([]),
+      /** Recommended vehicles, by fleet entry id */
+      vehicles: z.array(reference('fleet')).default([]),
     }),
 });
 
@@ -40,6 +51,11 @@ const fleet = defineCollection({
       imageAlt: z.string().optional(),
       order: z.number().default(99),
       featured: z.boolean().default(false),
+      // ── Detail page (/fleet/<id>/); the Markdown body is its description ──
+      /** <title> without the brand suffix; defaults to `title` */
+      seoTitle: z.string().max(44).optional(),
+      /** Meta description; defaults to `excerpt` */
+      seoDescription: z.string().max(160).optional(),
     }),
 });
 

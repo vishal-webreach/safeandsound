@@ -12,6 +12,9 @@ interface Props {
   phoneHref: string;
 }
 const { links, phone, phoneHref } = Astro.props;
+const path = Astro.url.pathname;
+/** Inside a dropdown's section, e.g. /services/airport-transfers/ under Services */
+const inSection = (href: string) => !href.includes('#') && href !== import.meta.env.BASE_URL && path.startsWith(href);
 ---
 
 <button
@@ -48,7 +51,7 @@ const { links, phone, phoneHref } = Astro.props;
         <li>
           {link.children?.length ? (
             <details name="mobile-nav" class="group">
-              <summary class="flex cursor-pointer list-none items-center justify-between py-4 font-display text-lg uppercase tracking-[0.12em] text-silver-100 [&::-webkit-details-marker]:hidden">
+              <summary class:list={['flex cursor-pointer list-none items-center justify-between py-4 font-display text-lg uppercase tracking-[0.12em] [&::-webkit-details-marker]:hidden', inSection(link.href) ? 'text-gold-300' : 'text-silver-100']}>
                 {link.label}
                 <Icon name="chevron-down" size={20} class="text-gold-400 transition-transform group-open:rotate-180" />
               </summary>

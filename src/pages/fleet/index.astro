@@ -1,0 +1,52 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import FleetGrid from '../../components/fleet/FleetGrid.astro';
+import SizeGuide from '../../components/fleet/SizeGuide.astro';
+import Amenities from '../../components/fleet/Amenities.astro';
+import HowItWorks from '../../components/sections/HowItWorks.astro';
+import Faq from '../../components/sections/Faq.astro';
+
+import heroImg from '../../assets/images/fleet/56-passenger-motor-coach.jpg';
+import { getFaqs, getFleet } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, faqSchema, fleetSchema, webPageSchema } from '../../lib/schema';
+
+const title = 'Charter Bus, Minibus & Luxury Car Fleet';
+const description =
+  'Explore our fleet: luxury sedans and SUVs, 14-passenger Sprinter vans, 24–28 passenger minibuses, mini coaches and 56-passenger motor coaches.';
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Fleet', href: withBase('/fleet/') },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const [fleet, faqs] = await Promise.all([getFleet(), getFaqs('fleet')]);
+const images = Object.fromEntries(
+  await Promise.all(
+    fleet
+      .filter((v) => v.data.image)
+      .map(async (v) => [v.id, (await getImage({ src: v.data.image!, width: 800, format: 'jpg' })).src] as const),
+  ),
+);
+const schema = [
+  webPageSchema(siteURL, { type: 'CollectionPage', path: '/fleet/', name: title, description }),
+  fleetSchema(siteURL, fleet, images),
+  breadcrumbSchema(siteURL, crumbs),
+  faqSchema(faqs),
+];
+---
+
+<Layout {title} {description} {schema}>
+  <PageHero title="Our Luxury Fleet" eyebrow="Ride in Style" image={heroImg} imagePosition="50% 60%" {crumbs}>
+    Nine vehicle sizes, from executive sedans for three to motor coaches for fifty-six, all detailed, inspected and
+    driven by vetted, professional chauffeurs.
+  </PageHero>
+  <FleetGrid />
+  <SizeGuide />
+  <Amenities />
+  <HowItWorks theme="ivory" />
+  <Faq page="fleet" eyebrow="Fleet Questions" />
+</Layout>

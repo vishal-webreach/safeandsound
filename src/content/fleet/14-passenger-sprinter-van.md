@@ -15,4 +15,12 @@ amenities:
   - "Leather Seating"
   - "Luggage Space"
   - "Premium Audio"
+seoTitle: "14 Passenger Sprinter Van Rental"
+seoDescription: "Rent a 14-passenger executive Sprinter van with a driver: leather seating, Wi-Fi, USB charging and luggage space for airport runs and corporate groups."
 ---
+
+Our executive Sprinter is the go-to vehicle for groups of up to fourteen. It's small enough for hotel driveways and city streets, yet roomy enough to keep a whole team, family or wedding party together in one vehicle.
+
+Leather seats, privacy glass, Wi-Fi and USB charging make it easy to work or unwind on the way, while premium audio and climate control keep the ride comfortable. Dedicated luggage space means airport runs don't need a second car.
+
+Every booking includes a vetted, professional driver and a van that's detailed and inspected before each trip. For larger groups, our 24 and 28-passenger minibuses are the next step up.

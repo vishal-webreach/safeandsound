@@ -130,3 +130,57 @@ export function webPageSchema(
     about: { '@id': businessId(siteURL) },
   };
 }
+
+/** One service with its detail page. `imageURL` is the optimized image src (from getImage). */
+export function serviceSchema(siteURL: URL, service: CollectionEntry<'services'>, imageURL?: string) {
+  const url = abs(siteURL, `/services/${service.id}/`);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: service.data.title,
+    description: service.data.seoDescription ?? service.data.excerpt,
+    serviceType: service.data.title,
+    url,
+    ...(imageURL && { image: new URL(imageURL, siteURL).href }),
+    provider: { '@id': businessId(siteURL) },
+    areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
+  };
+}
+
+/** One vehicle for its own page (/fleet/<id>/), offered by the business. */
+export function vehicleSchema(siteURL: URL, vehicle: CollectionEntry<'fleet'>, imageURL?: string) {
+  const url = abs(siteURL, `/fleet/${vehicle.id}/`);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Vehicle',
+    '@id': `${url}#vehicle`,
+    name: vehicle.data.title,
+    description: vehicle.data.seoDescription ?? vehicle.data.excerpt,
+    url,
+    vehicleSeatingCapacity: vehicle.data.passengers,
+    bodyType: vehicle.data.category,
+    ...(imageURL && { image: new URL(imageURL, siteURL).href }),
+    offers: { '@type': 'Offer', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', seller: { '@id': businessId(siteURL) } },
+  };
+}
+
+/** The fleet as a list of vehicles with seating capacity. `images` maps vehicle id → optimized image src. */
+export function fleetSchema(siteURL: URL, fleet: CollectionEntry<'fleet'>[], images: Record<string, string> = {}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Our Luxury Fleet',
+    itemListElement: fleet.map((v, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Vehicle',
+        name: v.data.title,
+        description: v.data.excerpt,
+        vehicleSeatingCapacity: v.data.passengers,
+        ...(images[v.id] && { image: new URL(images[v.id], siteURL).href }),
+      },
+    })),
+  };
+}

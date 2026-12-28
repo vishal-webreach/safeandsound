@@ -1,0 +1,75 @@
+---
+/**
+ * One page per service: /services/<id>/, built from src/content/services/<id>.md.
+ * Its FAQ uses the questions tagged `services/<id>` in src/content/faqs.json.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import ServiceOverview from '../../components/services/ServiceOverview.astro';
+import IdealFor from '../../components/services/IdealFor.astro';
+import ServiceVehicles from '../../components/services/ServiceVehicles.astro';
+import HowItWorks from '../../components/sections/HowItWorks.astro';
+import RelatedServices from '../../components/services/RelatedServices.astro';
+import Faq from '../../components/sections/Faq.astro';
+
+import fallbackHero from '../../assets/images/backgrounds/charter-coach-fleet-lineup.jpg';
+import { getFaqs, getServices } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const services = await getServices();
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { title, excerpt, seoTitle, seoDescription, heroImage, image } = service.data;
+const path = `/services/${service.id}/`;
+const faqPage = `services/${service.id}`;
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Services', href: withBase('/services/') },
+  { label: title, href: withBase(path) },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const description = seoDescription ?? excerpt;
+const [faqs, shareImage] = await Promise.all([
+  getFaqs(faqPage),
+  image ? getImage({ src: image, width: 1200, format: 'jpg' }) : undefined,
+]);
+const schema = [
+  webPageSchema(siteURL, { path, name: seoTitle ?? title, description }),
+  serviceSchema(siteURL, service, shareImage?.src),
+  breadcrumbSchema(siteURL, crumbs),
+  ...(faqs.length ? [faqSchema(faqs)] : []),
+];
+---
+
+<Layout
+  title={seoTitle ?? title}
+  {description}
+  image={shareImage?.src}
+  imageAlt={service.data.imageAlt}
+  imageWidth={shareImage?.attributes.width}
+  imageHeight={shareImage?.attributes.height}
+  {schema}
+>
+  <PageHero {title} eyebrow="Our Services" image={heroImage ?? fallbackHero} imagePosition="50% 55%" {crumbs}>
+    {excerpt}
+  </PageHero>
+  <ServiceOverview {service} />
+  <IdealFor {service} />
+  <ServiceVehicles {service} />
+  <HowItWorks theme="ivory" />
+  <RelatedServices {service} />
+  <Faq page={faqPage} eyebrow={`${title} Questions`} />
+</Layout>

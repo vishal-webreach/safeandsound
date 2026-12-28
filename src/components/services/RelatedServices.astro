@@ -1,0 +1,37 @@
+---
+/** Service detail page: three other services (the next ones in display order, wrapping around). */
+import type { CollectionEntry } from 'astro:content';
+import { getServices, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const all = await getServices();
+const i = all.findIndex((s) => s.id === Astro.props.service.id);
+const related = [1, 2, 3].map((n) => all[(i + n) % all.length]).filter((s) => s.id !== Astro.props.service.id);
+---
+
+<Section id="related" labelledby="related-title" theme="silver">
+  <div class="container-site">
+    <SectionHeading id="related-title" eyebrow="Explore More" title="Other Services" />
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {related.map((s) => (
+        <li>
+          <ItemCard
+            title={s.data.title}
+            text={s.data.excerpt}
+            href={url.service(s)}
+            image={s.data.image}
+            imageAlt={s.data.imageAlt ?? s.data.title}
+            icon={s.data.icon}
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

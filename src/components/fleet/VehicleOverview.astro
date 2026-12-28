@@ -1,0 +1,96 @@
+---
+/**
+ * Vehicle page: description (the Markdown body), onboard amenities, quote/call actions,
+ * and the photo with a spec strip (seats, type, restroom, Wi-Fi).
+ */
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { withBase } from '../../lib/paths';
+import { amenityIcon, hasAmenity } from '../../lib/fleet';
+import { site } from '../../config/site';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  vehicle: CollectionEntry<'fleet'>;
+}
+
+const { vehicle } = Astro.props;
+const { Content } = await render(vehicle);
+const { title, passengers, category, amenities, image, imageAlt } = vehicle.data;
+const isCar = category === 'Sedan' || category === 'SUV';
+
+const specs = [
+  { label: 'Seats', value: `Up to ${passengers}` },
+  { label: 'Type', value: category },
+  { label: 'Restroom', value: hasAmenity(vehicle, 'restroom') ? 'Yes' : 'No' },
+  { label: 'Wi-Fi', value: hasAmenity(vehicle, 'wifi') ? 'Yes' : 'No' },
+];
+---
+
+<Section id="overview" labelledby="overview-title" theme="light" eager>
+  <div class="container-site grid items-start gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+    <div>
+      <SectionHeading id="overview-title" eyebrow="Overview" title="About This Vehicle" align="left" class="mb-8!" />
+      <div class="space-y-5 text-base leading-relaxed md:text-lg">
+        <Content />
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-(--s-line) bg-ivory-50 p-5 sm:p-7">
+        <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-(--s-heading)">On board</h3>
+        <ul class="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4 xl:grid-cols-3" role="list">
+          {amenities.map((a) => (
+            <li class="flex min-w-0 items-center gap-2.5 text-sm sm:gap-3 font-medium leading-snug text-(--s-heading)">
+              <span class="grid size-9 shrink-0 place-items-center rounded-xl border border-gold-500/30 bg-white text-gold-600 shadow-sm sm:size-10">
+                <Icon name={amenityIcon(a)} size={18} />
+              </span>
+              <span class="min-w-0">{a}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <Button href={withBase('/#quote')} data-quote-modal>
+          Get a Free Quote
+          <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+        </Button>
+        <Button href={site.contact.phoneHref} variant="outline">
+          <Icon name="phone" size={14} />
+          {site.contact.phone}
+        </Button>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-xl lg:sticky lg:top-28">
+      <div class="absolute -bottom-4 -right-4 left-6 top-6 z-0 rounded-[1.75rem] border-2 border-gold-500/60" aria-hidden="true"></div>
+      <figure class="relative overflow-hidden rounded-[1.75rem] bg-ink-950 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]">
+        {image ? (
+          <Image
+            src={image}
+            alt={imageAlt ?? title}
+            widths={[480, 640, 768, 960]}
+            sizes="(min-width: 1024px) 540px, calc(100vw - 2.5rem)"
+            class="aspect-4/3 w-full object-cover"
+          />
+        ) : (
+          <div class="grid aspect-4/3 w-full place-items-center text-gold-400">
+            <Icon name={isCar ? 'car' : 'bus'} size={80} />
+          </div>
+        )}
+        <figcaption>
+          <dl class="grid grid-cols-2 divide-white/10 border-t border-gold-500/30 text-center sm:grid-cols-4 sm:divide-x">
+            {specs.map((s) => (
+              <div class="px-3 py-4">
+                <dt class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-silver-400">{s.label}</dt>
+                <dd class="mt-1 font-display text-lg font-bold text-gold-300">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</Section>

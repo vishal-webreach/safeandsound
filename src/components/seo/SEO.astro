@@ -11,6 +11,9 @@ interface Props {
   image?: string;
   /** Describes the share image for Open Graph / Twitter. */
   imageAlt?: string;
+  /** Share image size in px (defaults match /og-image.jpg) */
+  imageWidth?: number;
+  imageHeight?: number;
   /** Path or absolute URL. Defaults to the current page. */
   canonical?: string;
   noindex?: boolean;
@@ -24,6 +27,8 @@ const {
   description = site.description,
   image = site.ogImage,
   imageAlt = `${site.name}: luxury charter buses and black cars`,
+  imageWidth = 1200,
+  imageHeight = 630,
   canonical,
   type = 'website',
   schema,
@@ -57,8 +62,8 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={imageURL} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content={String(imageWidth)} />
+<meta property="og:image:height" content={String(imageHeight)} />
 <meta property="og:image:alt" content={imageAlt} />
 
 <!-- Twitter -->

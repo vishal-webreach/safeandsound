@@ -1,0 +1,42 @@
+---
+/** Vehicle page: the services that recommend this vehicle (their `vehicles` lists in src/content/services). */
+import type { CollectionEntry } from 'astro:content';
+import { getServices, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+interface Props {
+  vehicle: CollectionEntry<'fleet'>;
+}
+
+const { vehicle } = Astro.props;
+const services = (await getServices()).filter((s) => s.data.vehicles.some((v) => v.id === vehicle.id));
+---
+
+{
+  services.length > 0 && (
+    <Section id="popular-for" labelledby="popular-title" theme="silver">
+      <div class="container-site">
+        <SectionHeading id="popular-title" eyebrow="Where It Shines" title="Popular For">
+          The services our clients book this vehicle for most often.
+        </SectionHeading>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          {services.map((s) => (
+            <li>
+              <ItemCard
+                title={s.data.title}
+                text={s.data.excerpt}
+                href={url.service(s)}
+                image={s.data.image}
+                imageAlt={s.data.imageAlt ?? s.data.title}
+                icon={s.data.icon}
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  )
+}

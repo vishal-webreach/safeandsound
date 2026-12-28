@@ -10,9 +10,12 @@ interface Props {
 }
 
 const { label, href, children = [], align = 'left' } = Astro.props;
-const current = Astro.url.pathname === href ? 'page' : undefined;
+// 'page' on the exact page; 'true' on pages inside the section (e.g. /services/airport-transfers/)
+const path = Astro.url.pathname;
+const inSection = !href.includes('#') && href !== import.meta.env.BASE_URL && path.startsWith(href);
+const current = path === href ? 'page' : inSection ? 'true' : undefined;
 const linkCls =
-  'relative inline-flex items-center gap-1 py-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-silver-200 transition hover:text-gold-300 aria-[current=page]:text-gold-300 aria-[current=page]:after:scale-x-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-gold-400 after:transition-transform hover:after:scale-x-100';
+  'relative inline-flex items-center gap-1 py-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-silver-200 transition hover:text-gold-300 aria-[current=page]:text-gold-300 aria-[current=page]:after:scale-x-100 aria-[current=true]:text-gold-300 aria-[current=true]:after:scale-x-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-gold-400 after:transition-transform hover:after:scale-x-100';
 ---
 
 {

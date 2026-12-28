@@ -73,7 +73,7 @@ export const nav: NavItem[] = ([
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
   { label: 'Services', href: '/services/', dropdown: 'services' },
-  { label: 'Fleet', href: '/#fleet', dropdown: 'fleet' },
+  { label: 'Fleet', href: '/fleet/', dropdown: 'fleet' },
   { label: 'Locations', href: '/#locations', dropdown: 'locations' },
   { label: 'Blog', href: '/blog/' }, // separate blog page (to be built)
   { label: 'Contact', href: '/#quote' }, // TODO: change to '/contact/' once the contact page exists

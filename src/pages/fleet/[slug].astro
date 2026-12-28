@@ -1,0 +1,73 @@
+---
+/**
+ * One page per vehicle: /fleet/<id>/, built from src/content/fleet/<id>.md.
+ * Its FAQ uses the questions tagged `fleet/<id>` in src/content/faqs.json.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import VehicleOverview from '../../components/fleet/VehicleOverview.astro';
+import VehicleServices from '../../components/fleet/VehicleServices.astro';
+import HowItWorks from '../../components/sections/HowItWorks.astro';
+import OtherVehicles from '../../components/fleet/OtherVehicles.astro';
+import Faq from '../../components/sections/Faq.astro';
+
+import fallbackHero from '../../assets/images/backgrounds/charter-coach-fleet-lineup.jpg';
+import { getFaqs, getFleet } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, faqSchema, vehicleSchema, webPageSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const fleet = await getFleet();
+  return fleet.map((vehicle) => ({ params: { slug: vehicle.id }, props: { vehicle } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  vehicle: CollectionEntry<'fleet'>;
+}
+
+const { vehicle } = Astro.props;
+const { title, excerpt, seoTitle, seoDescription, badge, image, imageAlt } = vehicle.data;
+const path = `/fleet/${vehicle.id}/`;
+const faqPage = `fleet/${vehicle.id}`;
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Fleet', href: withBase('/fleet/') },
+  { label: title, href: withBase(path) },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const description = seoDescription ?? excerpt;
+const [faqs, shareImage] = await Promise.all([
+  getFaqs(faqPage),
+  image ? getImage({ src: image, width: 1200, format: 'jpg' }) : undefined,
+]);
+const schema = [
+  webPageSchema(siteURL, { path, name: seoTitle ?? title, description }),
+  vehicleSchema(siteURL, vehicle, shareImage?.src),
+  breadcrumbSchema(siteURL, crumbs),
+  ...(faqs.length ? [faqSchema(faqs)] : []),
+];
+---
+
+<Layout
+  title={seoTitle ?? title}
+  {description}
+  image={shareImage?.src}
+  {imageAlt}
+  imageWidth={shareImage?.attributes.width}
+  imageHeight={shareImage?.attributes.height}
+  {schema}
+>
+  <PageHero {title} eyebrow={badge ?? 'Our Fleet'} image={image ?? fallbackHero} imagePosition="50% 60%" {crumbs}>
+    {excerpt}
+  </PageHero>
+  <VehicleOverview {vehicle} />
+  <VehicleServices {vehicle} />
+  <HowItWorks theme="ivory" />
+  <OtherVehicles {vehicle} />
+  <Faq page={faqPage} eyebrow="Vehicle Questions" />
+</Layout>

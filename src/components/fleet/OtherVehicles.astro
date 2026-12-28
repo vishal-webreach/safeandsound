@@ -1,0 +1,41 @@
+---
+/** Vehicle page: the three vehicles nearest in size, to compare one step up or down. */
+import type { CollectionEntry } from 'astro:content';
+import { getFleet, url } from '../../lib/content';
+import { nearestVehicles } from '../../lib/fleet';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+interface Props {
+  vehicle: CollectionEntry<'fleet'>;
+}
+
+const { vehicle } = Astro.props;
+const others = nearestVehicles(vehicle, await getFleet());
+---
+
+<Section id="other-vehicles" labelledby="others-title" theme="light">
+  <div class="container-site">
+    <SectionHeading id="others-title" eyebrow="Compare Sizes" title="Similar Vehicles">
+      Need a few more seats, or a few less? These are the closest sizes to the {vehicle.data.title.toLowerCase()}.
+    </SectionHeading>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {others.map((v) => (
+        <li>
+          <ItemCard
+            title={v.data.title}
+            text={v.data.excerpt}
+            href={url.fleet(v)}
+            image={v.data.image}
+            imageAlt={v.data.imageAlt ?? v.data.title}
+            badge={`${v.data.passengers} seats`}
+            icon={v.data.category === 'Sedan' || v.data.category === 'SUV' ? 'car' : 'bus'}
+            points={v.data.amenities.slice(0, 4)}
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

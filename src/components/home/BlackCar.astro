@@ -6,7 +6,7 @@
  */
 import { Image } from 'astro:assets';
 import bg from '../../assets/images/backgrounds/black-car-service-bg.jpg';
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 import { withBase } from '../../lib/paths';
 import { site } from '../../config/site';
 import Section from '../ui/Section.astro';
@@ -16,7 +16,8 @@ import Icon, { type IconName } from '../ui/Icon.astro';
 
 const service = await getEntry('services', 'black-car-service');
 if (!service) throw new Error('Missing src/content/services/black-car-service.md');
-const { Content } = await render(service);
+// First two paragraphs of the service text; the full text is on /services/black-car-service/.
+const intro = (service.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).slice(0, 2);
 
 const uses: { icon: IconName; title: string; text: string }[] = [
   { icon: 'plane', title: 'Airport Transfers', text: 'Curbside pickup with live flight tracking, early or late.' },
@@ -36,7 +37,7 @@ const uses: { icon: IconName; title: string; text: string }[] = [
     <div>
       <SectionHeading id="black-car-title" eyebrow="Travel Privately" title={service.data.title} align="left" class="mb-7! md:mb-8!" />
       <div class="text-base leading-relaxed text-silver-300 md:text-lg">
-        <Content />
+        {intro.map((p) => <p class="mb-4 last:mb-0">{p}</p>)}
       </div>
 
       <ul class="mt-7 grid gap-3 sm:grid-cols-2" role="list">

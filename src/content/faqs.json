@@ -138,5 +138,411 @@
     "order": 6,
     "question": "What's included in the price?",
     "answer": "Your quote is all-inclusive and laid out up front, so you know exactly what you're paying for before you book."
+  },
+  {
+    "id": "airport-transfers-faq-1",
+    "page": "services/airport-transfers",
+    "order": 1,
+    "question": "Can you handle a group arriving on different flights?",
+    "answer": "Yes. Share each flight with us and we'll plan pickups around them, with one larger vehicle or several smaller ones, whichever gets everyone moving soonest."
+  },
+  {
+    "id": "airport-transfers-faq-2",
+    "page": "services/airport-transfers",
+    "order": 2,
+    "question": "How much luggage can we bring?",
+    "answer": "Our minibuses and coaches have luggage bays or under-floor storage, and our Sprinter vans have dedicated luggage space. Tell us how many bags you're bringing and we'll match the vehicle."
+  },
+  {
+    "id": "airport-transfers-faq-3",
+    "page": "services/airport-transfers",
+    "order": 3,
+    "question": "Where will the driver meet us?",
+    "answer": "We offer curbside meet and greet. Your coordinator confirms the pickup point and your driver's contact details before you travel."
+  },
+  {
+    "id": "black-car-service-faq-1",
+    "page": "services/black-car-service",
+    "order": 1,
+    "question": "How many passengers fit in a black car?",
+    "answer": "Our luxury sedan seats up to 3 passengers and our luxury SUV up to 6. For larger groups, our executive Sprinter van seats 14."
+  },
+  {
+    "id": "black-car-service-faq-2",
+    "page": "services/black-car-service",
+    "order": 2,
+    "question": "Can I book a black car by the hour?",
+    "answer": "Yes. Book point-to-point, or keep the car and chauffeur by the hour for meetings, events or a full day out."
+  },
+  {
+    "id": "black-car-service-faq-3",
+    "page": "services/black-car-service",
+    "order": 3,
+    "question": "Is black car service only for business travel?",
+    "answer": "Not at all. It's just as popular for airport runs, dinners, galas, concerts, anniversaries and any time you'd like a private, chauffeured ride."
+  },
+  {
+    "id": "city-tours-faq-1",
+    "page": "services/city-tours",
+    "order": 1,
+    "question": "Can we design our own sightseeing route?",
+    "answer": "Yes. Share the sights you want to see and we'll plan a route and timing around them, with room for photo stops."
+  },
+  {
+    "id": "city-tours-faq-2",
+    "page": "services/city-tours",
+    "order": 2,
+    "question": "How long can a city tour be?",
+    "answer": "As long as you need, from a few hours to a full day, or a multi-day tour across several cities."
+  },
+  {
+    "id": "city-tours-faq-3",
+    "page": "services/city-tours",
+    "order": 3,
+    "question": "Is the driver also a tour guide?",
+    "answer": "Our drivers know the city well, including the best routes and photo stops. If you'd like a dedicated tour guide on board as well, ask your coordinator when you request a quote."
+  },
+  {
+    "id": "corporate-events-faq-1",
+    "page": "services/corporate-events",
+    "order": 1,
+    "question": "Can you run shuttles throughout a multi-day conference?",
+    "answer": "Yes. We plan scheduled loops between hotels and venues for each day of your event, with one coordinator managing the whole program."
+  },
+  {
+    "id": "corporate-events-faq-2",
+    "page": "services/corporate-events",
+    "order": 2,
+    "question": "Do you provide branded signage?",
+    "answer": "Yes. We can provide branded welcome signage so attendees can find their ride easily."
+  },
+  {
+    "id": "corporate-events-faq-3",
+    "page": "services/corporate-events",
+    "order": 3,
+    "question": "Can executives travel separately from the main group?",
+    "answer": "Yes. Pair coaches for attendees with our black car service or an executive Sprinter van for leadership and VIP guests."
+  },
+  {
+    "id": "international-group-travel-faq-1",
+    "page": "services/international-group-travel",
+    "order": 1,
+    "question": "Can you plan transport for a multi-city itinerary?",
+    "answer": "Yes. We plan multi-day, multi-city routes with timing, stops and hotel transfers built in, all under one coordinator."
+  },
+  {
+    "id": "international-group-travel-faq-2",
+    "page": "services/international-group-travel",
+    "order": 2,
+    "question": "Do you work with tour operators and travel agencies?",
+    "answer": "Yes. We work with tour operators, travel agencies and group leaders, and keep everyone updated on the schedule."
+  },
+  {
+    "id": "international-group-travel-faq-3",
+    "page": "services/international-group-travel",
+    "order": 3,
+    "question": "Can you meet international arrivals?",
+    "answer": "Yes. We meet arriving flights and plan departure transfers as part of your group's itinerary."
+  },
+  {
+    "id": "parking-shuttles-faq-1",
+    "page": "services/parking-shuttles",
+    "order": 1,
+    "question": "How does a loop shuttle work?",
+    "answer": "Vehicles run continuously on a set route, for example between parking and the venue entrance, so guests never wait long for the next ride."
+  },
+  {
+    "id": "parking-shuttles-faq-2",
+    "page": "services/parking-shuttles",
+    "order": 2,
+    "question": "How many shuttles will my event need?",
+    "answer": "It depends on your crowd size, the distance and your event hours. Share your numbers and your coordinator will recommend the vehicles and frequency to keep lines short."
+  },
+  {
+    "id": "parking-shuttles-faq-3",
+    "page": "services/parking-shuttles",
+    "order": 3,
+    "question": "Can shuttles run all day or into the night?",
+    "answer": "Yes. We schedule service around your event's hours, from early arrivals to the last guest leaving."
+  },
+  {
+    "id": "private-transportation-faq-1",
+    "page": "services/private-transportation",
+    "order": 1,
+    "question": "What's the difference between private transportation and black car service?",
+    "answer": "Black car service uses our luxury sedans and SUVs for up to 6 passengers. Private transportation covers groups of any size, in any of our vehicles, travelling exclusively together on their own schedule."
+  },
+  {
+    "id": "private-transportation-faq-2",
+    "page": "services/private-transportation",
+    "order": 2,
+    "question": "Will we share the vehicle with anyone else?",
+    "answer": "No. Your vehicle and chauffeur are reserved for your group only."
+  },
+  {
+    "id": "private-transportation-faq-3",
+    "page": "services/private-transportation",
+    "order": 3,
+    "question": "Can our plans change during the trip?",
+    "answer": "Talk to your coordinator before or during your trip, and we'll adjust wherever the schedule and route allow."
+  },
+  {
+    "id": "sporting-events-faq-1",
+    "page": "services/sporting-events",
+    "order": 1,
+    "question": "Is there room for team equipment?",
+    "answer": "Yes. Our charter buses and coaches have luggage bays or under-floor storage for bags and equipment. Tell us what you're bringing and we'll match the vehicle."
+  },
+  {
+    "id": "sporting-events-faq-2",
+    "page": "services/sporting-events",
+    "order": 2,
+    "question": "Can you work around a tournament schedule?",
+    "answer": "Yes. We plan around game times, hotel stays and meals, and schedule transfers between venues for each day of the tournament."
+  },
+  {
+    "id": "sporting-events-faq-3",
+    "page": "services/sporting-events",
+    "order": 3,
+    "question": "Do you transport fans as well as teams?",
+    "answer": "Yes. We run supporter trips to home and away games, with a coach that keeps the whole group together."
+  },
+  {
+    "id": "wedding-transportation-faq-1",
+    "page": "services/wedding-transportation",
+    "order": 1,
+    "question": "Can you shuttle guests between the hotel, ceremony and reception?",
+    "answer": "Yes. We set up a guest shuttle schedule between hotels, ceremony and reception, so nobody has to drive."
+  },
+  {
+    "id": "wedding-transportation-faq-2",
+    "page": "services/wedding-transportation",
+    "order": 2,
+    "question": "Can the couple have a separate car?",
+    "answer": "Yes. Pair guest shuttles with a luxury sedan from our black car service for the couple."
+  },
+  {
+    "id": "wedding-transportation-faq-3",
+    "page": "services/wedding-transportation",
+    "order": 3,
+    "question": "Will the vehicles be presentable for photos?",
+    "answer": "Yes. Every vehicle is detailed and inspected before your day, ready for arrivals and photos."
+  },
+  {
+    "id": "fleet-choose-size",
+    "page": "fleet",
+    "order": 1,
+    "question": "How do I choose the right vehicle size?",
+    "answer": "Start with your headcount and how much luggage you're bringing. The size guide on this page compares seats and features, and your coordinator will confirm the best fit when you request a quote."
+  },
+  {
+    "id": "fleet-multiple-vehicles",
+    "page": "fleet",
+    "order": 2,
+    "question": "Can I book more than one vehicle for the same trip?",
+    "answer": "Yes. Larger groups or split itineraries can use several vehicles together, all managed by one coordinator."
+  },
+  {
+    "id": "fleet-luggage",
+    "page": "fleet",
+    "order": 3,
+    "question": "Which vehicles have the most luggage space?",
+    "answer": "Our 28-passenger minibus and 31-passenger charter bus have luggage bays, and our mini coaches and 56-passenger motor coach have under-floor storage. For a small party, the luxury SUV has extra luggage space."
+  },
+  {
+    "id": "fleet-chauffeur",
+    "page": "fleet",
+    "order": 4,
+    "question": "Does every vehicle come with a chauffeur?",
+    "answer": "Yes. Every booking includes a vetted, professional chauffeur who plans the route and gets your group there on time."
+  },
+  {
+    "id": "3-passenger-luxury-sedan-faq-1",
+    "page": "fleet/3-passenger-luxury-sedan",
+    "order": 1,
+    "question": "How many passengers fit in the luxury sedan?",
+    "answer": "Up to three passengers travel comfortably in the back, with trunk space for luggage. For four to six passengers, or extra bags, choose our 6-passenger luxury SUV."
+  },
+  {
+    "id": "3-passenger-luxury-sedan-faq-2",
+    "page": "fleet/3-passenger-luxury-sedan",
+    "order": 2,
+    "question": "Is the sedan a good choice for airport transfers?",
+    "answer": "Yes, it's one of our most popular choices for airport runs. Share your flight details when you book and your chauffeur will plan the pickup around your arrival."
+  },
+  {
+    "id": "3-passenger-luxury-sedan-faq-3",
+    "page": "fleet/3-passenger-luxury-sedan",
+    "order": 3,
+    "question": "Can I book the sedan for meetings or a night out?",
+    "answer": "Yes. Book it for client meetings, dinners, events or a night out. Tell us your plans and your coordinator will arrange pickup times and any stops along the way."
+  },
+  {
+    "id": "6-passenger-luxury-suv-faq-1",
+    "page": "fleet/6-passenger-luxury-suv",
+    "order": 1,
+    "question": "How many passengers fit in the luxury SUV?",
+    "answer": "Up to six. If your group has a lot of luggage, let us know: fewer passengers leaves more room for bags, and your coordinator will confirm the best fit."
+  },
+  {
+    "id": "6-passenger-luxury-suv-faq-2",
+    "page": "fleet/6-passenger-luxury-suv",
+    "order": 2,
+    "question": "Should I book the SUV or the sedan?",
+    "answer": "Choose the sedan for one to three passengers with light luggage, and the SUV for up to six passengers or extra bags, such as a family airport run."
+  },
+  {
+    "id": "6-passenger-luxury-suv-faq-3",
+    "page": "fleet/6-passenger-luxury-suv",
+    "order": 3,
+    "question": "Is the SUV available for weddings and events?",
+    "answer": "Yes. It's a popular choice for the couple, close family or VIP guests. Your coordinator will plan pickups and timing around your event schedule."
+  },
+  {
+    "id": "14-passenger-sprinter-van-faq-1",
+    "page": "fleet/14-passenger-sprinter-van",
+    "order": 1,
+    "question": "How many people fit in the Sprinter van?",
+    "answer": "Up to fourteen passengers. If you're bringing a lot of luggage, tell us when you book and we'll confirm there's room for everyone and every bag."
+  },
+  {
+    "id": "14-passenger-sprinter-van-faq-2",
+    "page": "fleet/14-passenger-sprinter-van",
+    "order": 2,
+    "question": "Does the Sprinter van have a restroom?",
+    "answer": "No. Restrooms are on our 31-passenger charter bus, 40-passenger mini coach and 56-passenger motor coach. On longer trips in the Sprinter, your driver can plan comfort stops along the route."
+  },
+  {
+    "id": "14-passenger-sprinter-van-faq-3",
+    "page": "fleet/14-passenger-sprinter-van",
+    "order": 3,
+    "question": "Is the Sprinter good for corporate travel?",
+    "answer": "Yes. Wi-Fi, USB charging and leather seating make it a favorite for executive teams, roadshows and client visits, and it fits easily at office and hotel entrances."
+  },
+  {
+    "id": "24-passenger-minibus-faq-1",
+    "page": "fleet/24-passenger-minibus",
+    "order": 1,
+    "question": "How many passengers does the 24-passenger minibus seat?",
+    "answer": "Up to twenty-four. For groups of 25 to 28, our 28-passenger executive minibus is the next size up."
+  },
+  {
+    "id": "24-passenger-minibus-faq-2",
+    "page": "fleet/24-passenger-minibus",
+    "order": 2,
+    "question": "Can the minibus get into city centers and tight venues?",
+    "answer": "Yes. It's one of our most maneuverable vehicles, so it suits downtown hotels, narrow streets and venues where a full-size coach won't fit."
+  },
+  {
+    "id": "24-passenger-minibus-faq-3",
+    "page": "fleet/24-passenger-minibus",
+    "order": 3,
+    "question": "Does the 24-passenger minibus have a restroom?",
+    "answer": "No. Restrooms are on our 31-passenger charter bus, 40-passenger mini coach and 56-passenger motor coach. On longer trips, your driver can plan comfort stops along the way."
+  },
+  {
+    "id": "28-passenger-minibus-faq-1",
+    "page": "fleet/28-passenger-minibus",
+    "order": 1,
+    "question": "Why is the 28-passenger minibus so popular?",
+    "answer": "It fits most of the group sizes we're asked about, from wedding parties to corporate teams, while staying compact enough for hotel entrances and winery driveways."
+  },
+  {
+    "id": "28-passenger-minibus-faq-2",
+    "page": "fleet/28-passenger-minibus",
+    "order": 2,
+    "question": "Does the 28-passenger minibus have room for luggage?",
+    "answer": "Yes. It has a luggage bay, so bags stay out of the cabin on airport transfers and overnight trips. Tell us how many bags to expect and we'll confirm the fit."
+  },
+  {
+    "id": "28-passenger-minibus-faq-3",
+    "page": "fleet/28-passenger-minibus",
+    "order": 3,
+    "question": "Is the 28-passenger minibus good for winery tours?",
+    "answer": "Yes, it's one of our favorites for winery days. Your coordinator plans the route between stops and sets pickup times, so everyone can relax and enjoy the day."
+  },
+  {
+    "id": "31-passenger-charter-bus-faq-1",
+    "page": "fleet/31-passenger-charter-bus",
+    "order": 1,
+    "question": "Does the 31-passenger charter bus have a restroom?",
+    "answer": "Yes. It's the smallest vehicle in our fleet with an onboard restroom, so longer trips need fewer stops."
+  },
+  {
+    "id": "31-passenger-charter-bus-faq-2",
+    "page": "fleet/31-passenger-charter-bus",
+    "order": 2,
+    "question": "What trips is the 31-passenger bus best for?",
+    "answer": "Day trips, regional tours, corporate outings and sports teams: any group of up to 31 travelling far enough that a restroom and reclining seats make a difference."
+  },
+  {
+    "id": "31-passenger-charter-bus-faq-3",
+    "page": "fleet/31-passenger-charter-bus",
+    "order": 3,
+    "question": "Is there room for luggage on the 31-passenger bus?",
+    "answer": "Yes. The luggage bay holds bags for airport transfers and overnight trips. Let us know how many bags to expect and your coordinator will confirm the fit."
+  },
+  {
+    "id": "35-passenger-mini-coach-faq-1",
+    "page": "fleet/35-passenger-mini-coach",
+    "order": 1,
+    "question": "Who usually books the 35-passenger mini coach?",
+    "answer": "School trips, church and community groups, and tour groups. It suits any group of up to 35 that wants coach comfort without the size of a full motor coach."
+  },
+  {
+    "id": "35-passenger-mini-coach-faq-2",
+    "page": "fleet/35-passenger-mini-coach",
+    "order": 2,
+    "question": "Does the 35-passenger mini coach have a restroom?",
+    "answer": "No. If you need one onboard, our 31-passenger charter bus, 40-passenger mini coach and 56-passenger motor coach all have restrooms."
+  },
+  {
+    "id": "35-passenger-mini-coach-faq-3",
+    "page": "fleet/35-passenger-mini-coach",
+    "order": 3,
+    "question": "Where does luggage go on the 35-passenger coach?",
+    "answer": "In the under-floor storage, so bags, sports gear and supplies stay out of the aisle and every seat stays free for passengers."
+  },
+  {
+    "id": "40-passenger-mini-coach-faq-1",
+    "page": "fleet/40-passenger-mini-coach",
+    "order": 1,
+    "question": "Does the 40-passenger mini coach have a restroom?",
+    "answer": "Yes. The onboard restroom means fewer stops on long drives, which is why it's a favorite for out-of-state trips and tours."
+  },
+  {
+    "id": "40-passenger-mini-coach-faq-2",
+    "page": "fleet/40-passenger-mini-coach",
+    "order": 2,
+    "question": "Is the 40-passenger mini coach good for sports teams?",
+    "answer": "Yes. It seats up to 40 and has under-floor storage for bags and equipment, so players, coaches and gear travel together."
+  },
+  {
+    "id": "40-passenger-mini-coach-faq-3",
+    "page": "fleet/40-passenger-mini-coach",
+    "order": 3,
+    "question": "Should I book the 40-passenger coach or the 56-passenger coach?",
+    "answer": "Choose the 40-passenger mini coach for groups of up to 40, and the 56-passenger motor coach for larger groups or when you'd like more room to spread out."
+  },
+  {
+    "id": "56-passenger-motor-coach-faq-1",
+    "page": "fleet/56-passenger-motor-coach",
+    "order": 1,
+    "question": "How many passengers does the motor coach seat?",
+    "answer": "Up to fifty-six. For larger groups, we can schedule several coaches together, all managed by one coordinator."
+  },
+  {
+    "id": "56-passenger-motor-coach-faq-2",
+    "page": "fleet/56-passenger-motor-coach",
+    "order": 2,
+    "question": "Is the motor coach suitable for multi-day tours?",
+    "answer": "Yes. It's built for long distances, with a restroom, Wi-Fi, power outlets, entertainment and under-floor storage for everyone's luggage."
+  },
+  {
+    "id": "56-passenger-motor-coach-faq-3",
+    "page": "fleet/56-passenger-motor-coach",
+    "order": 3,
+    "question": "Can the motor coach handle group airport transfers?",
+    "answer": "Yes. It's ideal for moving a whole conference or tour group at once, with under-floor storage for everyone's bags. Share your flight details and we'll plan the pickup around them."
   }
 ]
