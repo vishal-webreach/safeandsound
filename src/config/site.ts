@@ -76,5 +76,5 @@ export const nav: NavItem[] = ([
   { label: 'Fleet', href: '/fleet/', dropdown: 'fleet' },
   { label: 'Locations', href: '/locations/', dropdown: 'locations' },
   { label: 'Blog', href: '/blog/' }, // separate blog page (to be built)
-  { label: 'Contact', href: '/#quote' }, // TODO: change to '/contact/' once the contact page exists
+  { label: 'Contact', href: '/contact/' },
 ] satisfies NavItem[]).map((item) => ({ ...item, href: withBase(item.href) }));

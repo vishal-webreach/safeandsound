@@ -1,0 +1,48 @@
+---
+/** Contact page: the states we pick up in (site.areaServed) and links to every location page. */
+import { site } from '../../config/site';
+import { getLocations, url } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const locations = await getLocations();
+---
+
+<Section id="service-area" labelledby="area-title" theme="light">
+  <div class="container-site max-w-5xl">
+    <SectionHeading id="area-title" eyebrow="Where We Go" title="Where We Pick Up">
+      Daily pickups across {site.areaServed.length} states, and long-distance trips well beyond.
+    </SectionHeading>
+
+    <ul class="flex flex-wrap justify-center gap-3" role="list">
+      {site.areaServed.map((state) => (
+        <li class="inline-flex items-center gap-2 rounded-full bg-ink-950 px-4 py-2 text-sm font-medium text-silver-100">
+          <Icon name="pin" size={14} class="text-gold-400" />
+          {state}
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 rounded-2xl border border-(--s-line) bg-ivory-50 p-6 sm:p-8">
+      <h3 class="text-center text-sm font-semibold uppercase tracking-[0.14em]">Popular destinations</h3>
+      <ul class="mt-6 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {locations.map((l) => (
+          <li>
+            <a href={url.location(l)} class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-white">
+              <Icon name="pin" size={16} class="shrink-0 text-gold-600" />
+              <span class="flex-1 text-sm font-semibold text-(--s-heading)">{l.data.title}</span>
+              <Icon name="arrow-right" size={13} class="shrink-0 text-gold-600 transition-transform group-hover:translate-x-1" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-center">
+        <a href={withBase('/locations/')} class="text-xs font-bold uppercase tracking-[0.14em] text-(--s-accent) transition hover:text-(--s-heading)">
+          See all locations
+        </a>
+      </p>
+    </div>
+  </div>
+</Section>

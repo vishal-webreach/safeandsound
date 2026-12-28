@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import ContactSection from '../components/contact/ContactSection.astro';
+import ServiceArea from '../components/contact/ServiceArea.astro';
+import Faq from '../components/sections/Faq.astro';
+
+import { getImage } from 'astro:assets';
+import heroImg from '../assets/images/fleet/24-passenger-minibus.jpg';
+import logo from '../assets/images/brand/logo.png';
+import { getFaqs } from '../lib/content';
+import { withBase } from '../lib/paths';
+import { breadcrumbSchema, faqSchema, organizationSchema, webPageSchema } from '../lib/schema';
+
+const title = 'Contact Us: Call, Email or Send a Message';
+const description =
+  'Contact Safe and Sound Bus Transportation by phone, email or our online form. Ask about charter buses, minibuses, black car service or a trip quote.';
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Contact', href: withBase('/contact/') },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const [faqs, logoImg] = await Promise.all([getFaqs('contact'), getImage({ src: logo, width: 600, format: 'png' })]);
+const schema = [
+  webPageSchema(siteURL, { type: 'ContactPage', path: '/contact/', name: title, description }),
+  // Address, phone and hours (same @id as on the homepage)
+  organizationSchema(siteURL, logoImg.src),
+  breadcrumbSchema(siteURL, crumbs),
+  faqSchema(faqs),
+];
+---
+
+<Layout {title} {description} {schema}>
+  <PageHero title="Contact Us" eyebrow="Let's Talk" image={heroImg} imagePosition="50% 55%" {crumbs}>
+    Questions about a trip, our fleet or a booking? Our team is ready to help, from your first question to your
+    final drop-off.
+  </PageHero>
+  <ContactSection />
+  <ServiceArea />
+  <Faq page="contact" eyebrow="Contact Questions" theme="ivory" />
+</Layout>

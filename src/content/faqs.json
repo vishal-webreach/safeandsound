@@ -406,6 +406,34 @@
     "answer": "Yes. Send us your question through the quote form or by phone, and we may answer it in a future guide."
   },
   {
+    "id": "contact-reply-time",
+    "page": "contact",
+    "order": 1,
+    "question": "How quickly will you reply to my message?",
+    "answer": "We typically reply within one business day. For trips in the next day or two, call us so we can check availability right away."
+  },
+  {
+    "id": "contact-quote-details",
+    "page": "contact",
+    "order": 2,
+    "question": "What should I include when I ask for a quote?",
+    "answer": "Your date and pickup time, the number of passengers, pickup and drop-off addresses, and any stops along the way. The more detail you share, the more accurate your quote."
+  },
+  {
+    "id": "contact-phone-quote",
+    "page": "contact",
+    "order": 3,
+    "question": "Can I get a quote over the phone?",
+    "answer": "Yes. Call us and our team can talk through your trip, recommend the right vehicle and follow up with a written quote."
+  },
+  {
+    "id": "contact-message-or-quote",
+    "page": "contact",
+    "order": 4,
+    "question": "Should I use the contact form or the quote form?",
+    "answer": "Use the quote form to price a specific trip. Use the contact form for anything else, such as questions about our fleet, an existing booking or working with us."
+  },
+  {
     "id": "3-passenger-luxury-sedan-faq-1",
     "page": "fleet/3-passenger-luxury-sedan",
     "order": 1,

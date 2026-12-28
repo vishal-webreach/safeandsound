@@ -1,4 +1,5 @@
 ---
+/** Contact page: contact details (dark panel) beside the "Send us a message" form. */
 import { site, formatAddress } from '../../config/site';
 import ContactForm from '../forms/ContactForm.astro';
 import Section from '../ui/Section.astro';
@@ -15,10 +16,10 @@ const details: { icon: IconName; label: string; value: string; href?: string }[]
 ];
 ---
 
-<Section id="contact" labelledby="contact-title" theme="silver">
+<Section id="contact" labelledby="contact-title" theme="silver" eager>
   <div class="container-site">
-    <SectionHeading id="contact-title" eyebrow="Let's Talk" title="Contact Us">
-      Planning a trip or have a question? Reach out — a real person will get back to you quickly.
+    <SectionHeading id="contact-title" eyebrow="We're Here to Help" title="Reach Our Team">
+      Planning a trip or have a question? Call, email or send a message, and a real person will get back to you.
     </SectionHeading>
 
     <div class="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
