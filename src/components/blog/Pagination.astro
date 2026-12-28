@@ -1,0 +1,74 @@
+---
+/**
+ * Page links for a paginated listing (Astro's `page` object from paginate()).
+ * Shows previous/next and the page numbers, collapsing long ranges with an ellipsis.
+ */
+import type { Page } from 'astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  page: Page<unknown>;
+  /** URL of page 1, e.g. withBase('/blog/'); page n is `${firstUrl}${n}/` */
+  firstUrl: string;
+  label?: string;
+}
+
+const { page, firstUrl, label = 'Pagination' } = Astro.props;
+const { currentPage, lastPage } = page;
+const hrefFor = (n: number) => (n === 1 ? firstUrl : `${firstUrl}${n}/`);
+
+// 1 … 4 5 6 … 12: always the first, last, current and its neighbours
+const numbers: (number | 'gap')[] = [];
+for (let n = 1; n <= lastPage; n++) {
+  if (n === 1 || n === lastPage || Math.abs(n - currentPage) <= 1) numbers.push(n);
+  else if (numbers.at(-1) !== 'gap') numbers.push('gap');
+}
+
+const item = 'grid h-11 min-w-11 place-items-center rounded-full border px-3 text-sm font-semibold transition';
+---
+
+{
+  lastPage > 1 && (
+    <nav aria-label={label} class="mt-14 flex items-center justify-center gap-2">
+      {currentPage > 1 ? (
+        <a href={hrefFor(currentPage - 1)} rel="prev" class:list={[item, 'border-(--s-line) bg-white hover:border-gold-500']}>
+          <Icon name="arrow-right" size={14} class="rotate-180" />
+          <span class="sr-only">Previous page</span>
+        </a>
+      ) : (
+        <span class:list={[item, 'border-transparent opacity-30']} aria-hidden="true">
+          <Icon name="arrow-right" size={14} class="rotate-180" />
+        </span>
+      )}
+
+      <ol class="flex items-center gap-2" role="list">
+        {numbers.map((n) =>
+          n === 'gap' ? (
+            <li class="px-1 text-(--s-muted)" aria-hidden="true">…</li>
+          ) : (
+            <li>
+              <a
+                href={hrefFor(n)}
+                aria-current={n === currentPage ? 'page' : undefined}
+                class:list={[item, 'border-(--s-line) bg-white hover:border-gold-500 aria-[current=page]:border-ink-950 aria-[current=page]:bg-ink-950 aria-[current=page]:text-gold-300']}
+              >
+                <span class="sr-only">Page </span>{n}
+              </a>
+            </li>
+          ),
+        )}
+      </ol>
+
+      {currentPage < lastPage ? (
+        <a href={hrefFor(currentPage + 1)} rel="next" class:list={[item, 'border-(--s-line) bg-white hover:border-gold-500']}>
+          <Icon name="arrow-right" size={14} />
+          <span class="sr-only">Next page</span>
+        </a>
+      ) : (
+        <span class:list={[item, 'border-transparent opacity-30']} aria-hidden="true">
+          <Icon name="arrow-right" size={14} />
+        </span>
+      )}
+    </nav>
+  )
+}

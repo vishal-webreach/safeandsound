@@ -1,0 +1,70 @@
+---
+/**
+ * One page of the blog listing: the posts and the page links.
+ * On the first page of the main listing, the newest post is shown wide as a feature.
+ */
+import type { Page } from 'astro';
+import type { Post } from '../../lib/blog';
+import { withBase } from '../../lib/paths';
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+
+interface Props {
+  page: Page<Post>;
+  /** URL of page 1 of this listing */
+  firstUrl: string;
+  /** Visually hidden heading for the list, e.g. "Latest articles" */
+  heading: string;
+}
+
+const { page, firstUrl, heading } = Astro.props;
+const showFeature = page.currentPage === 1 && page.data.length > 0;
+const feature = showFeature ? page.data[0] : undefined;
+const rest = showFeature ? page.data.slice(1) : page.data;
+---
+
+<Section id="posts" labelledby="posts-title" theme="silver" eager>
+  <div class="container-site">
+    <h2 id="posts-title" class="sr-only">{heading}</h2>
+
+    {
+      page.data.length === 0 ? (
+        <div class="card-lux mx-auto max-w-xl p-10 text-center">
+          <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-(--s-icon-bg) text-(--s-accent)">
+            <Icon name="calendar" size={26} />
+          </span>
+          <h3 class="mt-5 text-xl font-semibold uppercase tracking-[0.08em]">New articles coming soon</h3>
+          <p class="mt-3 text-(--s-muted)">
+            We're writing guides on planning group trips. In the meantime, tell us about yours and we'll help plan it.
+          </p>
+          <Button href={withBase('/#quote')} data-quote-modal class="mt-6">
+            Get a Free Quote
+            <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+          </Button>
+        </div>
+      ) : (
+        <>
+          {feature && (
+            <div class="mb-6">
+              <PostCard post={feature} as="h3" featured eager />
+            </div>
+          )}
+          {rest.length > 0 && (
+            <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+              {rest.map((post, i) => (
+                <li>
+                  <PostCard {post} as="h3" eager={!feature && i === 0} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )
+    }
+
+    <Pagination {page} {firstUrl} label="Blog pages" />
+  </div>
+</Section>

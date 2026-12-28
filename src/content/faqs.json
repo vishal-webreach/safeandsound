@@ -385,6 +385,27 @@
     "answer": "From airports, hotels, offices, schools, churches, venues or a private address. Your coordinator confirms the pickup point and time before the trip."
   },
   {
+    "id": "blog-help-planning",
+    "page": "blog",
+    "order": 1,
+    "question": "Can you help us plan a trip like the ones in these guides?",
+    "answer": "Yes. Every trip gets a coordinator who plans the route, timing and stops with you. Request a free quote and tell us what you have in mind."
+  },
+  {
+    "id": "blog-regions",
+    "page": "blog",
+    "order": 2,
+    "question": "Are your travel tips only for the Northeast?",
+    "answer": "Most of our guides apply to group travel anywhere, and many cover the cities we serve most, from New York City and Washington D.C. to Charleston and New Orleans."
+  },
+  {
+    "id": "blog-suggest-topic",
+    "page": "blog",
+    "order": 3,
+    "question": "Can I suggest a topic for a future article?",
+    "answer": "Yes. Send us your question through the quote form or by phone, and we may answer it in a future guide."
+  },
+  {
     "id": "3-passenger-luxury-sedan-faq-1",
     "page": "fleet/3-passenger-luxury-sedan",
     "order": 1,

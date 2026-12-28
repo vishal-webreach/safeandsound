@@ -305,4 +305,53 @@
   .card-grid {
     @apply md:mx-0 md:flex-wrap md:justify-center md:gap-6 md:overflow-visible md:px-0 md:pb-0;
   }
+
+  /* ------------------------------------------------------------------
+     Article body (blog posts): readable measure, rhythm and brand accents
+     for Markdown output, which carries no classes of its own.
+  ------------------------------------------------------------------- */
+  .prose-lux {
+    @apply text-base leading-[1.8] md:text-[1.0625rem];
+    color: var(--s-text);
+  }
+  .prose-lux > * + * { margin-top: 1.25em; }
+  .prose-lux h2 {
+    @apply mt-14 text-2xl font-semibold uppercase leading-tight tracking-[0.04em] md:text-[1.7rem];
+    scroll-margin-top: 7rem;
+  }
+  .prose-lux h3 {
+    @apply mt-10 text-lg font-semibold uppercase tracking-[0.06em];
+    scroll-margin-top: 7rem;
+  }
+  .prose-lux h2 + *,
+  .prose-lux h3 + * { margin-top: 0.75em; }
+  .prose-lux a {
+    @apply font-semibold text-gold-700 underline decoration-gold-500/50 underline-offset-[3px] transition hover:text-(--s-heading) hover:decoration-gold-500;
+  }
+  .prose-lux strong { color: var(--s-heading); @apply font-semibold; }
+  .prose-lux ul,
+  .prose-lux ol { @apply space-y-2 pl-6; }
+  .prose-lux ul { list-style: none; }
+  .prose-lux ul > li { position: relative; }
+  .prose-lux ul > li::before {
+    content: "";
+    @apply absolute -left-5 top-[0.72em] size-1.5 rotate-45 bg-gold-500;
+  }
+  .prose-lux ol { list-style: decimal; }
+  .prose-lux ol > li::marker { @apply font-semibold text-gold-600; }
+  .prose-lux blockquote {
+    @apply border-l-2 border-gold-500 pl-5 italic;
+    color: var(--s-heading);
+  }
+  .prose-lux hr { @apply my-12 h-px border-0; background: var(--s-line); }
+  .prose-lux img { @apply rounded-2xl; }
+  .prose-lux .prose-table {
+    @apply overflow-x-auto rounded-2xl border;
+    border-color: var(--s-line);
+  }
+  .prose-lux table { @apply w-full min-w-[34rem] border-collapse text-left text-sm; }
+  .prose-lux thead { @apply bg-ink-950 text-xs uppercase tracking-[0.12em] text-gold-300; }
+  .prose-lux th { @apply px-4 py-3 font-semibold; }
+  .prose-lux td { @apply border-t px-4 py-3 align-top; border-color: var(--s-line); }
+  .prose-lux tbody tr:nth-child(even) { @apply bg-ivory-50; }
 }

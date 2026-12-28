@@ -1,0 +1,127 @@
+---
+/**
+ * One page per post: /blog/<file-name>/, from src/content/blog/<file-name>.md.
+ * Its FAQ comes from the `faqs` frontmatter; the sidebar lists recent posts.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getImage, Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Ornament from '../../components/ui/Ornament.astro';
+import PostMeta from '../../components/blog/PostMeta.astro';
+import PostAside from '../../components/blog/PostAside.astro';
+import PostFaq from '../../components/blog/PostFaq.astro';
+import PostNav from '../../components/blog/PostNav.astro';
+
+import { getPosts } from '../../lib/content';
+import { wordCount, type Post } from '../../lib/blog';
+import { withBase } from '../../lib/paths';
+import { blogPostingSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  // Newest first: the "newer" post is the one before, the "older" one after
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, posts, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  posts: Post[];
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, posts, newer, older } = Astro.props;
+const { Content } = await render(post);
+const { title, seoTitle, description, cover, coverAlt, pubDate, updatedDate, faqs, draft } = post.data;
+const path = `/blog/${post.id}/`;
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Blog', href: withBase('/blog/') },
+  { label: title, href: withBase(path) },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const shareImage = cover ? await getImage({ src: cover, width: 1200, format: 'jpg' }) : undefined;
+const schema = [
+  blogPostingSchema(siteURL, post, { imageURL: shareImage?.src, wordCount: wordCount(post) }),
+  breadcrumbSchema(siteURL, crumbs),
+  ...(faqs.length ? [faqSchema(faqs)] : []),
+];
+---
+
+<Layout
+  title={seoTitle ?? title}
+  {description}
+  type="article"
+  image={shareImage?.src}
+  imageAlt={coverAlt}
+  imageWidth={shareImage?.attributes.width}
+  imageHeight={shareImage?.attributes.height}
+  noindex={draft}
+  {schema}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={pubDate.toISOString()} />
+    <meta property="article:modified_time" content={(updatedDate ?? pubDate).toISOString()} />
+  </Fragment>
+
+  <article>
+    <header class="theme-dark relative isolate overflow-hidden pb-40 pt-12 md:pb-48 md:pt-20">
+      <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_50%_0%,rgba(212,165,55,0.2),transparent_70%)]"></div>
+      <div class="container-site">
+        <Breadcrumbs items={crumbs} class="[&_ol]:justify-center max-sm:[&_li:last-child]:hidden" />
+        <div class="mx-auto mt-10 max-w-3xl text-center">
+          <p class="font-script text-3xl leading-none text-gold-400 md:text-4xl">Our Blog</p>
+          <h1 class="mt-4 text-3xl font-semibold uppercase leading-[1.15] tracking-[0.04em] sm:text-4xl lg:text-5xl">
+            <span class="text-silver-gradient">{title}</span>
+          </h1>
+          <Ornament class="mt-6" />
+          <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-silver-200 md:text-lg">{description}</p>
+          <PostMeta {post} class="mt-6 justify-center text-silver-300" />
+        </div>
+      </div>
+    </header>
+
+    <div class="theme-light pb-20 md:pb-28">
+      <div class="container-site">
+        {
+          cover && (
+            <figure class="relative mx-auto -mt-28 max-w-5xl md:-mt-36">
+              <Picture
+                src={cover}
+                alt={coverAlt ?? ''}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[480, 768, 1024, 1280]}
+                sizes="(min-width: 1088px) 1024px, calc(100vw - 2.5rem)"
+                priority
+                class="aspect-video w-full rounded-[1.75rem] object-cover shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)]"
+              />
+            </figure>
+          )
+        }
+
+        <div class="mx-auto mt-14 grid max-w-6xl gap-12 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+          <div class="min-w-0">
+            <div class="prose-lux max-w-[44rem]">
+              <Content />
+            </div>
+
+            <PostFaq {post} />
+
+            <PostNav {older} {newer} />
+          </div>
+
+          <PostAside {post} {posts} />
+        </div>
+      </div>
+    </div>
+  </article>
+
+</Layout>

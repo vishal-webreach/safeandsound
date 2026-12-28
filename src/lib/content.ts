@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { withBase } from './paths';
 
+
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
 
 export async function getServices(opts: { featured?: boolean } = {}) {
@@ -19,8 +20,9 @@ export async function getLocations(opts: { featured?: boolean } = {}) {
   return all.sort(byOrder);
 }
 
+/** Blog posts, newest first. Drafts are included in `astro dev` only, never in the built site. */
 export async function getPosts(limit?: number) {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
   );
   return typeof limit === 'number' ? posts.slice(0, limit) : posts;

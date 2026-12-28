@@ -1,0 +1,47 @@
+---
+/**
+ * Post sidebar: the most recent posts, title and date. The post being read
+ * stays in the list, marked "Reading now", so the box is never empty on a one-post blog.
+ */
+import { url } from '../../lib/content';
+import { formatDate, isoDate, type Post } from '../../lib/blog';
+
+interface Props {
+  /** The post being read */
+  post: Post;
+  /** All posts, newest first */
+  posts: Post[];
+  count?: number;
+}
+
+const { post, posts, count = 4 } = Astro.props;
+const recent = posts.slice(0, count);
+---
+
+{
+  recent.length > 0 && (
+    <nav aria-labelledby="recent-title" class="rounded-2xl border border-(--s-line) bg-ivory-50 p-6">
+      <h2 id="recent-title" class="text-sm font-semibold uppercase tracking-[0.14em]">Recent articles</h2>
+      <ul class="mt-4 divide-y divide-(--s-line)" role="list">
+        {recent.map((p) => {
+          const current = p.id === post.id;
+          return (
+            <li class="py-3.5 first:pt-0 last:pb-0">
+              <a href={url.post(p)} aria-current={current ? 'page' : undefined} class="group block">
+                {current && (
+                  <span class="mb-1 block text-[0.65rem] font-bold uppercase tracking-[0.14em] text-(--s-accent)">Reading now</span>
+                )}
+                <span class="block font-display text-sm font-semibold uppercase leading-snug tracking-wide text-(--s-heading) transition group-hover:text-(--s-accent)">
+                  {p.data.title}
+                </span>
+                <time datetime={isoDate(p.data.pubDate)} class="mt-1 block text-xs text-(--s-muted)">
+                  {formatDate(p.data.pubDate)}
+                </time>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  )
+}

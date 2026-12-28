@@ -1,0 +1,40 @@
+---
+/** Links to the previous (older) and next (newer) post. */
+import { url } from '../../lib/content';
+import type { Post } from '../../lib/blog';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  older?: Post;
+  newer?: Post;
+}
+
+const { older, newer } = Astro.props;
+---
+
+{
+  (older || newer) && (
+    <nav aria-label="More articles" class="mt-16 grid gap-4 border-t border-(--s-line) pt-10 sm:grid-cols-2">
+      {older ? (
+        <a href={url.post(older)} rel="prev" class="group rounded-2xl border border-(--s-line) p-5 transition hover:border-gold-500">
+          <span class="inline-flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-(--s-accent)">
+            <Icon name="arrow-right" size={12} class="rotate-180 transition-transform group-hover:-translate-x-1" />
+            Previous article
+          </span>
+          <span class="mt-2 block font-display font-semibold uppercase leading-snug tracking-wide text-(--s-heading)">{older.data.title}</span>
+        </a>
+      ) : (
+        <span class="hidden sm:block" />
+      )}
+      {newer && (
+        <a href={url.post(newer)} rel="next" class="group rounded-2xl border border-(--s-line) p-5 text-right transition hover:border-gold-500">
+          <span class="inline-flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-(--s-accent)">
+            Next article
+            <Icon name="arrow-right" size={12} class="transition-transform group-hover:translate-x-1" />
+          </span>
+          <span class="mt-2 block font-display font-semibold uppercase leading-snug tracking-wide text-(--s-heading)">{newer.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )
+}

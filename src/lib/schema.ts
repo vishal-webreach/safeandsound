@@ -86,15 +86,17 @@ export function servicesSchema(siteURL: URL, services: CollectionEntry<'services
   };
 }
 
-export function faqSchema(faqs: CollectionEntry<'faqs'>[]) {
+type QA = { question: string; answer: string };
+
+/** FAQPage from faqs.json entries or plain { question, answer } pairs (e.g. a blog post's `faqs`). */
+export function faqSchema(faqs: (CollectionEntry<'faqs'> | QA)[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.data.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.data.answer },
-    })),
+    mainEntity: faqs.map((f) => {
+      const { question, answer } = 'data' in f ? f.data : f;
+      return { '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } };
+    }),
   };
 }
 
@@ -229,5 +231,56 @@ export function locationServiceSchema(
       name: title,
       ...(title !== region && { containedInPlace: { '@type': 'State', name: region } }),
     },
+  };
+}
+
+/** Blog listing: the posts on this page as BlogPosting summaries. `images` maps post id → image src. */
+export function blogSchema(
+  siteURL: URL,
+  page: { path: string; name: string; description: string },
+  posts: CollectionEntry<'blog'>[],
+  images: Record<string, string> = {},
+) {
+  const url = abs(siteURL, page.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${url}#blog`,
+    url,
+    name: page.name,
+    description: page.description,
+    publisher: { '@id': businessId(siteURL) },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.data.title,
+      description: p.data.description,
+      url: abs(siteURL, `/blog/${p.id}/`),
+      datePublished: p.data.pubDate.toISOString(),
+      ...(p.data.updatedDate && { dateModified: p.data.updatedDate.toISOString() }),
+      ...(images[p.id] && { image: new URL(images[p.id], siteURL).href }),
+    })),
+  };
+}
+
+/** One blog post, for its page. */
+export function blogPostingSchema(siteURL: URL, post: CollectionEntry<'blog'>, opts: { imageURL?: string; wordCount?: number } = {}) {
+  const url = abs(siteURL, `/blog/${post.id}/`);
+  const { title, description, pubDate, updatedDate, author } = post.data;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    url,
+    headline: title,
+    description,
+    ...(opts.imageURL && { image: [new URL(opts.imageURL, siteURL).href] }),
+    datePublished: pubDate.toISOString(),
+    dateModified: (updatedDate ?? pubDate).toISOString(),
+    ...(opts.wordCount && { wordCount: opts.wordCount }),
+    inLanguage: 'en-US',
+    author: { '@type': 'Organization', name: author, url: abs(siteURL, '/') },
+    publisher: { '@id': businessId(siteURL) },
+    isPartOf: { '@id': `${abs(siteURL, '/blog/')}#blog` },
   };
 }

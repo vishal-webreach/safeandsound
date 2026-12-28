@@ -1,0 +1,68 @@
+---
+/**
+ * Blog listing, paginated with Astro's paginate(): /blog/, /blog/2/, /blog/3/ …
+ * POSTS_PER_PAGE (src/lib/blog.ts) sets the page size. The FAQ appears on the first page only.
+ */
+import type { GetStaticPaths, Page } from 'astro';
+import { getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import PostList from '../../components/blog/PostList.astro';
+import Faq from '../../components/sections/Faq.astro';
+
+import heroImg from '../../assets/images/fleet/31-passenger-charter-bus.jpg';
+import { getFaqs, getPosts } from '../../lib/content';
+import { POSTS_PER_PAGE, type Post } from '../../lib/blog';
+import { withBase } from '../../lib/paths';
+import { blogSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getPosts(), { pageSize: POSTS_PER_PAGE });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+
+const { page } = Astro.props;
+const first = page.currentPage === 1;
+const path = first ? '/blog/' : `/blog/${page.currentPage}/`;
+const name = 'Travel Tips & Group Trip Guides';
+const title = first ? name : `${name}: Page ${page.currentPage}`;
+const description = first
+  ? 'Practical guides for planning group travel: choosing the right vehicle, airport transfers, events, school trips and tours, from the Safe and Sound team.'
+  : `Page ${page.currentPage} of our group travel guides and planning tips from the Safe and Sound team.`;
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Blog', href: withBase('/blog/') },
+  ...(first ? [] : [{ label: `Page ${page.currentPage}`, href: withBase(path) }]),
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const images = Object.fromEntries(
+  await Promise.all(
+    page.data
+      .filter((p) => p.data.cover)
+      .map(async (p) => [p.id, (await getImage({ src: p.data.cover!, width: 800, format: 'jpg' })).src] as const),
+  ),
+);
+const faqs = first ? await getFaqs('blog') : [];
+const schema = [
+  blogSchema(siteURL, { path, name: title, description }, page.data, images),
+  breadcrumbSchema(siteURL, crumbs),
+  ...(faqs.length ? [faqSchema(faqs)] : []),
+];
+---
+
+<Layout {title} {description} {schema}>
+  <PageHero title="Our Blog" eyebrow="Travel Tips & Guides" image={heroImg} imagePosition="50% 55%" {crumbs}>
+    Practical advice for planning group travel, from picking the right vehicle to keeping a busy day on schedule.
+  </PageHero>
+  <PostList
+    {page}
+    firstUrl={withBase('/blog/')}
+    heading={first ? 'Latest articles' : `Articles, page ${page.currentPage}`}
+  />
+  {first && <Faq page="blog" eyebrow="Blog Questions" />}
+</Layout>
