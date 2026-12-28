@@ -46,7 +46,7 @@ const regions = [
                   <Icon name="pin" size={18} class="shrink-0 text-gold-400" />
                   <span class="flex-1">
                     <span class="block font-semibold uppercase tracking-[0.08em]">{l.data.title}</span>
-                    {l.data.title !== l.data.region && <span class="block text-xs text-silver-400">{l.data.region}</span>}
+                    <span class="block text-xs text-silver-400">{l.data.title === l.data.region ? 'Statewide' : l.data.region}</span>
                   </span>
                   <Icon name="arrow-right" size={14} class="shrink-0 text-gold-400 transition-transform group-hover:translate-x-1" />
                 </a>
