@@ -19,6 +19,8 @@ interface Props {
   icon?: IconName;
   /** Short pill on the photo, e.g. "14 seats" */
   badge?: string;
+  /** Icon in the pill (default: users) */
+  badgeIcon?: IconName;
   /** Optional check-list under the paragraph (e.g. service highlights) */
   points?: readonly string[];
   sizes?: string;
@@ -32,6 +34,7 @@ const {
   imageAlt = '',
   icon = 'bus',
   badge,
+  badgeIcon = 'users',
   points = [],
   sizes = '(min-width: 1024px) 300px, (min-width: 768px) 33vw, 82vw',
 } = Astro.props;
@@ -55,7 +58,7 @@ const {
     )}
     {badge && (
       <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-ink-950 shadow-lg">
-        <Icon name="users" size={14} /> {badge}
+        <Icon name={badgeIcon} size={14} /> {badge}
       </span>
     )}
   </div>

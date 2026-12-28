@@ -1,0 +1,93 @@
+---
+/**
+ * Locations page: destinations grouped by region (see src/lib/locations.ts), plus the states
+ * we pick up in every day (site.areaServed).
+ */
+import { getLocations, url } from '../../lib/content';
+import { site } from '../../config/site';
+import { withBase } from '../../lib/paths';
+import { areaOf } from '../../lib/locations';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const locations = await getLocations();
+const regions = [
+  {
+    title: 'Northeast & Mid-Atlantic',
+    text: 'Our home region: day trips, airport runs, events and city tours, every day of the year.',
+    items: locations.filter((l) => areaOf(l) === 'northeast'),
+  },
+  {
+    title: 'Southern Getaways',
+    text: 'Multi-day tours to some of the most atmospheric cities in the South, planned stop by stop.',
+    items: locations.filter((l) => areaOf(l) === 'south'),
+  },
+].filter((r) => r.items.length > 0);
+---
+
+<Section id="regions" labelledby="regions-title" theme="dark" class="isolate overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_50%_0%,rgba(212,165,55,0.18),transparent_70%)]" aria-hidden="true"></div>
+  <div class="container-site">
+    <SectionHeading id="regions-title" eyebrow="Our Coverage" title="Where We Travel">
+      Based in the Northeast, we serve the whole region daily and run long-distance trips south for tours,
+      reunions and events.
+    </SectionHeading>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      {regions.map((r, i) => (
+        <div class="flex flex-col rounded-2xl border border-white/10 bg-white/4 p-6 sm:p-8">
+          <h3 class="text-lg font-semibold uppercase tracking-[0.1em] text-gold-300">{r.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-silver-400">{r.text}</p>
+          <ul class="mt-6 divide-y divide-white/10 border-t border-white/10" role="list">
+            {r.items.map((l) => (
+              <li>
+                <a href={url.location(l)} class="group flex items-center gap-4 py-4 transition hover:text-gold-300">
+                  <Icon name="pin" size={18} class="shrink-0 text-gold-400" />
+                  <span class="flex-1">
+                    <span class="block font-semibold uppercase tracking-[0.08em]">{l.data.title}</span>
+                    {l.data.title !== l.data.region && <span class="block text-xs text-silver-400">{l.data.region}</span>}
+                  </span>
+                  <Icon name="arrow-right" size={14} class="shrink-0 text-gold-400 transition-transform group-hover:translate-x-1" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {i === regions.length - 1 && (
+            <div class="mt-auto pt-8">
+              <div class="rounded-xl border border-dashed border-gold-500/40 p-5">
+                <p class="font-semibold text-silver-100">Don't see your destination?</p>
+                <p class="mt-1 text-sm leading-relaxed text-silver-400">
+                  We travel well beyond these cities. Tell us where you're headed and we'll plan the trip.
+                </p>
+                <a
+                  href={withBase('/#quote')}
+                  data-quote-modal
+                  class="group mt-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-gold-300 transition hover:text-gold-200"
+                >
+                  Get a Free Quote
+                  <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-6 flex flex-col items-center gap-6 rounded-2xl border border-white/10 bg-white/4 p-6 text-center sm:p-8">
+      <div>
+        <h3 class="text-lg font-semibold uppercase tracking-[0.1em] text-gold-300">Daily Pickups</h3>
+        <p class="mt-2 text-sm leading-relaxed text-silver-400">Door-to-door service, any day of the week, across our home states.</p>
+      </div>
+      <ul class="flex flex-wrap justify-center gap-3" role="list">
+        {site.areaServed.map((state) => (
+          <li class="inline-flex items-center gap-2 rounded-full border border-gold-500/40 px-4 py-2 text-sm text-silver-100">
+            <Icon name="pin" size={14} class="text-gold-400" />
+            {state}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>

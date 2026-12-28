@@ -1,0 +1,52 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import LocationGrid from '../../components/locations/LocationGrid.astro';
+import Regions from '../../components/locations/Regions.astro';
+import TripTypes from '../../components/locations/TripTypes.astro';
+import HowItWorks from '../../components/sections/HowItWorks.astro';
+import Faq from '../../components/sections/Faq.astro';
+
+import heroImg from '../../assets/images/fleet/40-passenger-mini-coach.jpg';
+import { getFaqs, getLocations } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, faqSchema, locationsSchema, webPageSchema } from '../../lib/schema';
+
+const title = 'Charter Bus Destinations & Service Areas';
+const description =
+  'Charter bus and minibus trips to New York City, Washington D.C., Philadelphia, Boston, New Jersey, Charleston, Savannah, New Orleans and Albany.';
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Locations', href: withBase('/locations/') },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const [locations, faqs] = await Promise.all([getLocations(), getFaqs('locations')]);
+const images = Object.fromEntries(
+  await Promise.all(
+    locations
+      .filter((l) => l.data.image)
+      .map(async (l) => [l.id, (await getImage({ src: l.data.image!, width: 800, format: 'jpg' })).src] as const),
+  ),
+);
+const schema = [
+  webPageSchema(siteURL, { type: 'CollectionPage', path: '/locations/', name: title, description }),
+  locationsSchema(siteURL, locations, images),
+  breadcrumbSchema(siteURL, crumbs),
+  faqSchema(faqs),
+];
+---
+
+<Layout {title} {description} {schema}>
+  <PageHero title="Locations We Serve" eyebrow="Where We Go" image={heroImg} imagePosition="50% 60%" {crumbs}>
+    From New York City and Washington D.C. to Charleston and New Orleans, we take groups to the places they want to
+    see, with a vetted chauffeur and a coordinator planning every stop.
+  </PageHero>
+  <LocationGrid />
+  <Regions />
+  <TripTypes />
+  <HowItWorks theme="ivory" />
+  <Faq page="locations" eyebrow="Location Questions" />
+</Layout>

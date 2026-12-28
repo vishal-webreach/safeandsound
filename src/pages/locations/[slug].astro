@@ -1,0 +1,77 @@
+---
+/**
+ * One page per location: /locations/<id>/, built from src/content/destinations/<id>.md.
+ * Its FAQ uses the questions tagged `locations/<id>` in src/content/faqs.json.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import LocationOverview from '../../components/locations/LocationOverview.astro';
+import LocationServices from '../../components/locations/LocationServices.astro';
+import LocationVehicles from '../../components/locations/LocationVehicles.astro';
+import HowItWorks from '../../components/sections/HowItWorks.astro';
+import MoreLocations from '../../components/locations/MoreLocations.astro';
+import Faq from '../../components/sections/Faq.astro';
+
+import fallbackHero from '../../assets/images/backgrounds/charter-coach-fleet-lineup.jpg';
+import { getFaqs, getLocations } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, faqSchema, locationServiceSchema, webPageSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const locations = await getLocations();
+  return locations.map((location) => ({ params: { slug: location.id }, props: { location } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  location: CollectionEntry<'destinations'>;
+}
+
+const { location } = Astro.props;
+const { title, region, excerpt, seoTitle, seoDescription, image } = location.data;
+const path = `/locations/${location.id}/`;
+const faqPage = `locations/${location.id}`;
+const pageTitle = seoTitle ?? `Charter Bus Rental in ${title}`;
+const imageAlt = title === region ? title : `${title}, ${region}`;
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Locations', href: withBase('/locations/') },
+  { label: title, href: withBase(path) },
+];
+
+const siteURL = Astro.site ?? Astro.url;
+const description = seoDescription ?? excerpt;
+const [faqs, shareImage] = await Promise.all([
+  getFaqs(faqPage),
+  image ? getImage({ src: image, width: 1200, format: 'jpg' }) : undefined,
+]);
+const schema = [
+  webPageSchema(siteURL, { path, name: pageTitle, description }),
+  locationServiceSchema(siteURL, location, { name: `Charter Bus Service in ${title}`, description, imageURL: shareImage?.src }),
+  breadcrumbSchema(siteURL, crumbs),
+  ...(faqs.length ? [faqSchema(faqs)] : []),
+];
+---
+
+<Layout
+  title={pageTitle}
+  {description}
+  image={shareImage?.src}
+  {imageAlt}
+  imageWidth={shareImage?.attributes.width}
+  imageHeight={shareImage?.attributes.height}
+  {schema}
+>
+  <PageHero {title} eyebrow={title === region ? 'Our Locations' : region} image={image ?? fallbackHero} imagePosition="50% 50%" {crumbs}>
+    {excerpt}
+  </PageHero>
+  <LocationOverview {location} />
+  <LocationServices {location} />
+  <LocationVehicles {location} />
+  <HowItWorks theme="ivory" />
+  <MoreLocations {location} />
+  <Faq page={faqPage} eyebrow={`${title} Questions`} />
+</Layout>

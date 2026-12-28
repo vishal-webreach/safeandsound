@@ -71,6 +71,15 @@ const destinations = defineCollection({
       image: image().optional(),
       order: z.number().default(99),
       featured: z.boolean().default(false),
+      // ── Detail page (/locations/<id>/); the Markdown body is its description ──
+      /** <title> without the brand suffix; defaults to "Charter Bus Rental in <title>" */
+      seoTitle: z.string().max(44).optional(),
+      /** Meta description; defaults to `excerpt` */
+      seoDescription: z.string().max(160).optional(),
+      /** Popular services here, by service id */
+      services: z.array(reference('services')).default([]),
+      /** Recommended vehicles, by fleet id; the first one is pictured in the overview */
+      vehicles: z.array(reference('fleet')).default([]),
     }),
 });
 

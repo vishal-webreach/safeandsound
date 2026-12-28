@@ -1,0 +1,38 @@
+---
+/** Location page: three other destinations, from the same region first. */
+import type { CollectionEntry } from 'astro:content';
+import { getLocations, url } from '../../lib/content';
+import { relatedLocations } from '../../lib/locations';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+interface Props {
+  location: CollectionEntry<'destinations'>;
+}
+
+const related = relatedLocations(Astro.props.location, await getLocations());
+---
+
+<Section id="more-locations" labelledby="more-title" theme="silver">
+  <div class="container-site">
+    <SectionHeading id="more-title" eyebrow="Explore More" title="More Destinations" />
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {related.map((l) => (
+        <li>
+          <ItemCard
+            title={l.data.title}
+            text={l.data.excerpt}
+            href={url.location(l)}
+            image={l.data.image}
+            imageAlt={l.data.title === l.data.region ? l.data.title : `${l.data.title}, ${l.data.region}`}
+            icon="pin"
+            badge={l.data.region}
+            badgeIcon="pin"
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

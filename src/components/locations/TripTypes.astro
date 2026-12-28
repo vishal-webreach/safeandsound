@@ -1,0 +1,35 @@
+---
+/** Locations page: the services most often booked to travel to these destinations. */
+import { getServices, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+/** Service ids, in display order */
+const ids = ['city-tours', 'international-group-travel', 'sporting-events'];
+const all = await getServices();
+const services = ids.map((id) => all.find((s) => s.id === id)).filter((s) => s !== undefined);
+---
+
+<Section id="trips" labelledby="trips-title" theme="light">
+  <div class="container-site">
+    <SectionHeading id="trips-title" eyebrow="Group Travel" title="Trips We Plan">
+      Whatever brings your group to town, we plan the route and match the vehicle to your headcount.
+    </SectionHeading>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {services.map((s) => (
+        <li>
+          <ItemCard
+            title={s.data.title}
+            text={s.data.excerpt}
+            href={url.service(s)}
+            image={s.data.image}
+            imageAlt={s.data.imageAlt ?? s.data.title}
+            icon={s.data.icon}
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

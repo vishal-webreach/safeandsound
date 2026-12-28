@@ -1,0 +1,36 @@
+---
+/** Locations page: every destination as a card with its state and top attractions. */
+import { getLocations, url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+const locations = await getLocations();
+---
+
+<Section id="destinations" labelledby="destinations-title" theme="silver" eager>
+  <div class="container-site">
+    <SectionHeading id="destinations-title" eyebrow="Group Favorites" title="Popular Destinations">
+      Iconic cities, historic towns and coastal escapes. Sit back and enjoy the view while we handle the road.
+    </SectionHeading>
+
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {locations.map((l) => (
+        <li>
+          <ItemCard
+            title={l.data.title}
+            text={l.data.excerpt}
+            href={url.location(l)}
+            image={l.data.image}
+            imageAlt={l.data.title === l.data.region ? l.data.title : `${l.data.title}, ${l.data.region}`}
+            icon="pin"
+            badge={l.data.region}
+            badgeIcon="pin"
+            points={l.data.attractions.slice(0, 3)}
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

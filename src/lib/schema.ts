@@ -184,3 +184,50 @@ export function fleetSchema(siteURL: URL, fleet: CollectionEntry<'fleet'>[], ima
     })),
   };
 }
+
+/** Destinations we serve, each with its own page. `images` maps location id → optimized image src. */
+export function locationsSchema(siteURL: URL, locations: CollectionEntry<'destinations'>[], images: Record<string, string> = {}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Locations We Serve',
+    itemListElement: locations.map((l, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'TouristDestination',
+        name: l.data.title,
+        description: l.data.excerpt,
+        url: abs(siteURL, `/locations/${l.id}/`),
+        address: { '@type': 'PostalAddress', addressRegion: l.data.region, addressCountry: 'US' },
+        ...(images[l.id] && { image: new URL(images[l.id], siteURL).href }),
+      },
+    })),
+  };
+}
+
+/** Charter service in one location, for its page (/locations/<id>/). */
+export function locationServiceSchema(
+  siteURL: URL,
+  location: CollectionEntry<'destinations'>,
+  page: { name: string; description: string; imageURL?: string },
+) {
+  const url = abs(siteURL, `/locations/${location.id}/`);
+  const { title, region } = location.data;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: page.name,
+    description: page.description,
+    serviceType: 'Charter bus rental',
+    url,
+    ...(page.imageURL && { image: new URL(page.imageURL, siteURL).href }),
+    provider: { '@id': businessId(siteURL) },
+    areaServed: {
+      '@type': title === region ? 'State' : 'City',
+      name: title,
+      ...(title !== region && { containedInPlace: { '@type': 'State', name: region } }),
+    },
+  };
+}

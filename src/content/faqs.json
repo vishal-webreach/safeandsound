@@ -357,6 +357,34 @@
     "answer": "Yes. Every booking includes a vetted, professional chauffeur who plans the route and gets your group there on time."
   },
   {
+    "id": "locations-beyond-list",
+    "page": "locations",
+    "order": 1,
+    "question": "Do you only serve the cities listed here?",
+    "answer": "No. These are our most popular destinations. We pick up across New York, New Jersey, Pennsylvania, Washington D.C., Massachusetts and Maryland, and travel well beyond. Tell us your pickup point and destination when you request a quote."
+  },
+  {
+    "id": "locations-multi-city",
+    "page": "locations",
+    "order": 2,
+    "question": "Can you plan a trip that visits several cities?",
+    "answer": "Yes. Combine destinations into one trip, such as Philadelphia and Washington D.C., and your coordinator will plan the route, timing and stops along the way."
+  },
+  {
+    "id": "locations-south",
+    "page": "locations",
+    "order": 3,
+    "question": "Do you run trips to Charleston, Savannah or New Orleans?",
+    "answer": "Yes. Our mini coaches and motor coaches run long-distance and multi-day trips, with routes, overnight stops and timing planned in advance."
+  },
+  {
+    "id": "locations-pickup",
+    "page": "locations",
+    "order": 4,
+    "question": "Where can you pick our group up?",
+    "answer": "From airports, hotels, offices, schools, churches, venues or a private address. Your coordinator confirms the pickup point and time before the trip."
+  },
+  {
     "id": "3-passenger-luxury-sedan-faq-1",
     "page": "fleet/3-passenger-luxury-sedan",
     "order": 1,
@@ -544,5 +572,194 @@
     "order": 3,
     "question": "Can the motor coach handle group airport transfers?",
     "answer": "Yes. It's ideal for moving a whole conference or tour group at once, with under-floor storage for everyone's bags. Share your flight details and we'll plan the pickup around them."
+  },
+  {
+    "id": "new-york-city-faq-1",
+    "page": "locations/new-york-city",
+    "order": 1,
+    "question": "Can a charter bus drop us off in Midtown Manhattan?",
+    "answer": "Yes. Your driver plans drop-off and pickup points near your hotel, venue or theater and stays in touch, so your group is collected on time."
+  },
+  {
+    "id": "new-york-city-faq-2",
+    "page": "locations/new-york-city",
+    "order": 2,
+    "question": "Do you pick up from JFK, LaGuardia and Newark airports?",
+    "answer": "Yes. We meet groups at all three airports, track your flights and load everyone and their luggage into one vehicle."
+  },
+  {
+    "id": "new-york-city-faq-3",
+    "page": "locations/new-york-city",
+    "order": 3,
+    "question": "Can you plan a full-day sightseeing tour of New York City?",
+    "answer": "Yes. Tell us what you want to see, such as Times Square, Central Park or the Statue of Liberty ferry, and your coordinator will plan the route and timing."
+  },
+  {
+    "id": "washington-dc-faq-1",
+    "page": "locations/washington-dc",
+    "order": 1,
+    "question": "Do you handle school trips to Washington D.C.?",
+    "answer": "Yes. School and student groups are among our most common D.C. trips. We plan the route around monuments, museums and meal stops, with a coordinator you can reach throughout."
+  },
+  {
+    "id": "washington-dc-faq-2",
+    "page": "locations/washington-dc",
+    "order": 2,
+    "question": "Can the bus wait for us while we tour the museums?",
+    "answer": "Your driver can wait nearby or return at a set time, depending on your itinerary. Your coordinator plans pickup points close to the museums and monuments you're visiting."
+  },
+  {
+    "id": "washington-dc-faq-3",
+    "page": "locations/washington-dc",
+    "order": 3,
+    "question": "Can you combine Washington D.C. with other cities?",
+    "answer": "Yes. Many groups pair D.C. with Philadelphia or New York City. We'll plan a multi-day route in a vehicle that's comfortable for the distance."
+  },
+  {
+    "id": "philadelphia-faq-1",
+    "page": "locations/philadelphia",
+    "order": 1,
+    "question": "Can you take our group to Independence Hall and the Liberty Bell?",
+    "answer": "Yes. We'll drop your group close to Independence National Historical Park and plan the pickup around your tour times."
+  },
+  {
+    "id": "philadelphia-faq-2",
+    "page": "locations/philadelphia",
+    "order": 2,
+    "question": "Do you offer transport to Eagles, Phillies or Sixers games?",
+    "answer": "Yes. We run team and fan trips to Philadelphia's stadiums and arenas, with drop-off and pickup planned around the game."
+  },
+  {
+    "id": "philadelphia-faq-3",
+    "page": "locations/philadelphia",
+    "order": 3,
+    "question": "Is Philadelphia a good day trip from New York?",
+    "answer": "Yes. It's an easy day trip by coach from New York or New Jersey. We'll plan a schedule with time for the sights, a meal stop and the ride home."
+  },
+  {
+    "id": "boston-faq-1",
+    "page": "locations/boston",
+    "order": 1,
+    "question": "Can you plan a group visit along the Freedom Trail?",
+    "answer": "Yes. We'll drop your group at the start of the trail and pick you up near the end, so nobody has to walk back."
+  },
+  {
+    "id": "boston-faq-2",
+    "page": "locations/boston",
+    "order": 2,
+    "question": "Do you offer transport to Fenway Park?",
+    "answer": "Yes. We plan drop-off and pickup around the game, so your group gets there and home without the parking hassle."
+  },
+  {
+    "id": "boston-faq-3",
+    "page": "locations/boston",
+    "order": 3,
+    "question": "Can you organize college visits to Harvard and MIT?",
+    "answer": "Yes. Campus tours are a popular Boston trip. We'll plan the timing between campuses and any stops along the way."
+  },
+  {
+    "id": "new-jersey-faq-1",
+    "page": "locations/new-jersey",
+    "order": 1,
+    "question": "Do you provide transport to Atlantic City?",
+    "answer": "Yes. We run group trips to Atlantic City for birthdays, bachelor and bachelorette parties and company outings, with pickup times set around your plans."
+  },
+  {
+    "id": "new-jersey-faq-2",
+    "page": "locations/new-jersey",
+    "order": 2,
+    "question": "Can you handle wedding transportation in New Jersey?",
+    "answer": "Yes. We shuttle guests between hotels, ceremony and reception venues across the state, on a schedule built around your day."
+  },
+  {
+    "id": "new-jersey-faq-3",
+    "page": "locations/new-jersey",
+    "order": 3,
+    "question": "Do you pick up from Newark Airport?",
+    "answer": "Yes. We meet groups at Newark Liberty International Airport, track your flights and take everyone on to their hotel or venue."
+  },
+  {
+    "id": "charleston-faq-1",
+    "page": "locations/charleston",
+    "order": 1,
+    "question": "Do you run multi-day trips to Charleston?",
+    "answer": "Yes. Our mini coaches and motor coaches run long-distance trips to Charleston, with overnight stops and timing planned in advance."
+  },
+  {
+    "id": "charleston-faq-2",
+    "page": "locations/charleston",
+    "order": 2,
+    "question": "Can you provide wedding shuttles in Charleston?",
+    "answer": "Yes. Charleston is a favorite wedding destination. We shuttle guests between hotels, plantations and downtown venues, on a schedule built around your day."
+  },
+  {
+    "id": "charleston-faq-3",
+    "page": "locations/charleston",
+    "order": 3,
+    "question": "Can we combine Charleston and Savannah in one trip?",
+    "answer": "Yes. The two cities are a short drive apart, so they pair well in one tour. We'll plan the route, the drive between them and every stop."
+  },
+  {
+    "id": "albany-faq-1",
+    "page": "locations/albany",
+    "order": 1,
+    "question": "Do you provide transport to the New York State Capitol?",
+    "answer": "Yes. We bring school groups, delegations and visitors to the Capitol and Empire State Plaza, with drop-off and pickup planned around your visit."
+  },
+  {
+    "id": "albany-faq-2",
+    "page": "locations/albany",
+    "order": 2,
+    "question": "Can you plan Hudson Valley day trips from Albany?",
+    "answer": "Yes. We'll plan routes to wineries, historic sites and small towns in the Hudson Valley, with stops and timing set in advance."
+  },
+  {
+    "id": "albany-faq-3",
+    "page": "locations/albany",
+    "order": 3,
+    "question": "Do you offer corporate transportation in Albany?",
+    "answer": "Yes. From executive sedans to Sprinter vans and coaches, we move teams between meetings, hotels, the airport and events."
+  },
+  {
+    "id": "savannah-faq-1",
+    "page": "locations/savannah",
+    "order": 1,
+    "question": "Can you plan a tour of Savannah's historic squares?",
+    "answer": "Yes. We'll plan a route through the Historic District, with drop-offs near the squares, River Street and Forsyth Park."
+  },
+  {
+    "id": "savannah-faq-2",
+    "page": "locations/savannah",
+    "order": 2,
+    "question": "Do you run trips from the Northeast to Savannah?",
+    "answer": "Yes. Our coaches run long-distance and multi-day trips, with overnight stops and timing planned in advance."
+  },
+  {
+    "id": "savannah-faq-3",
+    "page": "locations/savannah",
+    "order": 3,
+    "question": "Can you provide wedding transportation in Savannah?",
+    "answer": "Yes. We shuttle guests between hotels, ceremony and reception venues, on a schedule built around your day."
+  },
+  {
+    "id": "new-orleans-faq-1",
+    "page": "locations/new-orleans",
+    "order": 1,
+    "question": "Can you get our group around the French Quarter?",
+    "answer": "Yes. Your driver plans drop-off and pickup points near the French Quarter, Frenchmen Street and the Garden District, so your group can explore on foot."
+  },
+  {
+    "id": "new-orleans-faq-2",
+    "page": "locations/new-orleans",
+    "order": 2,
+    "question": "Do you provide transportation for conventions in New Orleans?",
+    "answer": "Yes. We run shuttles between hotels, the convention center and evening events for corporate groups of any size."
+  },
+  {
+    "id": "new-orleans-faq-3",
+    "page": "locations/new-orleans",
+    "order": 3,
+    "question": "Do you run group trips to New Orleans for festivals?",
+    "answer": "Yes. Festival weekends book up early, so request a quote as soon as your dates are set. We'll plan pickups around the crowds and road closures."
   }
 ]

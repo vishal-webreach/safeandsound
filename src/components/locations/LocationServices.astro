@@ -1,0 +1,42 @@
+---
+/** Location page: the services most booked here (its `services` list). */
+import { getEntries, type CollectionEntry } from 'astro:content';
+import { url } from '../../lib/content';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ItemCard from '../ui/ItemCard.astro';
+
+interface Props {
+  location: CollectionEntry<'destinations'>;
+}
+
+const { title, services: refs } = Astro.props.location.data;
+const services = refs.length ? await getEntries(refs) : [];
+---
+
+{
+  services.length > 0 && (
+    <Section id="services" labelledby="services-title" theme="silver">
+      <div class="container-site">
+        <SectionHeading id="services-title" eyebrow="What We Do Here" title={`Popular in ${title}`}>
+          The trips our clients book most in {title}, each planned around your group and schedule.
+        </SectionHeading>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          {services.map((s) => (
+            <li>
+              <ItemCard
+                title={s.data.title}
+                text={s.data.excerpt}
+                href={url.service(s)}
+                image={s.data.image}
+                imageAlt={s.data.imageAlt ?? s.data.title}
+                icon={s.data.icon}
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  )
+}
