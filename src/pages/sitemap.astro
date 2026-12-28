@@ -75,7 +75,7 @@ const allGroups: Group[] = [
     title: 'Locations',
     icon: 'pin',
     href: withBase('/locations/'),
-    links: locations.map((l) => ({ label: l.data.title, href: url.location(l), note: l.data.title === l.data.region ? undefined : l.data.region })),
+    links: locations.map((l) => ({ label: l.data.title, href: url.location(l), note: l.data.title === l.data.region ? 'Statewide' : l.data.region })),
   },
   {
     id: 'blog',
