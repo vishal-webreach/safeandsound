@@ -1,0 +1,151 @@
+---
+/**
+ * HTML sitemap: every page, grouped by section. Built from the content collections, so new
+ * services, vehicles, locations and posts appear here automatically. (Search engines use the
+ * XML sitemap from @astrojs/sitemap; this page is for people.)
+ */
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import Icon, { type IconName } from '../components/ui/Icon.astro';
+import Faq from '../components/sections/Faq.astro';
+
+import heroImg from '../assets/images/fleet/35-passenger-mini-coach.jpg';
+import { getFaqs, getFleet, getLocations, getPosts, getServices, url } from '../lib/content';
+import { withBase } from '../lib/paths';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '../lib/schema';
+
+const title = 'Sitemap: All Pages on Our Website';
+const description =
+  'Every page on the Safe and Sound website in one place: our services, fleet, locations, blog articles and ways to contact us.';
+
+const crumbs = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Sitemap', href: withBase('/sitemap/') },
+];
+
+const [services, fleet, locations, posts, faqs] = await Promise.all([
+  getServices(),
+  getFleet(),
+  getLocations(),
+  getPosts(),
+  getFaqs('sitemap'),
+]);
+
+interface Group {
+  id: string;
+  title: string;
+  icon: IconName;
+  /** Section landing page, linked from the heading */
+  href?: string;
+  links: { label: string; href: string; note?: string }[];
+}
+
+const allGroups: Group[] = [
+  {
+    id: 'main',
+    title: 'Main Pages',
+    icon: 'star',
+    links: [
+      { label: 'Home', href: withBase('/') },
+      { label: 'About Us', href: withBase('/about/') },
+      { label: 'Services', href: withBase('/services/') },
+      { label: 'Our Fleet', href: withBase('/fleet/') },
+      { label: 'Locations', href: withBase('/locations/') },
+      { label: 'Blog', href: withBase('/blog/') },
+      { label: 'Contact', href: withBase('/contact/') },
+    ],
+  },
+  {
+    id: 'services',
+    title: 'Services',
+    icon: 'briefcase',
+    href: withBase('/services/'),
+    links: services.map((s) => ({ label: s.data.title, href: url.service(s) })),
+  },
+  {
+    id: 'fleet',
+    title: 'Fleet',
+    icon: 'bus',
+    href: withBase('/fleet/'),
+    links: fleet.map((v) => ({ label: v.data.title, href: url.fleet(v), note: `${v.data.passengers} seats` })),
+  },
+  {
+    id: 'locations',
+    title: 'Locations',
+    icon: 'pin',
+    href: withBase('/locations/'),
+    links: locations.map((l) => ({ label: l.data.title, href: url.location(l), note: l.data.title === l.data.region ? undefined : l.data.region })),
+  },
+  {
+    id: 'blog',
+    title: 'Blog Articles',
+    icon: 'calendar',
+    href: withBase('/blog/'),
+    links: posts.filter((p) => !p.data.draft).map((p) => ({ label: p.data.title, href: url.post(p) })),
+  },
+];
+const groups = allGroups.filter((g) => g.links.length > 0);
+
+const total = groups.reduce((n, g) => n + g.links.length, 0);
+
+const siteURL = Astro.site ?? Astro.url;
+const schema = [
+  webPageSchema(siteURL, { path: '/sitemap/', name: title, description }),
+  breadcrumbSchema(siteURL, crumbs),
+  ...(faqs.length ? [faqSchema(faqs)] : []),
+];
+---
+
+<Layout {title} {description} {schema}>
+  <PageHero title="Sitemap" eyebrow="Find Your Way" image={heroImg} imagePosition="50% 55%" {crumbs}>
+    All {total} pages of our website in one place, grouped by section.
+  </PageHero>
+
+  <Section id="all-pages" labelledby="all-pages-title" theme="silver" eager>
+    <div class="container-site">
+      <h2 id="all-pages-title" class="sr-only">All pages</h2>
+
+      <div class="columns-1 gap-6 md:columns-2 lg:columns-3">
+        {
+          groups.map((g) => (
+            <section aria-labelledby={`group-${g.id}`} class="card-lux mb-6 break-inside-avoid p-6 sm:p-7">
+              <h3 id={`group-${g.id}`} class="flex items-center gap-3 text-base font-semibold uppercase tracking-[0.1em]">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-(--s-icon-bg) text-(--s-accent)">
+                  <Icon name={g.icon} size={20} />
+                </span>
+                {g.href ? (
+                  <a href={g.href} class="transition hover:text-(--s-accent)">{g.title}</a>
+                ) : (
+                  g.title
+                )}
+                <span class="ml-auto text-xs font-bold text-(--s-muted)">{g.links.length}</span>
+              </h3>
+              <ul class="mt-5 divide-y divide-(--s-line) border-t border-(--s-line)" role="list">
+                {g.links.map((l) => (
+                  <li>
+                    <a href={l.href} class="group flex items-center gap-3 py-3 text-sm transition hover:text-(--s-accent)">
+                      <span class="flex-1 font-medium text-(--s-heading) group-hover:text-(--s-accent)">{l.label}</span>
+                      {l.note && <span class="shrink-0 text-xs text-(--s-muted)">{l.note}</span>}
+                      <Icon name="arrow-right" size={12} class="shrink-0 text-gold-600 transition-transform group-hover:translate-x-1" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+
+      <p class="mt-6 text-center text-sm text-(--s-muted)">
+        Also available:{' '}
+        <a href={withBase('/sitemap-index.xml')} class="font-semibold text-(--s-accent) underline decoration-gold-500/50 underline-offset-[3px] hover:text-(--s-heading)">XML sitemap</a>{' '}
+        for search engines and our{' '}
+        <a href={withBase('/rss.xml')} class="font-semibold text-(--s-accent) underline decoration-gold-500/50 underline-offset-[3px] hover:text-(--s-heading)">RSS feed</a>{' '}
+        for new articles.
+      </p>
+    </div>
+  </Section>
+
+  <Faq page="sitemap" eyebrow="Sitemap Questions" />
+</Layout>
